@@ -43,6 +43,53 @@ export default class GameManager {
 
     }
 
+    crearTexturaConMascara(scene, textura, vertices, depth = 0) {
+
+        let minX = vertices[0].x;
+        let maxX = vertices[0].x;
+        let minY = vertices[0].y;
+        let maxY = vertices[0].y;
+
+        for (const vertice of vertices) {
+            minX = Math.min(minX, vertice.x);
+            maxX = Math.max(maxX, vertice.x);
+            minY = Math.min(minY, vertice.y);
+            maxY = Math.max(maxY, vertice.y);
+        }
+
+        const ancho = maxX - minX;
+        const alto = maxY - minY;
+
+        const centroX = (minX + maxX) / 2;
+        const centroY = (minY + maxY) / 2;
+        const puntosLocales = vertices.map((vertice) => ({
+            x: vertice.x - centroX,
+            y: vertice.y - centroY
+        }));
+
+        const graficoMascara = scene.make.graphics({
+            x: centroX,
+            y: centroY,
+            add: false
+        });
+        graficoMascara.fillStyle(0xffffff, 1);
+        graficoMascara.fillPoints(puntosLocales, true);
+
+        const mascara = graficoMascara.createGeometryMask();
+        const imagen = scene.add.image(centroX, centroY, textura)
+            .setDisplaySize(ancho, alto)
+            .setDepth(depth)
+            .setMask(mascara);
+
+        scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+            imagen.clearMask(false);
+            mascara.destroy();
+            graficoMascara.destroy();
+        });
+
+        return imagen;
+    }
+
     construirNivel(scene, nivel, escala = 1) {
         const map = scene.make.tilemap({ key: nivel});
 
@@ -170,7 +217,7 @@ export default class GameManager {
                         if (Array.isArray(object.properties)) {
                             for (const property of object.properties) {
                                 if (property.name === "force"){
-                                    force = property.value/200;
+                                    force = property.value;
                                 }
                             }
                         }

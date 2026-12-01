@@ -25,7 +25,7 @@ export default class Log extends Phaser.Physics.Matter.Sprite {
         this.#direccion = direccion;
         this.setFixedRotation();
         this.setMass(100000);
-        this.setScale(1.4)
+        this.setScale(0.22)
 
         this.scene.add.existing(this);
 

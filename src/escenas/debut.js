@@ -4,6 +4,39 @@ export default class Debut extends Phaser.Scene {
     }
 
     preload() {
+        var progressBar = this.add.graphics();
+        var progressBox = this.add.graphics();
+        progressBox.fillStyle(0xffffff, 0.1);
+        progressBox.fillRect(140, 270, 520, 50);
+        this.load.on('progress', function (value) {
+            progressBar.clear();
+            progressBar.fillStyle(0xFFD700, 1);
+            progressBar.fillRect(150, 280, 500 * value, 30);
+        });
+
+        var percentText = this.make.text({
+            x: this.scale.width / 2,
+            y: this.scale.height / 2 - 5,
+            text: '0%',
+            style: {
+                font: '18px monospace',
+                fill: '#ffffff'
+            }
+        });
+        percentText.setOrigin(0.5, 0.5);
+
+        var assetText = this.make.text({
+            x: this.scale.width / 2,
+            y: this.scale.height / 2 + 50,
+            text: '',
+            style: {
+                font: '18px monospace',
+                fill: '#ffd700'
+            }
+        });
+        assetText.setOrigin(0.5, 0.5);
+
+
         this.load.image("titulo640x480", "./assets/sprites/titulo640x480.png");
         this.load.image("pezquesemueve", "./assets/sprites/pezquesemueve.png"); // esto borrar cuando esté la animacion del pez
         this.load.image("señalIzq", "./assets/sprites/signalIzq.png");
@@ -54,9 +87,22 @@ export default class Debut extends Phaser.Scene {
         this.load.json("heron_t", "./assets/json/heron.json");
         this.load.image('pezgaraje', './assets/sprites/pezgaraje(buena).png');
 
-
         this.load.on("loaderror", (archivo) => {
             console.error(`No se pudo cargar el asset: ${archivo.key}`, archivo.src);
+        });
+
+        this.load.on('progress', function (value) {
+            percentText.setText(parseInt(value * 100) + '%');
+        });
+
+        this.load.on('fileprogress', function (file) {
+            assetText.setText('Loading asset: ' + file.src);
+        });
+        this.load.on('complete', function () {
+            percentText.destroy();
+            assetText.destroy();
+            progressBar.destroy();
+            progressBox.destroy();
         });
     }
 

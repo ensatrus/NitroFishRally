@@ -3,6 +3,7 @@ export default class Waterflow extends Phaser.Physics.Matter.Sprite {
     #fuerza;
     #direccion;
     #actualizarCorriente;
+    #imagen;
 
     constructor(scene, x, y, textura, pez, fuerza = 0.05, direccion = 0, center, vertices,) {
 
@@ -19,6 +20,8 @@ export default class Waterflow extends Phaser.Physics.Matter.Sprite {
         this.setStatic(true);
         this.setSensor(true);
         scene.add.existing(this);
+        this.setVisible(false);
+        this.#imagen = scene.game.gameManager.crearTexturaConMascara(scene, textura, vertices, this.depth);
 
         this.#fuerza = fuerza;
         this.#direccion = direccion;

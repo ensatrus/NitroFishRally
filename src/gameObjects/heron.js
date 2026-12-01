@@ -2,6 +2,7 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
     #pezDentro;
     #avisando;
     #fuerzaEmpuje;
+    #imagen;
 
     constructor(scene, x, y, textura, pez, fuerzaEmpuje = 0, center, vertices,) {
         super(scene.matter.world, x, y, textura, null)
@@ -19,6 +20,8 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
         this.setStatic(true);
         this.setSensor(true);
         scene.add.existing(this);
+        this.setVisible(false);
+        this.#imagen = scene.game.gameManager.crearTexturaConMascara(scene, textura, vertices, this.depth);
 
         this.#configurarDeteccion();
     }
@@ -52,11 +55,10 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
         if (this.#avisando) return;
         this.#avisando = true;
 
-    
-        this.setAlpha(0.5);
+        this.#establecerOpacidadImagen(0.5);
 
         this.scene.time.delayedCall(1000, () => {
-            this.setAlpha(1); 
+            this.#establecerOpacidadImagen(1);
             this.#avisando = false;
 
             if (this.#pezDentro) {
@@ -65,6 +67,11 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
                 this.pez.procesarChoque();
             }
         });
+    }
+
+    #establecerOpacidadImagen(alpha) {
+        this.#imagen.setAlpha(alpha);
+        this.#imagen.mask.geometryMask.setAlpha(alpha);
     }
 
     estaPezDentro() {
