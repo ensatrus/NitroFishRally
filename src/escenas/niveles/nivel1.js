@@ -7,7 +7,7 @@ export default class Nivel1 extends Level {
             mapa: "Mapa1",
             escalaMapa: 5,
             fondo: "fondoNivel1",
-            auraMaxima: 50000,
+            auraMaxima: 500000,
             escenaSalida: "menuNiveles"
         });
     }

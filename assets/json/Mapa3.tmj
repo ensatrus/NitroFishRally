@@ -3714,6 +3714,16 @@
                          "name":"direction",
                          "type":"int",
                          "value":90
+                        }, 
+                        {
+                         "name":"distance",
+                         "type":"int",
+                         "value":35
+                        }, 
+                        {
+                         "name":"velocity",
+                         "type":"float",
+                         "value":1.6
                         }],
                  "rotation":0,
                  "type":"",
@@ -3852,6 +3862,16 @@
                          "name":"direction",
                          "type":"int",
                          "value":150
+                        }, 
+                        {
+                         "name":"distance",
+                         "type":"int",
+                         "value":40
+                        }, 
+                        {
+                         "name":"velocity",
+                         "type":"float",
+                         "value":2
                         }],
                  "rotation":0,
                  "type":"",
@@ -3871,6 +3891,16 @@
                          "name":"direction",
                          "type":"int",
                          "value":35
+                        }, 
+                        {
+                         "name":"distance",
+                         "type":"int",
+                         "value":60
+                        }, 
+                        {
+                         "name":"velocity",
+                         "type":"float",
+                         "value":1.6
                         }],
                  "rotation":0,
                  "type":"",
@@ -3889,6 +3919,16 @@
                          "name":"direction",
                          "type":"int",
                          "value":35
+                        }, 
+                        {
+                         "name":"distance",
+                         "type":"int",
+                         "value":35
+                        }, 
+                        {
+                         "name":"velocity",
+                         "type":"float",
+                         "value":3.2
                         }],
                  "rotation":0,
                  "type":"",
@@ -3907,6 +3947,16 @@
                          "name":"direction",
                          "type":"int",
                          "value":115
+                        }, 
+                        {
+                         "name":"distance",
+                         "type":"int",
+                         "value":35
+                        }, 
+                        {
+                         "name":"velocity",
+                         "type":"float",
+                         "value":1.7
                         }],
                  "rotation":0,
                  "type":"",
@@ -3925,6 +3975,16 @@
                          "name":"direction",
                          "type":"int",
                          "value":295
+                        }, 
+                        {
+                         "name":"distance",
+                         "type":"int",
+                         "value":35
+                        }, 
+                        {
+                         "name":"velocity",
+                         "type":"float",
+                         "value":1.3
                         }],
                  "rotation":0,
                  "type":"",
@@ -3961,6 +4021,16 @@
                          "name":"direction",
                          "type":"int",
                          "value":315
+                        }, 
+                        {
+                         "name":"distance",
+                         "type":"int",
+                         "value":25
+                        }, 
+                        {
+                         "name":"velocity",
+                         "type":"float",
+                         "value":1.6
                         }],
                  "rotation":0,
                  "type":"",
@@ -3979,6 +4049,16 @@
                          "name":"direction",
                          "type":"int",
                          "value":90
+                        }, 
+                        {
+                         "name":"distance",
+                         "type":"int",
+                         "value":25
+                        }, 
+                        {
+                         "name":"velocity",
+                         "type":"float",
+                         "value":1.6
                         }],
                  "rotation":0,
                  "type":"",
@@ -4238,6 +4318,16 @@
                          "name":"direction",
                          "type":"int",
                          "value":140
+                        }, 
+                        {
+                         "name":"distance",
+                         "type":"int",
+                         "value":35
+                        }, 
+                        {
+                         "name":"velocity",
+                         "type":"float",
+                         "value":1.4
                         }],
                  "rotation":0,
                  "type":"",
@@ -4256,6 +4346,16 @@
                          "name":"direction",
                          "type":"int",
                          "value":125
+                        }, 
+                        {
+                         "name":"distance",
+                         "type":"int",
+                         "value":50
+                        }, 
+                        {
+                         "name":"velocity",
+                         "type":"float",
+                         "value":1.6
                         }],
                  "rotation":0,
                  "type":"",
@@ -4274,6 +4374,16 @@
                          "name":"direction",
                          "type":"int",
                          "value":295
+                        }, 
+                        {
+                         "name":"distance",
+                         "type":"int",
+                         "value":70
+                        }, 
+                        {
+                         "name":"velocity",
+                         "type":"float",
+                         "value":1.7
                         }],
                  "rotation":0,
                  "type":"",

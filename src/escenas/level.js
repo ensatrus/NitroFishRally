@@ -60,12 +60,13 @@ export default class Level extends Phaser.Scene {
     }
 
     update(t, dt) {
-        this.pez.actualizarAura(this.auraMaxima);
+        this.pez.actualizarAura(this.auraMaxima, dt);
         const tiempoTranscurrido = this.sys.game.loop.time - this.inicioTimer;
         this.HUDManager.actualizarHUD(this.pez.getAura(), this.auraMaxima, tiempoTranscurrido, this.pez.getSpeed());
         this.CameraManager.update(t, dt);
 
-        if (this.restart.isDown) {
+        if (Phaser.Input.Keyboard.JustDown(this.restart)) {
+            this.scene.stop("escenaHUD");
             this.scene.restart();
         }
     }
@@ -101,6 +102,7 @@ export default class Level extends Phaser.Scene {
             if (meta && otroObjeto === this.pez) {
                 this.game.gameManager.terminarNivel(this.sys.game.loop.time - this.inicioTimer, meta.nivel, this.pez.getAura(), this.auraMaxima);
                 this.scene.start(this.configNivel.escenaSalida);
+                this.scene.stop("escenaHUD");
             }
         }
 

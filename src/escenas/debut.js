@@ -76,7 +76,7 @@ export default class Debut extends Phaser.Scene {
         this.load.tilemapTiledJSON('Mapa3', './assets/json/Mapa3.tmj');
         this.load.image('fondoPalmares', './assets/sprites/fondoPalmares.jpg');
         this.load.image('tronco', './assets/sprites/tronco.png');
-        this.load.json("tronco_t", "./assets/json/log.json");
+        this.load.tilemapTiledJSON("troncoCollider", "./assets/json/tronco.tmj");
         this.load.image("roca1", "./assets/sprites/roca1.png");
         this.load.image("roca2", "./assets/sprites/roca2.png");
         this.load.image('rock3', './assets/sprites/rock3.png');

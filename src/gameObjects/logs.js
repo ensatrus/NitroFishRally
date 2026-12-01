@@ -1,4 +1,6 @@
 export default class Log extends Phaser.Physics.Matter.Sprite {
+    static #verticesCollider;
+
     #fuerzaEmpuje;
     #empujar;
     #velocidad;
@@ -6,16 +8,24 @@ export default class Log extends Phaser.Physics.Matter.Sprite {
     #distancia;
     #mX;
     #mY;
+    #scale;
     #moviendoIda = true;
 
     constructor(scene, x, y, textura, pez, velocidad = 1, direccion = 0, distancia = 0) {
 
-        super(scene.matter.world, x, y, textura, null, {
-            shape: scene.cache.json.get('tronco_t').log,
+        super(scene.matter.world, x, y, textura, null);
+
+        this.#scale = 0.35;
+
+        const vertices = this.#obtenerVerticesCollider(scene);
+        const body = scene.matter.add.fromVertices(x, y, vertices, {
             friction: 0,
             ignoreGravity: true,
             frictionAir: 0
         });
+        this.setExistingBody(body);
+        this.setScale(this.#scale);
+        this.setOrigin(0.5, 0.5);
 
         this.pez = pez;
         this.#empujar = false;
@@ -25,7 +35,6 @@ export default class Log extends Phaser.Physics.Matter.Sprite {
         this.#direccion = direccion;
         this.setFixedRotation();
         this.setMass(100000);
-        this.setScale(0.22)
 
         this.scene.add.existing(this);
 
@@ -41,6 +50,32 @@ export default class Log extends Phaser.Physics.Matter.Sprite {
         this.#mX = x;
         this.#mY = y;
         this.#movimiento();
+    }
+
+    #obtenerVerticesCollider(scene) {
+        const tilemapData = scene.cache.tilemap.get("troncoCollider");
+
+        const imageLayer = tilemapData.data.layers.find((layer) => layer.type === "imagelayer");
+        const objectLayer = tilemapData.data.layers.find((layer) => layer.type === "objectgroup");
+        const collider = objectLayer && objectLayer.objects.find((object) => Array.isArray(object.polygon));
+
+        const rotacion = Phaser.Math.DegToRad(collider.rotation || 0);
+        const cos = Math.cos(rotacion);
+        const sin = Math.sin(rotacion);
+        const origenX = (objectLayer.x || 0) + collider.x - imageLayer.x - imageLayer.imagewidth / 2;
+        const origenY = (objectLayer.y || 0) + collider.y - imageLayer.y - imageLayer.imageheight / 2;
+
+        let verticesCollider = collider.polygon.map((punto) => {
+            const x = origenX + punto.x;
+            const y = origenY + punto.y;
+
+            return {
+                x: x * cos - y * sin,
+                y: x * sin + y * cos
+            };
+        });
+
+        return verticesCollider;
     }
 
     #movimiento() {

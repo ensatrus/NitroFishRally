@@ -59,11 +59,11 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
         this.#marchaAtras = -0.25; // Factor de aceleración al ir marcha atrás
         this.#stoppingFrictionDivider = 350; // Se divide el freno entre este numero para obtener la fricción del pez al frenar
         this.#frenoDivider = 2000; // Se divide la velocidad del pez entre este numero para obtener la fuerza de frenado
-        this.#minSpeedForAuraFactor = Math.PI; // Se multiplica este numero por la aceleración para obtener la velocidad mínima a partir de la cual el pez empieza a generar aura
+        this.#minSpeedForAuraFactor = 1.7; // Se multiplica este numero por la aceleración para obtener la velocidad mínima a partir de la cual el pez empieza a generar aura
         this.#aceleracionDivider = 6300; // Se divide la aceleración entre este numero para obtener la fuerza de aceleración del pez
         this.#derrapeMargen = 0.1; // Margen del derrape, el factor minimo por el que se multiplica la fricción del pez
         this.#ultimoChoque = 0; // Tiempo del último choque
-        this.#cooldownChoque = 100; // Cooldown de perdida en ms 
+        this.#cooldownChoque = 200; // Cooldown de perdida en ms 
         this.#maxPerdidaChoque = 5000; // Cantidad máxima de aura que puedes perder
         this.#velocidadPreChoque = 0; // Velocidad del pez antes del choque
 
@@ -141,11 +141,11 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
     }
 
 
-    actualizarAura(auraMax) {
-        const velocidad = this.getSpeed()*3;
+    actualizarAura(auraMax, dt) {
+        const velocidad = this.getSpeed();
         const minVelocidad = this.#minSpeedForAuraFactor * this.aceleracion;
 
-        const incrementoAura = Phaser.Math.Clamp(velocidad - minVelocidad, -minVelocidad, (this.aceleracion+this.control)*2);
+        const incrementoAura = Phaser.Math.Clamp(velocidad - minVelocidad, -minVelocidad, (this.aceleracion+this.control)) * dt;
 
         this.aura = Math.max(0, Math.min(auraMax * this.multOverdrive + this.margenOverdrive, this.aura + incrementoAura));
     }

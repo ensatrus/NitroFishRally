@@ -17,8 +17,7 @@ import Nivel3 from './escenas/niveles/nivel3.js';
 const gameManager = new GameManager();
 
 const game = new Phaser.Game({
-  type: Phaser.CANVAS,
-  canvas: document.getElementById('juego'),
+  type: Phaser.AUTO,
   width: 800,
   height: 600,
   scale: {
