@@ -59,13 +59,13 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
         this.#marchaAtras = -0.25; // Factor de aceleración al ir marcha atrás
         this.#stoppingFrictionDivider = 350; // Se divide el freno entre este numero para obtener la fricción del pez al frenar
         this.#frenoDivider = 2000; // Se divide la velocidad del pez entre este numero para obtener la fuerza de frenado
-        this.#minSpeedForAuraFactor = 1.7; // Se multiplica este numero por la aceleración para obtener la velocidad mínima a partir de la cual el pez empieza a generar aura
+        this.#minSpeedForAuraFactor = 1.32; // Se multiplica este numero por la aceleración para obtener la velocidad mínima a partir de la cual el pez empieza a generar aura
         this.#aceleracionDivider = 6300; // Se divide la aceleración entre este numero para obtener la fuerza de aceleración del pez
         this.#derrapeMargen = 0.1; // Margen del derrape, el factor minimo por el que se multiplica la fricción del pez
         this.#ultimoChoque = 0; // Tiempo del último choque
         this.#cooldownChoque = 200; // Cooldown de perdida en ms 
-        this.#maxPerdidaChoque = 5000; // Cantidad máxima de aura que puedes perder
-        this.#velocidadPreChoque = 0; // Velocidad del pez antes del choque
+        this.#maxPerdidaChoque = 45000; // Cantidad máxima de aura que puedes perder
+        this.#velocidadPreChoque = { x: 0, y: 0 }; // Velocidad del pez antes del choque
 
         this.#configurarColisiones();
     }
@@ -85,7 +85,8 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
 
     preUpdate(time, delta) {
         super.preUpdate(time, delta);
-        this.#velocidadPreChoque = this.getSpeed();
+        const velocidad = this.getVelocity();
+        this.#velocidadPreChoque = { x: velocidad.x, y: velocidad.y };
     }
 
     actualizarPasoFisico() {
@@ -230,21 +231,34 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
 
                 if (p.bodyA.isSensor || p.bodyB.isSensor) return;
 
-                const isPez = p.bodyA.parent === this.body || p.bodyB.parent === this.body;
+                const isPezA = p.bodyA.parent === this.body;
+                const isPezB = p.bodyB.parent === this.body;
 
-                if (isPez) {
-                    this.procesarChoque();
+                if (isPezA || isPezB) {
+                    const velocidad = this.#velocidadPreChoque;
+                    const rapidez = Math.hypot(velocidad.x, velocidad.y);
+                    const normal = p.collision.normal;
+                    const factorIncidencia = rapidez > 0
+                        ? Phaser.Math.Clamp(
+                            Math.abs(velocidad.x * normal.x + velocidad.y * normal.y) / rapidez,
+                            0,
+                            1
+                        )
+                        : 0;
+
+                    this.procesarChoque(factorIncidencia);
                 }
             });
         });
     }
 
-    procesarChoque() {
+    procesarChoque(factorIncidencia = 1) {
         const tiempoActual = this.scene.time.now;
         if (tiempoActual - this.#ultimoChoque < this.#cooldownChoque) return;
 
-        const factor = Phaser.Math.Clamp(this.#velocidadPreChoque / this.getMaxSpeed(), 0, 1);
-        const auraPerdida = factor * this.#maxPerdidaChoque;
+        const rapidez = Math.hypot(this.#velocidadPreChoque.x, this.#velocidadPreChoque.y);
+        const factorVelocidad = Phaser.Math.Clamp(rapidez / this.getMaxSpeed(), 0, 1);
+        const auraPerdida = factorVelocidad * this.#maxPerdidaChoque * factorIncidencia;
 
         if (auraPerdida > 0) {
             this.aura = Math.max(0, this.aura - auraPerdida);

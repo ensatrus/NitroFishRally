@@ -5,12 +5,16 @@ import Warning from "../gameObjects/warning.js";
 import Waterflow from "../gameObjects/waterflow.js";
 import Meta from "../gameObjects/meta.js";
 import Heron from "../gameObjects/heron.js";
+import Nivel1 from "../escenas/niveles/nivel1.js";
+import Nivel2 from "../escenas/niveles/nivel2.js";
+import Nivel3 from "../escenas/niveles/nivel3.js";
 
 export default class GameManager {
     preload() {}
 
     constructor() {
         this.tNivel = [undefined, undefined, undefined];
+        this.rNivel = [Nivel1.config.requisitos, Nivel2.config.requisitos, Nivel3.config.requisitos];
 
         this.statsPez = {
             aceleracion: 5,
@@ -36,6 +40,9 @@ export default class GameManager {
     getTiempoNivel(nivel) {
         return this.tNivel[nivel - 1];
     }
+    getRequisitosNivel(nivel) {
+        return this.rNivel[nivel - 1];
+    }
 
     terminarNivel(tiempo, nivel, aura, auraMin){
 
@@ -43,7 +50,7 @@ export default class GameManager {
 
     }
 
-    crearTexturaConMascara(scene, textura, vertices, depth = 0) {
+    crearTexturaConMascara(scene, textura, vertices, depth = 0, repetirTextura = false) {
 
         let minX = vertices[0].x;
         let maxX = vertices[0].x;
@@ -75,14 +82,23 @@ export default class GameManager {
         graficoMascara.fillStyle(0xffffff, 1);
         graficoMascara.fillPoints(puntosLocales, true);
 
-        const mascara = graficoMascara.createGeometryMask();
-        const imagen = scene.add.image(centroX, centroY, textura)
-            .setDisplaySize(ancho, alto)
-            .setDepth(depth)
-            .setMask(mascara);
+        const imagen = repetirTextura
+            ? scene.add.tileSprite(centroX, centroY, ancho, alto, textura).setOrigin(0.5).setDepth(depth)
+            : scene.add.image(centroX, centroY, textura).setDisplaySize(ancho, alto).setDepth(depth);
+        let mascara;
+
+        if (scene.sys.game.renderer.type === Phaser.WEBGL) {
+            imagen.enableFilters();
+            mascara = imagen.filters.external.addMask(graficoMascara, false, scene.cameras.main);
+        } else {
+            mascara = graficoMascara.createGeometryMask();
+            imagen.setMask(mascara);
+        }
 
         scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-            imagen.clearMask(false);
+            if (imagen.mask) {
+                imagen.clearMask(false);
+            }
             mascara.destroy();
             graficoMascara.destroy();
         });
@@ -190,7 +206,7 @@ export default class GameManager {
                                     direction = property.value-90;
                                 }
                                 if (property.name === "force"){
-                                    force = property.value/20000;
+                                    force = property.value/12000;
                                 }
                             }
                         }

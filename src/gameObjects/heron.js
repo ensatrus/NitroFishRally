@@ -71,7 +71,11 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
 
     #establecerOpacidadImagen(alpha) {
         this.#imagen.setAlpha(alpha);
-        this.#imagen.mask.geometryMask.setAlpha(alpha);
+
+        const geometriaMascara = this.#imagen.mask && this.#imagen.mask.geometryMask;
+        if (geometriaMascara) {
+            geometriaMascara.setAlpha(alpha);
+        }
     }
 
     estaPezDentro() {

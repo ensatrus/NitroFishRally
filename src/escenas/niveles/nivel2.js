@@ -1,14 +1,17 @@
 import Level from "../level.js";
 
 export default class Nivel2 extends Level {
+    static config = {
+        key: "nivel2",
+        mapa: "Mapa2",
+        escalaMapa: 5,
+        fondo: "fondoNivel2",
+        auraMaxima: 350000,
+        escenaSalida: "menuNiveles",
+        requisitos: {oro: 90, plata: 105, bronce: 120}
+    }
+
     constructor() {
-        super({
-            key: "nivel2",
-            mapa: "Mapa2",
-            escalaMapa: 5,
-            fondo: "fondoPrueba2",
-            auraMaxima: 500000,
-            escenaSalida: "menuNiveles"
-        });
+        super(Nivel2.config);
     }
 }

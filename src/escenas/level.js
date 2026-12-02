@@ -4,6 +4,8 @@ import Warning from "../gameObjects/warning.js";
 import Meta from "../gameObjects/meta.js";
 
 export default class Level extends Phaser.Scene {
+    #nivelFinalizado = false;
+
     constructor(config) {
         const escalaMapa = config.escalaMapa === undefined ? 1 : config.escalaMapa;
         const auraMaxima = config.auraMaxima === undefined ? 5000 : config.auraMaxima;
@@ -21,6 +23,8 @@ export default class Level extends Phaser.Scene {
     }
 
     create() {
+        this.#nivelFinalizado = false;
+
         const {fondo, escalaMapa, mapa, auraMaxima, escenaSalida} = this.configNivel;
 
         if (fondo) {
@@ -89,20 +93,24 @@ export default class Level extends Phaser.Scene {
     }
 
     winTrigger = ({pairs}) =>{
-        for (const pair of pairs) {
-            const objetoA = pair.bodyA.parent.gameObject;
-            const objetoB = pair.bodyB.parent.gameObject;
+        if (!this.#nivelFinalizado){
+            for (const pair of pairs) {
+                const objetoA = pair.bodyA.parent.gameObject;
+                const objetoB = pair.bodyB.parent.gameObject;
 
-            const meta = objetoA instanceof Meta? objetoA: 
-                            objetoB instanceof Meta? objetoB
-                            : null;
+                const meta = objetoA instanceof Meta? objetoA: 
+                                objetoB instanceof Meta? objetoB
+                                : null;
 
-            const otroObjeto = meta === objetoA ? objetoB : objetoA;
+                const otroObjeto = meta === objetoA ? objetoB : objetoA;
 
-            if (meta && otroObjeto === this.pez) {
-                this.game.gameManager.terminarNivel(this.sys.game.loop.time - this.inicioTimer, meta.nivel, this.pez.getAura(), this.auraMaxima);
-                this.scene.start(this.configNivel.escenaSalida);
-                this.scene.stop("escenaHUD");
+                if (meta && otroObjeto === this.pez) {
+                    this.#nivelFinalizado = true;
+                    this.game.gameManager.terminarNivel(this.sys.game.loop.time - this.inicioTimer, meta.nivel, this.pez.getAura(), this.auraMaxima);
+                    this.scene.stop("escenaHUD");
+                    this.scene.start(this.configNivel.escenaSalida);
+                    return;
+                }
             }
         }
 

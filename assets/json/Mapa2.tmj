@@ -2277,7 +2277,7 @@
                         {
                          "name":"distance",
                          "type":"int",
-                         "value":40
+                         "value":70
                         }, 
                         {
                          "name":"velocity",

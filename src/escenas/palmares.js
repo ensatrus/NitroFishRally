@@ -13,11 +13,6 @@ export default class Palmares extends Phaser.Scene {
 
           const gameManager = this.game.gameManager;
 
-          // Tiempos a superar (o igualar) para obtener la medalla de oro
-          this.tiempoOro = [100, 120, 180];
-          this.multMedalla = [1, 1.5, 2]; // Multiplicador para plata y bronce
-          this.auraTrofeo = [1000, 2000, 3000];
-
           this.mejoresTiempos = [-1, -1, -1];
 
           this.botones = [];
@@ -81,9 +76,13 @@ export default class Palmares extends Phaser.Scene {
 
      ponerMedalla (tiempo, nivel) {
           const t = Math.floor(tiempo / 1000);
+          const rNiveles = Object.values(this.game.gameManager.getRequisitosNivel(nivel)).sort((tiempo1, tiempo2) => tiempo2 - tiempo1);
           let medalla;
-          for (let i = this.multMedalla.length - 1; i >= 0; i--) {
-               if (t <= this.tiempoOro[nivel - 1] * this.multMedalla[i]) medalla = i;
+
+          for (let i = 0; i < rNiveles.length; i++) {
+               if (t <= rNiveles[i]) {
+                    medalla = i;
+               }
           }
 
           if      (medalla == 2) this.medallas[nivel - 1].play("medallaBronce_idle", true);

@@ -3,9 +3,10 @@ export default class Waterflow extends Phaser.Physics.Matter.Sprite {
     #fuerza;
     #direccion;
     #actualizarCorriente;
+    #animarTextura;
     #imagen;
 
-    constructor(scene, x, y, textura, pez, fuerza = 0.05, direccion = 0, center, vertices,) {
+    constructor(scene, x, y, textura, pez, fuerza, direccion = 0, center, vertices,) {
 
         super(scene.matter.world, x, y, textura, null);
 
@@ -21,10 +22,17 @@ export default class Waterflow extends Phaser.Physics.Matter.Sprite {
         this.setSensor(true);
         scene.add.existing(this);
         this.setVisible(false);
-        this.#imagen = scene.game.gameManager.crearTexturaConMascara(scene, textura, vertices, this.depth);
+        this.#imagen = scene.game.gameManager.crearTexturaConMascara(scene, textura, vertices, this.depth, true);
 
         this.#fuerza = fuerza;
         this.#direccion = direccion;
+        const angulo = Phaser.Math.DegToRad(direccion);
+        this.#animarTextura = (_time, delta) => {
+            const distancia = this.#fuerza * delta * 200;
+            this.#imagen.tilePositionX -= Math.cos(angulo) * distancia;
+            this.#imagen.tilePositionY -= Math.sin(angulo) * distancia;
+        };
+        scene.events.on(Phaser.Scenes.Events.UPDATE, this.#animarTextura);
         this.#configurarDeteccion();
     }
 
@@ -74,6 +82,7 @@ export default class Waterflow extends Phaser.Physics.Matter.Sprite {
             mundo.off('collisionstart', alEmpezarColision);
             mundo.off('collisionend', alTerminarColision);
             mundo.off('beforeupdate', this.#actualizarCorriente);
+            this.scene.events.off(Phaser.Scenes.Events.UPDATE, this.#animarTextura);
         });
     }
 
