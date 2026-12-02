@@ -29,6 +29,7 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
         this.aura = 0;
         this.multOverdrive = 1.5;
         this.margenOverdrive = 500;
+        this.movido = false;
 
         this.setCircle();
         this.setScale(0.2);
@@ -83,6 +84,10 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
         return this.aura;
     }
 
+    getMovido() {
+        return this.movido;
+    }
+
     preUpdate(time, delta) {
         super.preUpdate(time, delta);
         const velocidad = this.getVelocity();
@@ -90,6 +95,7 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
     }
 
     actualizarPasoFisico() {
+
         const derrape = this.getDerrape();
 
         const giroIzq = this.keys.a.isDown || this.keys.left.isDown;
@@ -109,10 +115,12 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
         if (adelante) {
             if (this.getSpeed() < (this.#maxSpeedFactor / this.masa)) this.acelerar(1);
             this.setFrictionAir(derrape * this.masa / this.#drivingFrictionDivider);
+            this.movido = true;
         } 
         else if (atras) {
             this.acelerar(this.#marchaAtras);
             this.setFrictionAir(derrape * this.#marchaAtrasFrictionFactor);
+            this.movido = true;
         } 
         else {
             this.setFrictionAir(derrape * this.#frictionFactor);
