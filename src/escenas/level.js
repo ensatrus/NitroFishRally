@@ -37,7 +37,8 @@ export default class Level extends Phaser.Scene {
         this.auraMaxima = auraMaxima;
         this.game.gameManager.construirNivel(this, mapa, escalaMapa);
         this.pez.setDepth(1);
-        this.inicioTimer = this.sys.game.loop.time;
+        this.inicioTimer;
+        this.timerIniciado = false;
 
         this.HUDManager = new HUDManager(hudescena, this.pez.getMultOverdrive(), escenaSalida);
         this.CameraManager = new CameraManager(this);
@@ -61,7 +62,13 @@ export default class Level extends Phaser.Scene {
 
     update(t, dt) {
         this.pez.actualizarAura(this.auraMaxima, dt);
-        const tiempoTranscurrido = this.sys.game.loop.time - this.inicioTimer;
+        let tiempoTranscurrido = this.timerIniciado ? this.sys.game.loop.time - this.inicioTimer : 0;
+
+        if (this.pez.getMovido() && !this.timerIniciado) {
+            this.inicioTimer = this.sys.game.loop.time;
+            this.timerIniciado = true;
+        }
+
         this.HUDManager.actualizarHUD(this.pez.getAura(), this.auraMaxima, tiempoTranscurrido, this.pez.getSpeed());
         this.CameraManager.update(t, dt);
 
