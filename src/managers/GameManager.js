@@ -10,6 +10,8 @@ export default class GameManager {
     preload() {}
 
     constructor() {
+        this.almacenamiento = window.localStorage;
+        
         this.tNivel = [undefined, undefined, undefined];
 
         this.statsPez = {
@@ -21,6 +23,10 @@ export default class GameManager {
 
     setStatsPez(aceleracion, control, freno) {
         this.statsPez = { aceleracion, control, freno };
+
+        localStorage.setItem("ConfigAc", aceleracion);
+        localStorage.setItem("ConfigFr", control);
+        localStorage.setItem("ConfigCon", freno);
     }
 
     getStatsPez() {
@@ -30,6 +36,38 @@ export default class GameManager {
     setTiempoNivel(nivel, tiempo, aura, auraMin) {
         if ((this.tNivel[nivel - 1] === undefined || tiempo < this.tNivel[nivel - 1]) && aura > auraMin) {
             this.tNivel[nivel - 1] = tiempo;
+        }
+
+        switch (nivel){
+            case 1:
+                if(localStorage.getItem("Record1") != null){
+                    if(localStorage.getItem("Record1") < tiempo){
+                        localStorage.removeItem("Record1");
+                        localStorage.setItem("Record1", tiempo);
+                    }
+                }
+                else localStorage.setItem("Record1", tiempo);
+                break;
+
+            case 2:
+                if(localStorage.getItem("Record2") != null){
+                    if(localStorage.getItem("Record2") < tiempo){
+                        localStorage.removeItem("Record2");
+                        localStorage.setItem("Record2", tiempo);
+                    }
+                }
+                else localStorage.setItem("Record2", tiempo);
+                break;
+
+            case 3:
+                if(localStorage.getItem("Record3") != null){
+                    if(localStorage.getItem("Record3") < tiempo){
+                        localStorage.removeItem("Record3");
+                        localStorage.setItem("Record3", tiempo);
+                    }
+                }
+                else localStorage.setItem("Record3", tiempo);
+                break;
         }
     }
 
