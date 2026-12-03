@@ -49,6 +49,9 @@ export default class Level extends Phaser.Scene {
         this.matter.world.debugConfig.showStaticBody = true;
         this.HUDManager.actualizarAuraHUD(0, this.auraMaxima);
 
+        this.escenaPausa = this.scene.get("escenaPausa");
+        this.escenaPausa.setEscena(this);
+
         const mundo = this.matter.world;
         this.actualizarPez = () => this.pez.actualizarPasoFisico();
         mundo.on("beforeupdate", this.actualizarPez);
@@ -62,6 +65,7 @@ export default class Level extends Phaser.Scene {
         });
 
         this.restart = this.input.keyboard.addKey("R");
+        this.pause = this.input.keyboard.addKey("Enter");
     }
 
     update(t, dt) {
@@ -79,6 +83,10 @@ export default class Level extends Phaser.Scene {
         if (Phaser.Input.Keyboard.JustDown(this.restart)) {
             this.scene.stop("escenaHUD");
             this.scene.restart();
+        }
+
+        if (Phaser.Input.Keyboard.JustDown(this.pause)) {
+            this.pausar();
         }
     }
 
@@ -121,5 +129,16 @@ export default class Level extends Phaser.Scene {
             }
         }
 
+    }
+
+    pausar() {
+        this.scene.pause();
+        this.scene.launch("escenaPausa");
+    }
+
+    reiniciar() {
+        this.scene.stop("escenaHUD");
+        this.scene.stop("escenaPausa");
+        this.scene.restart();
     }
 }
