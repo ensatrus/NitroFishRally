@@ -5,7 +5,7 @@ static config = {
         key: "nivel3",
         mapa: "Mapa3",
         escalaMapa: 5,
-        fondo: "fondoNivel3",
+        fondo: "fondoPrueba3",
         auraMaxima: 450000,
         escenaSalida: "menuNiveles",
         requisitos: {oro: 120, plata: 140, bronce: 160}

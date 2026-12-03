@@ -12,8 +12,7 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
         this.#avisando = false;
         this.#fuerzaEmpuje = fuerzaEmpuje;
 
-        const body = scene.matter.add.fromVertices(center.x, center.y, vertices,{
-            isStatic: true,
+        const body = scene.matter.add.fromVertices(center.x, center.y, vertices, {
             isSensor: true
         });
         this.setExistingBody(body);

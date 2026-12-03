@@ -4468,7 +4468,7 @@
                         {
                          "name":"force",
                          "type":"int",
-                         "value":5
+                         "value":10
                         }],
                  "rotation":0,
                  "type":"",
@@ -4511,7 +4511,7 @@
                         {
                          "name":"force",
                          "type":"int",
-                         "value":5
+                         "value":12
                         }],
                  "rotation":0,
                  "type":"",
@@ -4553,7 +4553,7 @@
                         {
                          "name":"force",
                          "type":"int",
-                         "value":5
+                         "value":7
                         }],
                  "rotation":0,
                  "type":"",
@@ -4595,7 +4595,7 @@
                         {
                          "name":"force",
                          "type":"int",
-                         "value":5
+                         "value":20
                         }],
                  "rotation":0,
                  "type":"",
@@ -4637,7 +4637,7 @@
                         {
                          "name":"force",
                          "type":"int",
-                         "value":5
+                         "value":20
                         }],
                  "rotation":0,
                  "type":"",
@@ -4683,7 +4683,7 @@
                         {
                          "name":"force",
                          "type":"int",
-                         "value":5
+                         "value":9
                         }],
                  "rotation":0,
                  "type":"",
@@ -4729,7 +4729,7 @@
                         {
                          "name":"force",
                          "type":"int",
-                         "value":5
+                         "value":12
                         }],
                  "rotation":0,
                  "type":"",
@@ -4771,7 +4771,7 @@
                         {
                          "name":"force",
                          "type":"int",
-                         "value":5
+                         "value":20
                         }],
                  "rotation":0,
                  "type":"",

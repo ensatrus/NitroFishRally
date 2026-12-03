@@ -251,7 +251,7 @@ export default class GameManager {
 
                         const center = scene.matter.vertices.centre(vertices);
 
-                        new Waterflow(scene, object.x * escala, object.y * escala, "waterflow", scene.pez, force, direction, center, vertices);
+                        new Waterflow(scene, object.x * escala, object.y * escala, "espuma", scene.pez, force, direction, center, vertices);
                         break;
                     }
                     case "heron":{

@@ -81,6 +81,7 @@ export default class Debut extends Phaser.Scene {
         this.load.image("roca2", "./assets/sprites/roca2.png");
         this.load.image('rock3', './assets/sprites/rock3.png');
         this.load.json("rock3_t", "./assets/json/rock3.json");
+        this.load.image('espuma', './assets/sprites/Espuma.jpg');
         this.load.image('waterflow', './assets/sprites/waterflow.png');
         this.load.json("waterflow_t", "./assets/json/waterflow.json");
         this.load.image('heron', './assets/sprites/heron.png');

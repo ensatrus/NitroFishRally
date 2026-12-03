@@ -14,7 +14,6 @@ export default class Waterflow extends Phaser.Physics.Matter.Sprite {
         this.#pezDentro = false;
 
         const body = scene.matter.add.fromVertices(center.x, center.y, vertices, {
-            isStatic: true,
             isSensor: true
         });
         this.setExistingBody(body);
@@ -33,6 +32,7 @@ export default class Waterflow extends Phaser.Physics.Matter.Sprite {
             this.#imagen.tilePositionY -= Math.sin(angulo) * distancia;
         };
         scene.events.on(Phaser.Scenes.Events.UPDATE, this.#animarTextura);
+        this.#imagen.setAlpha(0.5);
         this.#configurarDeteccion();
     }
 
