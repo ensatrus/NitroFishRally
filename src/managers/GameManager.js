@@ -17,6 +17,7 @@ export default class GameManager {
         
         this.tNivel = [undefined, undefined, undefined];
         this.rNivel = [Nivel1.config.requisitos, Nivel2.config.requisitos, Nivel3.config.requisitos];
+        this.multOverdrives = [Nivel1.config.multOverdrive, Nivel2.config.multOverdrive, Nivel3.config.multOverdrive];
 
         this.statsPez = {
             aceleracion: 5,
@@ -178,7 +179,7 @@ export default class GameManager {
             }
         }
         scene.pez = new Pez(scene.matter.world, puntoPez.x * escala, puntoPez.y * escala, direction,
-                            statsPez.aceleracion, statsPez.control, statsPez.freno);
+                            statsPez.aceleracion, statsPez.control, statsPez.freno, this.multOverdrives[scene.configNivel.nivel - 1]);
 
 
         for (const object of objects) {

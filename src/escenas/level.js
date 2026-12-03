@@ -14,6 +14,7 @@ export default class Level extends Phaser.Scene {
 
         this.configNivel = {
             key: config.key,
+            nivel: config.nivel,
             mapa: config.mapa,
             fondo: config.fondo,
             escalaMapa: escalaMapa,

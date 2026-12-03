@@ -85,26 +85,26 @@ export default class Palmares extends Phaser.Scene {
                }
           }
 
-          if      (medalla == 2) this.medallas[nivel - 1].play("medallaBronce_idle", true);
+          if      (medalla == 2) this.medallas[nivel - 1].play("medallaOro_idle", true);
           else if (medalla == 1) this.medallas[nivel - 1].play("medallaPlata_idle", true);
-          else if (medalla == 0) this.medallas[nivel - 1].play("medallaOro_idle", true);
+          else if (medalla == 0) this.medallas[nivel - 1].play("medallaBronce_idle", true);
 
           this.botones[nivel-1].on("pointerover", () => {
                this.cambiarOpacidad(nivel - 1, 1);
                this.medallas[nivel-1].setScale(0.7);
 
-               if      (medalla == 2) this.medallas[nivel - 1].play("medallaBronce_animacion", true);
+               if      (medalla == 2) this.medallas[nivel-1].play("medallaOro_animacion", true);
                else if (medalla == 1) this.medallas[nivel - 1].play("medallaPlata_animacion", true);
-               else if (medalla == 0) this.medallas[nivel - 1].play("medallaOro_animacion", true);
+               else if (medalla == 0) this.medallas[nivel-1].play("medallaBronce_animacion", true);
           });
           
           this.botones[nivel-1].on("pointerout", () => {
                this.cambiarOpacidad(nivel - 1, 0);
                this.medallas[nivel-1].setScale(0.5);
 
-               if      (medalla == 2) this.medallas[nivel - 1].play("medallaBronce_idle", true);
+               if      (medalla == 2) this.medallas[nivel-1].play("medallaOro_idle", true);
                else if (medalla == 1) this.medallas[nivel - 1].play("medallaPlata_idle", true);
-               else if (medalla == 0) this.medallas[nivel - 1].play("medallaOro_idle", true);
+               else if (medalla == 0) this.medallas[nivel-1].play("medallaBronce_idle", true);
           });
      }
 }

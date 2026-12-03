@@ -11,9 +11,9 @@ export default class CameraManager {
     update(t, dt){
         const velocidad = this.scene.pez.getVelocity();
         const rotation = this.scene.pez.getPolarRot();
-        const cameraSpeedPerSecond = 120;
-        const anticipacion = 8;
-        const rotationMult = 10;
+        const cameraSpeedPerSecond = 90;
+        const anticipacion = 9;
+        const rotationMult = 7;
         const targetOffset = new Phaser.Math.Vector2(
             -(velocidad.x + rotation.x * rotationMult)* anticipacion,
             -(velocidad.y + rotation.y * rotationMult)* anticipacion

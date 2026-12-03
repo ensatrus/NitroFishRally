@@ -18,7 +18,7 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
 
 
 
-    constructor(scene, x, y, direccion, aceleracion, control, freno){
+    constructor(scene, x, y, direccion, aceleracion, control, freno, multOverdrive) {
         super(scene, x, y);
 
         this.masa = aceleracion + control + freno;
@@ -27,9 +27,25 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
         this.freno = freno;
         this.direccion = direccion;
         this.aura = 0;
-        this.multOverdrive = 1.5;
-        this.margenOverdrive = 500;
         this.movido = false;
+        this.multOverdrive = multOverdrive;
+        this.margenOverdrive = 50000;
+
+        this.#controlFactor = 4/6; // Sensibilidad de control, ajusta la velocidad de rotación del pez
+        this.#maxSpeedFactor = 305; // Se divide este numero entre la masa para obtener la velocidad máxima del pez
+        this.#drivingFrictionDivider = 1000; // Se divide la masa entre este numero para obtener la fricción del pez al acelerar
+        this.#frictionFactor = 0.035; // El valor máximo de fricción que puede tener el pez al no acelerar
+        this.#marchaAtrasFrictionFactor = 0.04; // El valor máximo de fricción que puede tener el pez al ir marcha atrás
+        this.#marchaAtras = -0.25; // Factor de aceleración al ir marcha atrás
+        this.#stoppingFrictionDivider = 350; // Se divide el freno entre este numero para obtener la fricción del pez al frenar
+        this.#frenoDivider = 2000; // Se divide la velocidad del pez entre este numero para obtener la fuerza de frenado
+        this.#minSpeedForAuraFactor = 1.32; // Se multiplica este numero por la aceleración para obtener la velocidad mínima a partir de la cual el pez empieza a generar aura
+        this.#aceleracionDivider = 10000; // Se divide la aceleración entre este numero para obtener la fuerza de aceleración del pez
+        this.#derrapeMargen = 0.1; // Margen del derrape, el factor minimo por el que se multiplica la fricción del pez
+        this.#ultimoChoque = 0; // Tiempo del último choque
+        this.#cooldownChoque = 200; // Cooldown de perdida en ms 
+        this.#maxPerdidaChoque = 45000; // Cantidad máxima de aura que puedes perder
+        this.#velocidadPreChoque = { x: 0, y: 0 }; // Velocidad del pez antes del choque
 
         this.setCircle();
         this.setScale(0.2);
@@ -51,22 +67,6 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
         };
 
         this.scene.add.existing(this);
-
-        this.#controlFactor = 5/6; // Sensibilidad de control, ajusta la velocidad de rotación del pez
-        this.#maxSpeedFactor = 325; // Se divide este numero entre la masa para obtener la velocidad máxima del pez
-        this.#drivingFrictionDivider = 1000; // Se divide la masa entre este numero para obtener la fricción del pez al acelerar
-        this.#frictionFactor = 0.035; // El valor máximo de fricción que puede tener el pez al no acelerar
-        this.#marchaAtrasFrictionFactor = 0.04; // El valor máximo de fricción que puede tener el pez al ir marcha atrás
-        this.#marchaAtras = -0.25; // Factor de aceleración al ir marcha atrás
-        this.#stoppingFrictionDivider = 350; // Se divide el freno entre este numero para obtener la fricción del pez al frenar
-        this.#frenoDivider = 2000; // Se divide la velocidad del pez entre este numero para obtener la fuerza de frenado
-        this.#minSpeedForAuraFactor = 1.32; // Se multiplica este numero por la aceleración para obtener la velocidad mínima a partir de la cual el pez empieza a generar aura
-        this.#aceleracionDivider = 6300; // Se divide la aceleración entre este numero para obtener la fuerza de aceleración del pez
-        this.#derrapeMargen = 0.1; // Margen del derrape, el factor minimo por el que se multiplica la fricción del pez
-        this.#ultimoChoque = 0; // Tiempo del último choque
-        this.#cooldownChoque = 200; // Cooldown de perdida en ms 
-        this.#maxPerdidaChoque = 45000; // Cantidad máxima de aura que puedes perder
-        this.#velocidadPreChoque = { x: 0, y: 0 }; // Velocidad del pez antes del choque
 
         this.#configurarColisiones();
     }
@@ -111,6 +111,27 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
         }
 
         this.dirToAngle();
+
+         const { x, y } = this.getVelocity();
+        const rapidez = Math.hypot(x, y);
+
+        if (rapidez > 0.01) {
+            const rumboVelocidad = Math.atan2(y, x);
+            const diferencia = Phaser.Math.Angle.Wrap(
+                this.rotation - rumboVelocidad
+            );
+
+            const giroMaximo = Phaser.Math.DegToRad(this.#controlFactor);
+            const giro = Phaser.Math.Clamp(diferencia, -giroMaximo, giroMaximo);
+
+            const cos = Math.cos(giro);
+            const sin = Math.sin(giro);
+
+            this.setVelocity(
+                x * cos - y * sin,
+                x * sin + y * cos
+            );
+        }
 
         if (adelante) {
             if (this.getSpeed() < (this.#maxSpeedFactor / this.masa)) this.acelerar(1);
@@ -177,6 +198,11 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
 
     rotar(angulo) {
         this.direccion += angulo;
+    }
+
+    trasladarVelocidad(){
+        ;
+
     }
 
     dirToAngle() {
