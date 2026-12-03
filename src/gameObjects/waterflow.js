@@ -73,16 +73,19 @@ export default class Waterflow extends Phaser.Physics.Matter.Sprite {
         };
 
         this.#actualizarCorriente = () => this.#aplicarCorriente();
+        const sceneEvents = this.scene.events;
+        const actualizarCorriente = this.#actualizarCorriente;
+        const animarTextura = this.#animarTextura;
 
         mundo.on('collisionstart', alEmpezarColision);
         mundo.on('collisionend', alTerminarColision);
-        mundo.on('beforeupdate', this.#actualizarCorriente);
+        mundo.on('beforeupdate', actualizarCorriente);
 
-        this.scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+        sceneEvents.once(Phaser.Scenes.Events.SHUTDOWN, () => {
             mundo.off('collisionstart', alEmpezarColision);
             mundo.off('collisionend', alTerminarColision);
-            mundo.off('beforeupdate', this.#actualizarCorriente);
-            this.scene.events.off(Phaser.Scenes.Events.UPDATE, this.#animarTextura);
+            mundo.off('beforeupdate', actualizarCorriente);
+            sceneEvents.off(Phaser.Scenes.Events.UPDATE, animarTextura);
         });
     }
 
