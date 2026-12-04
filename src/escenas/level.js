@@ -53,6 +53,9 @@ export default class Level extends Phaser.Scene {
         this.escenaPausa = this.scene.get("escenaPausa");
         this.escenaPausa.setEscena(this);
 
+        this.escenaFin = this.scene.get("escenaFin");
+        this.escenaFin.setEscena(this);
+
         const mundo = this.matter.world;
         this.actualizarPez = () => this.pez.actualizarPasoFisico();
         mundo.on("beforeupdate", this.actualizarPez);
@@ -130,7 +133,6 @@ export default class Level extends Phaser.Scene {
                 }
             }
         }
-
     }
 
     pausar() {

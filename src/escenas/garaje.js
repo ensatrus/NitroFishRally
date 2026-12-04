@@ -25,7 +25,6 @@ export default class Garaje extends Phaser.Scene{
         boton.setScrollFactor(0);
 
         boton.on("pointerdown", () => {
-            this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
             this.scene.start("menuPrincipal"); 
         });
 
@@ -46,6 +45,7 @@ export default class Garaje extends Phaser.Scene{
             acMin.setFillStyle(0x00d0d0);
             acMid.setFillStyle(0x3287d1);
             acMax.setFillStyle(0x3287d1);
+            this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
 
         this.add.text(130, 420, "Aceleración Mínima",{
@@ -65,6 +65,7 @@ export default class Garaje extends Phaser.Scene{
             acMid.setFillStyle(0x00d0d0);
             acMin.setFillStyle(0x3287d1);
             acMax.setFillStyle(0x3287d1);
+            this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
 
         this.add.text(130, 470, "Aceleración Media",{
@@ -84,6 +85,7 @@ export default class Garaje extends Phaser.Scene{
             acMax.setFillStyle(0x00d0d0);
             acMid.setFillStyle(0x3287d1);
             acMin.setFillStyle(0x3287d1);
+            this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
 
         this.add.text(130, 520, "Aceleración Máxima",{
@@ -103,6 +105,7 @@ export default class Garaje extends Phaser.Scene{
             frMin.setFillStyle(0x00d0d0);
             frMid.setFillStyle(0x3287d1);
             frMax.setFillStyle(0x3287d1);
+            this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
 
         this.add.text(260, 420, "Freno Mínimo",{
@@ -122,6 +125,7 @@ export default class Garaje extends Phaser.Scene{
             frMid.setFillStyle(0x00d0d0);
             frMin.setFillStyle(0x3287d1);
             frMax.setFillStyle(0x3287d1);
+            this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
 
         this.add.text(260, 470, "Freno Medio",{
@@ -141,6 +145,7 @@ export default class Garaje extends Phaser.Scene{
             frMax.setFillStyle(0x00d0d0);
             frMid.setFillStyle(0x3287d1);
             frMin.setFillStyle(0x3287d1);
+            this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
 
         this.add.text(250, 520, "Freno Máximo",{
@@ -160,6 +165,7 @@ export default class Garaje extends Phaser.Scene{
             ctrMin.setFillStyle(0x00d0d0);
             ctrMid.setFillStyle(0x3287d1);
             ctrMax.setFillStyle(0x3287d1);
+            this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
 
         this.add.text(370, 420, "Control Mínimo",{
@@ -179,6 +185,7 @@ export default class Garaje extends Phaser.Scene{
             ctrMid.setFillStyle(0x00d0d0);
             ctrMin.setFillStyle(0x3287d1);
             ctrMax.setFillStyle(0x3287d1);
+            this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
 
         this.add.text(370, 470, "Control Medio",{
@@ -198,6 +205,7 @@ export default class Garaje extends Phaser.Scene{
             ctrMax.setFillStyle(0x00d0d0);
             ctrMid.setFillStyle(0x3287d1);
             ctrMin.setFillStyle(0x3287d1);
+            this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
 
         this.add.text(370, 520, "Control Máximo",{
@@ -227,11 +235,9 @@ export default class Garaje extends Phaser.Scene{
     }
 
     update() {
-        const masaActual = this.aceleracion + this.control + this.freno;
+        const masaActual = this.game.gameManager.calcMasa();
 
-        this.masaHUD.setText(`Masa: ${masaActual}`);
+        this.masaHUD.setText(`Masa: ${masaActual.toFixed(1)}`);
         this.maxSpeedHUD.setText(`Velocidad Máxima: ${((325*6)/(masaActual)).toFixed(0)} km/h`);
-
-
     }
 }

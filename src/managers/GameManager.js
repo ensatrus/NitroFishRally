@@ -10,9 +10,16 @@ import Nivel2 from "../escenas/niveles/nivel2.js";
 import Nivel3 from "../escenas/niveles/nivel3.js";
 
 export default class GameManager {
-    preload() {}
+
+    #multAc;
+    #multCon;
+    #multFr;
 
     constructor() {
+        this.#multAc = 1.8;
+        this.#multCon = 0.8;
+        this.#multFr = 0.4;
+
         this.almacenamiento = window.localStorage;
         
         this.tNivel = [undefined, undefined, undefined];
@@ -32,12 +39,13 @@ export default class GameManager {
         this.statsPez = {
             aceleracion: 5,
             control: 5,
-            freno: 5
+            freno: 5,
+            masa: 15
         };
     }
 
     setStatsPez(aceleracion, control, freno) {
-        this.statsPez = { aceleracion, control, freno };
+        this.statsPez = { aceleracion, control, freno, masa: this.calcMasa() };
 
         localStorage.setItem("ConfigAc", aceleracion);
         localStorage.setItem("ConfigFr", control);
@@ -97,7 +105,12 @@ export default class GameManager {
             this.desbloqueados[nivel] = true;
             this.almacenamiento.setItem("desbloqueados", nivel+1);
         }
+    }
 
+    calcMasa() {
+        return this.statsPez.aceleracion * this.#multAc +
+               this.statsPez.control * this.#multCon +
+               this.statsPez.freno * this.#multFr;
     }
 
     resetProgress() {
@@ -201,7 +214,7 @@ export default class GameManager {
             }
         }
         scene.pez = new Pez(scene.matter.world, puntoPez.x * escala, puntoPez.y * escala, direction,
-                            statsPez.aceleracion, statsPez.control, statsPez.freno, this.multOverdrives[scene.configNivel.nivel - 1]);
+                            statsPez.aceleracion, statsPez.control, statsPez.freno, statsPez.masa, this.multOverdrives[scene.configNivel.nivel - 1]);
 
 
         for (const object of objects) {
