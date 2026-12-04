@@ -47,8 +47,18 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
         this.#maxPerdidaChoque = 40000; // Cantidad máxima de aura que puedes perder
         this.#velocidadPreChoque = { x: 0, y: 0 }; // Velocidad del pez antes del choque
 
-        this.setCircle();
+        const { Bodies, Body } = Phaser.Physics.Matter.Matter;
         this.setScale(0.2);
+
+        const cabeza = Bodies.circle(0, 0, 4, { isSensor: false, label: "cabeza" });
+        const centro = Bodies.circle(-28, 0, 4, { isSensor: false, label: "centro" });
+        const cola = Bodies.circle(28, 0, 4, { isSensor: false, label: "cola" });
+        
+        this.setExistingBody(Body.create({ parts: [cabeza, centro, cola] }));
+        this.setPosition(x, y);
+        this.setOrigin(0.5, 0.5);
+
+        
         this.setFriction(0.01, 0.01, 30);
         this.setFixedRotation();
         this.setMass(this.masa);
@@ -112,7 +122,7 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
 
         this.dirToAngle();
 
-         const { x, y } = this.getVelocity();
+        const { x, y } = this.getVelocity();
         const rapidez = Math.hypot(x, y);
 
         if (rapidez > 0.01) {
@@ -211,7 +221,7 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
             this.angle = this.direccion - 360;
         } 
         else {
-            this.angle = this.direccion;
+            this.setAngle(this.direccion);
         }
     }
 
