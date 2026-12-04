@@ -336,7 +336,7 @@ export default class GameManager {
             else if (object.point) {
                 switch(name){
                     case "rock":{
-                        new Rock(scene, object.x * escala, object.y * escala, "rock3", scene.pez);
+                        new Rock(scene, object.x * escala, object.y * escala, "roca2", scene.pez);
                         break;
                     }
                     case "log": {
