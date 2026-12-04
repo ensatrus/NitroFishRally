@@ -18,10 +18,10 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
 
 
 
-    constructor(scene, x, y, direccion, aceleracion, control, freno, multOverdrive) {
+    constructor(scene, x, y, direccion, aceleracion, control, freno, masa, multOverdrive) {
         super(scene, x, y);
 
-        this.masa = aceleracion + control + freno;
+        this.masa = masa;
         this.aceleracion = aceleracion;
         this.control = control;
         this.freno = freno;
@@ -208,11 +208,6 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
 
     rotar(angulo) {
         this.direccion += angulo;
-    }
-
-    trasladarVelocidad(){
-        ;
-
     }
 
     dirToAngle() {
