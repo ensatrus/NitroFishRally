@@ -18,6 +18,15 @@ export default class GameManager {
         this.tNivel = [undefined, undefined, undefined];
         this.rNivel = [Nivel1.config.requisitos, Nivel2.config.requisitos, Nivel3.config.requisitos];
         this.multOverdrives = [Nivel1.config.multOverdrive, Nivel2.config.multOverdrive, Nivel3.config.multOverdrive];
+        this.desbloqueados = [true, false, false];
+        if(this.almacenamiento.getItem("desbloqueados") === null){
+            this.almacenamiento.setItem("desbloqueados", 1);
+        }
+        else{
+            for (let i = 0; i < this.almacenamiento.getItem("desbloqueados"); i++) {
+                this.desbloqueados[i] = true;
+            }
+        }
 
         this.statsPez = {
             aceleracion: 5,
@@ -86,7 +95,20 @@ export default class GameManager {
     terminarNivel(tiempo, nivel, aura, auraMin){
 
         this.setTiempoNivel(nivel , tiempo, aura, auraMin);
+        this.desbloqueados[nivel] = true;
+        this.almacenamiento.setItem("desbloqueados", nivel+1);
 
+    }
+
+    resetProgress() {
+        this.desbloqueados = [true, false, false];
+        this.almacenamiento.setItem("desbloqueados", 1);
+        this.almacenamiento.setItem("Record1", null);
+        this.almacenamiento.setItem("Record2", null);
+        this.almacenamiento.setItem("Record3", null);
+        this.almacenamiento.setItem("ConfigAc", 5);
+        this.almacenamiento.setItem("ConfigFr", 5);
+        this.almacenamiento.setItem("ConfigCon", 5);
     }
 
     crearTexturaConMascara(scene, textura, vertices, depth = 0, repetirTextura = false) {

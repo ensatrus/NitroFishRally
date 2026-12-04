@@ -214,7 +214,7 @@ export default class Garaje extends Phaser.Scene{
             fontFamily: "Arial"
         }).setOrigin(0.5).setScrollFactor(0);
 
-        this.maxSpeedHUD = this.add.text(600, 500, `Velocidad Máxima: ${(1350/(this.aceleracion + this.control + this.freno)).toFixed(0)} km/h`, {
+        this.maxSpeedHUD = this.add.text(600, 500, `Velocidad Máxima: ${((325*6)/(this.aceleracion + this.control + this.freno)).toFixed(0)} km/h`, {
             fontSize: "18px",
             fill: "#ffffff",
             fontStyle: "bold",
@@ -230,7 +230,7 @@ export default class Garaje extends Phaser.Scene{
         const masaActual = this.aceleracion + this.control + this.freno;
 
         this.masaHUD.setText(`Masa: ${masaActual}`);
-        this.maxSpeedHUD.setText(`Velocidad Máxima: ${(1350/(masaActual)).toFixed(0)} km/h`);
+        this.maxSpeedHUD.setText(`Velocidad Máxima: ${((325*6)/(masaActual)).toFixed(0)} km/h`);
 
 
     }

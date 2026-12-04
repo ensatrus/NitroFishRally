@@ -52,6 +52,10 @@ export default class MenuPrincipal extends Phaser.Scene{
             this.scene.start("palmares"); 
         });
 
+        botonOpciones.on("pointerdown", () => {
+            this.scene.start("opciones"); 
+        });
+
         const textoJugar = this.add.text(300, 250, "Jugar",{
             fontSize: "40px",
             fill: "#a0a0a0",
