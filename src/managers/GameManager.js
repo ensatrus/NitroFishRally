@@ -47,10 +47,8 @@ export default class GameManager {
         return this.statsPez;
     }
 
-    setTiempoNivel(nivel, tiempo, aura, auraMin) {
-        if ((this.tNivel[nivel - 1] === undefined || tiempo < this.tNivel[nivel - 1]) && aura > auraMin) {
-            this.tNivel[nivel - 1] = tiempo;
-        }
+    setTiempoNivel(nivel, tiempo) {
+        this.tNivel[nivel - 1] = tiempo;
 
         switch (nivel){
             case 1:
@@ -93,10 +91,11 @@ export default class GameManager {
     }
 
     terminarNivel(tiempo, nivel, aura, auraMin){
-
-        this.setTiempoNivel(nivel , tiempo, aura, auraMin);
-        this.desbloqueados[nivel] = true;
-        this.almacenamiento.setItem("desbloqueados", nivel+1);
+        if ((this.tNivel[nivel - 1] === undefined || tiempo < this.tNivel[nivel - 1]) && aura > auraMin) {
+            this.setTiempoNivel(nivel , tiempo, aura, auraMin);
+            this.desbloqueados[nivel] = true;
+            this.almacenamiento.setItem("desbloqueados", nivel+1);
+        }
 
     }
 
