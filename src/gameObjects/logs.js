@@ -15,7 +15,7 @@ export default class Log extends Phaser.Physics.Matter.Sprite {
 
         super(scene.matter.world, x, y, textura, null);
 
-        this.#scale = 0.35;
+        this.#scale = 0.25;
 
         const vertices = this.#obtenerVerticesCollider(scene);
         const body = scene.matter.add.fromVertices(x, y, vertices, {

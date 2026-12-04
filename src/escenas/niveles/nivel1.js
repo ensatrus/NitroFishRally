@@ -7,10 +7,10 @@ export default class Nivel1 extends Level {
         mapa: "Mapa1",
         escalaMapa: 5,
         fondo: "fondoNivel1",
-        auraMaxima: 300000,
+        auraMaxima: 400000,
         escenaSalida: "menuNiveles",
-        requisitos: {oro: 90, plata: 105, bronce: 120},
-        multOverdrive: 2
+        requisitos: {oro: 80, plata: 95, bronce: 110},
+        multOverdrive: 1.5
     }
 
     constructor() {
