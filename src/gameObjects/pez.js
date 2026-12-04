@@ -185,7 +185,7 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
         const velocidad = this.getSpeed();
         const minVelocidad = 4 + this.#minSpeedForAuraFactor * (this.aceleracion + this.control - this.freno);
 
-        const incrementoAura = Phaser.Math.Clamp(velocidad - minVelocidad, -minVelocidad, (this.control)*2) * dt;
+        const incrementoAura = Phaser.Math.Clamp(velocidad - minVelocidad, -minVelocidad, (this.masa)*(2/3)) * dt;
 
         this.aura = Math.max(0, Math.min(auraMax * this.multOverdrive + this.margenOverdrive, this.aura + incrementoAura));
     }

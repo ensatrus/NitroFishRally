@@ -23,6 +23,7 @@ export default class GameManager {
             this.almacenamiento.setItem("desbloqueados", 1);
         }
         else{
+            console.log("Desbloqueados: " + this.almacenamiento.getItem("desbloqueados"));
             for (let i = 0; i < this.almacenamiento.getItem("desbloqueados"); i++) {
                 this.desbloqueados[i] = true;
             }
