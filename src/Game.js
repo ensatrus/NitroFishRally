@@ -14,8 +14,10 @@ import Nivel1 from './escenas/niveles/nivel1.js';
 import Nivel2 from './escenas/niveles/nivel2.js';
 import Nivel3 from './escenas/niveles/nivel3.js';
 import EscenaPausa from './escenas/escenaPausa.js';
+import MenuFinal from './escenas/menuFinal.js';
 import Opciones from './escenas/opciones.js';
 import EscenaFin from './escenas/escenaFin.js';
+
 
 const gameManager = new GameManager();
 
@@ -28,7 +30,7 @@ const game = new Phaser.Game({
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH
   },
-scene: [Debut, TituloInicio, MenuPrincipal, MenuNiveles, MenuPruebas, Palmares, PruebaHUD, PruebaPiezas, PruebaConstructorNiveles, Garaje, EscenaHUD, Nivel1, Nivel2, Nivel3, EscenaPausa, Opciones, EscenaFin],  
+scene: [Debut, TituloInicio, MenuPrincipal, MenuNiveles, MenuPruebas, Palmares, PruebaHUD, PruebaPiezas, PruebaConstructorNiveles, Garaje, EscenaHUD, Nivel1, Nivel2, Nivel3, EscenaPausa, MenuFinal, Opciones, EscenaFin],  
 physics: {
     default: 'matter',
     matter:{

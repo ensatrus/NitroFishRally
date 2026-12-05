@@ -125,9 +125,9 @@ export default class Level extends Phaser.Scene {
 
                 if (meta && otroObjeto === this.pez) {
                     this.#nivelFinalizado = true;
-                    this.game.gameManager.terminarNivel(this.sys.game.loop.time - this.inicioTimer, meta.nivel, this.pez.getAura(), this.auraMaxima);
+                    this.game.gameManager.terminarNivel(this, this.sys.game.loop.time - this.inicioTimer, meta.nivel, this.pez.getAura(), this.auraMaxima);
                     this.scene.stop("escenaHUD");
-                    this.scene.start(this.configNivel.escenaSalida);
+                    // this.scene.start(this.configNivel.escenaSalida);
                     this.events.emit("finNivel");
                     return;
                 }

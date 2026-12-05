@@ -99,12 +99,35 @@ export default class GameManager {
         return this.rNivel[nivel - 1];
     }
 
-    terminarNivel(tiempo, nivel, aura, auraMin){
-        if ((this.tNivel[nivel - 1] === undefined || tiempo < this.tNivel[nivel - 1]) && aura > auraMin) {
-            this.setTiempoNivel(nivel , tiempo, aura, auraMin);
+    terminarNivel(scene, tiempo, nivel, aura, auraMin){
+        let resultado = false;
+        let medalla;
+
+        if (aura > auraMin) {
+            resultado = true;
+        
+            const tSec = Math.floor(tiempo / 1000);
+            const req = this.getRequisitosNivel(nivel);
+
+            if (tSec <= req.oro) {
+                medalla = "MEDALLA DE ORO";
+            } else if (tSec <= req.plata) {
+                medalla = "MEDALLA DE PLATA";
+            } else if (tSec <= req.bronce) {
+                medalla = "MEDALLA DE BRONCE";
+            }
+
+            if ((this.tNivel[nivel - 1] === undefined || tiempo < this.tNivel[nivel - 1])) {
+                this.setTiempoNivel(nivel , tiempo, aura, auraMin);
+            }
+
             this.desbloqueados[nivel] = true;
             this.almacenamiento.setItem("desbloqueados", nivel+1);
         }
+ 
+        scene.scene.pause();
+        scene.scene.launch("menuFinal");
+        scene.scene.get("menuFinal").setDatos(scene, resultado, medalla, tiempo);
     }
 
     calcMasa() {
