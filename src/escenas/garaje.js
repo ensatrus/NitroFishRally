@@ -20,7 +20,9 @@ export default class Garaje extends Phaser.Scene{
         this.freno = stats.freno;
 
         const colorLibre = 0x000000;
-        const colorPulsado = 0x00d0d0;
+        const colorMin = 0x59FF00;   
+        const colorMid = 0xFFD900;   
+        const colorMax = 0xFF0000;   
 
         const anchoBotones = 100;
         const altoBotones = 50;
@@ -40,194 +42,239 @@ export default class Garaje extends Phaser.Scene{
             fontFamily: "WRC_Roman"
         }).setOrigin(0.5).setAbove(boton).setScrollFactor(0);
 
-        let acMin = this.add.rectangle(130, 520, anchoBotones, altoBotones, this.aceleracion === 3 ? colorPulsado : colorLibre);
+        this.add.text(130, 560, "Aceleración",{
+            fontSize: "14px",
+            fill: "#ffffff",
+            fontFamily: "WRC_Roman"
+        }).setOrigin(0.5).setScrollFactor(0);
+
+        this.add.text(250, 560, "Freno",{
+            fontSize: "14px",
+            fill: "#ffffff",
+            fontFamily: "WRC_Roman"
+        }).setOrigin(0.5).setScrollFactor(0);
+
+        this.add.text(370, 560, "Control",{
+            fontSize: "14px",
+            fill: "#ffffff",
+            fontFamily: "WRC_Roman"
+        }).setOrigin(0.5).setScrollFactor(0);
+
+        let txtAcMin = this.add.text(130, 520, "MIN",{
+            fontSize: "14px",
+            fill: this.aceleracion === 3 ? "#000000" : "#ffffff",
+            fontFamily: "WRC_Roman"
+        }).setOrigin(0.5).setScrollFactor(0).setDepth(2);
+
+        let txtAcMed = this.add.text(130, 470, "MED",{
+            fontSize: "14px",
+            fill: this.aceleracion === 5 ? "#000000" : "#ffffff",
+            fontFamily: "WRC_Roman"
+        }).setOrigin(0.5).setScrollFactor(0).setDepth(2);
+
+        let txtAcMax = this.add.text(130, 420, "MAX",{
+            fontSize: "14px",
+            fill: this.aceleracion === 7 ? "#000000" : "#ffffff",
+            fontFamily: "WRC_Roman"
+        }).setOrigin(0.5).setScrollFactor(0).setDepth(2);
+        
+        let txtFrMin = this.add.text(250, 520, "MIN",{
+            fontSize: "14px",
+            fill: this.freno === 3 ? "#000000" : "#ffffff",
+            fontFamily: "WRC_Roman"
+        }).setOrigin(0.5).setScrollFactor(0).setDepth(2);
+        
+        let txtFrMed = this.add.text(250, 470, "MED",{
+            fontSize: "14px",
+            fill: this.freno === 5 ? "#000000" : "#ffffff",
+            fontFamily: "WRC_Roman"
+        }).setOrigin(0.5).setScrollFactor(0).setDepth(2);
+
+        let txtFrMax = this.add.text(250, 420, "MAX",{
+            fontSize: "14px",
+            fill: this.freno === 7 ? "#000000" : "#ffffff",
+            fontFamily: "WRC_Roman"
+        }).setOrigin(0.5).setScrollFactor(0).setDepth(2);
+        
+        let txtCtrMin = this.add.text(370, 520, "MIN",{
+            fontSize: "14px",
+            fill: this.control === 3 ? "#000000" : "#ffffff",
+            fontFamily: "WRC_Roman"
+        }).setOrigin(0.5).setScrollFactor(0).setDepth(2);
+
+        let txtCtrMed = this.add.text(370, 470, "MED",{
+            fontSize: "14px",
+            fill: this.control === 5 ? "#000000" : "#ffffff",
+            fontFamily: "WRC_Roman"
+        }).setOrigin(0.5).setScrollFactor(0).setDepth(2);
+
+        let txtCtrMax = this.add.text(370, 420, "MAX",{
+            fontSize: "14px",
+            fill: this.control === 7 ? "#000000" : "#ffffff",
+            fontFamily: "WRC_Roman"
+        }).setOrigin(0.5).setScrollFactor(0).setDepth(2);
+
+        let acMin = this.add.rectangle(130, 520, anchoBotones, altoBotones, this.aceleracion === 3 ? colorMin : colorLibre);
         
         acMin.setInteractive();
         acMin.setScrollFactor(0);
 
         acMin.on("pointerdown", () => {
             this.aceleracion = 3;
-            acMin.setFillStyle(colorPulsado);
+            acMin.setFillStyle(colorMin);
             acMid.setFillStyle(colorLibre);
             acMax.setFillStyle(colorLibre);
+
+            txtAcMin.setColor("#000000");
+            txtAcMed.setColor("#ffffff");
+            txtAcMax.setColor("#ffffff");
+
             this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
 
-        this.add.text(130, 520, "MIN",{
-            fontSize: "14px",
-            fill: "#ffffff",
-            fontFamily: "WRC_Roman"
-        }).setOrigin(0.5).setAbove(acMin).setScrollFactor(0);
-
-        let acMid = this.add.rectangle(130, 470, anchoBotones, altoBotones, this.aceleracion === 5 ? colorPulsado : colorLibre);
+        let acMid = this.add.rectangle(130, 470, anchoBotones, altoBotones, this.aceleracion === 5 ? colorMid : colorLibre);
         
         acMid.setInteractive();
         acMid.setScrollFactor(0);
 
         acMid.on("pointerdown", () => {
             this.aceleracion = 5;
-            acMid.setFillStyle(colorPulsado);
+            acMid.setFillStyle(colorMid);
             acMin.setFillStyle(colorLibre);
             acMax.setFillStyle(colorLibre);
+
+            txtAcMed.setColor("#000000");
+            txtAcMin.setColor("#ffffff");
+            txtAcMax.setColor("#ffffff");
+
             this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
 
-        this.add.text(130, 470, "MED",{
-            fontSize: "14px",
-            fill: "#ffffff",
-            fontFamily: "WRC_Roman"
-        }).setOrigin(0.5).setAbove(acMid).setScrollFactor(0);
-
-        let acMax = this.add.rectangle(130, 420, anchoBotones, altoBotones, this.aceleracion === 7 ? colorPulsado : colorLibre);
+        let acMax = this.add.rectangle(130, 420, anchoBotones, altoBotones, this.aceleracion === 7 ? colorMax : colorLibre);
         
         acMax.setInteractive();
         acMax.setScrollFactor(0);
 
         acMax.on("pointerdown", () => {
             this.aceleracion = 7;
-            acMax.setFillStyle(colorPulsado);
+            acMax.setFillStyle(colorMax);
             acMid.setFillStyle(colorLibre);
             acMin.setFillStyle(colorLibre);
+
+            txtAcMax.setColor("#000000");
+            txtAcMed.setColor("#ffffff");
+            txtAcMin.setColor("#ffffff");
+
             this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
 
-        this.add.text(130, 420, "MAX",{
-            fontSize: "14px",
-            fill: "#ffffff",
-            fontFamily: "WRC_Roman"
-        }).setOrigin(0.5).setAbove(acMax).setScrollFactor(0);
-
-        let frMin = this.add.rectangle(250, 520, anchoBotones, altoBotones, this.freno === 3 ? colorPulsado : colorLibre);
+        let frMin = this.add.rectangle(250, 520, anchoBotones, altoBotones, this.freno === 3 ? colorMin : colorLibre);
         
         frMin.setInteractive();
         frMin.setScrollFactor(0);
 
         frMin.on("pointerdown", () => {
             this.freno = 3;
-            frMin.setFillStyle(colorPulsado);
+            frMin.setFillStyle(colorMin);
             frMid.setFillStyle(colorLibre);
             frMax.setFillStyle(colorLibre);
+
+            txtFrMin.setColor("#000000");
+            txtFrMed.setColor("#ffffff");
+            txtFrMax.setColor("#ffffff");
+
             this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
 
-        this.add.text(250, 520, "MIN",{
-            fontSize: "14px",
-            fill: "#ffffff",
-            fontFamily: "WRC_Roman"
-        }).setOrigin(0.5).setAbove(frMin).setScrollFactor(0);
-
-        let frMid = this.add.rectangle(250, 470, anchoBotones, altoBotones, this.freno === 5 ? colorPulsado : colorLibre);
+        let frMid = this.add.rectangle(250, 470, anchoBotones, altoBotones, this.freno === 5 ? colorMid : colorLibre);
         
         frMid.setInteractive();
         frMid.setScrollFactor(0);
 
         frMid.on("pointerdown", () => {
             this.freno = 5;
-            frMid.setFillStyle(colorPulsado);
+            frMid.setFillStyle(colorMid);
             frMin.setFillStyle(colorLibre);
             frMax.setFillStyle(colorLibre);
+
+            txtFrMed.setColor("#000000");
+            txtFrMin.setColor("#ffffff");
+            txtFrMax.setColor("#ffffff");
+
             this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
 
-        this.add.text(250, 470, "MED",{
-            fontSize: "14px",
-            fill: "#ffffff",
-            fontFamily: "WRC_Roman"
-        }).setOrigin(0.5).setAbove(frMid).setScrollFactor(0);
-
-        let frMax = this.add.rectangle(250, 420, anchoBotones, altoBotones, this.freno === 7 ? colorPulsado : colorLibre);
+        let frMax = this.add.rectangle(250, 420, anchoBotones, altoBotones, this.freno === 7 ? colorMax : colorLibre);
         
         frMax.setInteractive();
         frMax.setScrollFactor(0);
 
         frMax.on("pointerdown", () => {
             this.freno = 7;
-            frMax.setFillStyle(colorPulsado);
+            frMax.setFillStyle(colorMax);
             frMid.setFillStyle(colorLibre);
             frMin.setFillStyle(colorLibre);
+
+            txtFrMax.setColor("#000000");
+            txtFrMed.setColor("#ffffff");
+            txtFrMin.setColor("#ffffff");
+
             this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
 
-        this.add.text(250, 420, "MAX",{
-            fontSize: "14px",
-            fill: "#ffffff",
-            fontFamily: "WRC_Roman"
-        }).setOrigin(0.5).setAbove(frMax).setScrollFactor(0);
-
-        let ctrMin = this.add.rectangle(370, 520, anchoBotones, altoBotones, this.control === 3 ? colorPulsado : colorLibre);
+        let ctrMin = this.add.rectangle(370, 520, anchoBotones, altoBotones, this.control === 3 ? colorMin : colorLibre);
         
         ctrMin.setInteractive();
         ctrMin.setScrollFactor(0);
 
         ctrMin.on("pointerdown", () => {
             this.control = 3;
-            ctrMin.setFillStyle(colorPulsado);
+            ctrMin.setFillStyle(colorMin);
             ctrMid.setFillStyle(colorLibre);
             ctrMax.setFillStyle(colorLibre);
+
+            txtCtrMin.setColor("#000000");
+            txtCtrMed.setColor("#ffffff");
+            txtCtrMax.setColor("#ffffff");
+
             this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
 
-        this.add.text(370, 520, "MIN",{
-            fontSize: "14px",
-            fill: "#ffffff",
-            fontFamily: "WRC_Roman"
-        }).setOrigin(0.5).setAbove(ctrMin).setScrollFactor(0);
-
-        let ctrMid = this.add.rectangle(370, 470, anchoBotones, altoBotones, this.control === 5 ? colorPulsado : colorLibre);
+        let ctrMid = this.add.rectangle(370, 470, anchoBotones, altoBotones, this.control === 5 ? colorMid : colorLibre);
         
         ctrMid.setInteractive();
         ctrMid.setScrollFactor(0);
 
         ctrMid.on("pointerdown", () => {
             this.control = 5;
-            ctrMid.setFillStyle(colorPulsado);
+            ctrMid.setFillStyle(colorMid);
             ctrMin.setFillStyle(colorLibre);
             ctrMax.setFillStyle(colorLibre);
+
+            txtCtrMed.setColor("#000000");
+            txtCtrMin.setColor("#ffffff");
+            txtCtrMax.setColor("#ffffff");
+
             this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
 
-        this.add.text(370, 470, "MED",{
-            fontSize: "14px",
-            fill: "#ffffff",
-            fontFamily: "WRC_Roman"
-        }).setOrigin(0.5).setAbove(ctrMid).setScrollFactor(0);
-
-        let ctrMax = this.add.rectangle(370, 420, anchoBotones, altoBotones, this.control === 7 ? colorPulsado : colorLibre);
+        let ctrMax = this.add.rectangle(370, 420, anchoBotones, altoBotones, this.control === 7 ? colorMax : colorLibre);
         
         ctrMax.setInteractive();
         ctrMax.setScrollFactor(0);
 
         ctrMax.on("pointerdown", () => {
             this.control = 7;
-            ctrMax.setFillStyle(colorPulsado);
+            ctrMax.setFillStyle(colorMax);
             ctrMid.setFillStyle(colorLibre);
             ctrMin.setFillStyle(colorLibre);
+
+            txtCtrMax.setColor("#000000");
+            txtCtrMed.setColor("#ffffff");
+            txtCtrMin.setColor("#ffffff");
+
             this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
-
-        this.add.text(370, 420, "MAX",{
-            fontSize: "14px",
-            fill: "#ffffff",
-            fontFamily: "WRC_Roman"
-        }).setOrigin(0.5).setAbove(ctrMid).setScrollFactor(0);
-
-        this.add.text(130, 560, "Aceleración",{
-            fontSize: "14px",
-            fill: "#ffffff",
-            fontFamily: "WRC_Roman"
-        }).setOrigin(0.5).setAbove(ctrMax).setScrollFactor(0);
-
-        this.add.text(250, 560, "Freno",{
-            fontSize: "14px",
-            fill: "#ffffff",
-            fontFamily: "WRC_Roman"
-        }).setOrigin(0.5).setAbove(ctrMax).setScrollFactor(0);
-
-        this.add.text(370, 560, "Control",{
-            fontSize: "14px",
-            fill: "#ffffff",
-            fontFamily: "WRC_Roman"
-        }).setOrigin(0.5).setAbove(ctrMax).setScrollFactor(0);
 
         this.masaHUD = this.add.text(600, 450, `Masa: ${this.aceleracion + this.control + this.freno}`, {
             fontSize: "18px",
@@ -254,8 +301,6 @@ export default class Garaje extends Phaser.Scene{
                 bottom: 8
             }
         }).setOrigin(0.5).setScrollFactor(0);
-
-
 
         this.cameras.main.fadeIn(400, 0, 0, 0); 
     }
