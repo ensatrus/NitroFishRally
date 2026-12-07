@@ -20,6 +20,49 @@ export default class MenuNiveles extends Phaser.Scene{
             f5: this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.F5)
         }
 
+        this.boton1 = this.add.rectangle(125, 440, 90, 50, this.coloresDesbloqueado[this.desbloqueados[0] ? 0 : 1])
+            .setInteractive({ useHandCursor: true })
+            .setScrollFactor(0)
+            .setVisible(false);
+
+        this.boton1.on("pointerdown", () => this.scene.start("nivel1"));
+
+        this.texto1 = this.add.text(125, 440, "Nivel 1", {
+            fontSize: "18px", fill: "#ffffff", fontStyle: "bold", fontFamily: "Arial"
+        }).setOrigin(0.5).setVisible(false);
+
+        this.boton2 = this.add.rectangle(325, 325, 90, 50, this.coloresDesbloqueado[this.desbloqueados[1] ? 0 : 1])
+            .setInteractive({ useHandCursor: true })
+            .setScrollFactor(0)
+            .setVisible(false);
+            
+        this.boton2.on("pointerdown", () => {
+            if (this.desbloqueados[1]) this.scene.start("nivel2");
+        });
+
+        this.texto2 = this.add.text(325, 325, "Nivel 2", {
+            fontSize: "18px", fill: "#ffffff", fontStyle: "bold", fontFamily: "Arial"
+        }).setOrigin(0.5).setVisible(false);
+
+        this.boton3 = this.add.rectangle(450, 85, 90, 50, this.coloresDesbloqueado[this.desbloqueados[2] ? 0 : 1])
+            .setInteractive({ useHandCursor: true })
+            .setScrollFactor(0)
+            .setVisible(false);
+
+        this.boton3.on("pointerdown", () => {
+            if (this.desbloqueados[2]) this.scene.start("nivel3");
+        });
+
+        this.texto3 = this.add.text(450, 85, "Nivel 3", {
+            fontSize: "18px", fill: "#ffffff", fontStyle: "bold", fontFamily: "Arial"
+        }).setOrigin(0.5).setVisible(false);
+
+        this.botones = [
+            { boton: this.boton1, texto: this.texto1 },
+            { boton: this.boton2, texto: this.texto2 },
+            { boton: this.boton3, texto: this.texto3 }
+        ];
+
         this.zona1 = this.add.circle(235, 440, 10, this.coloresDesbloqueado[this.desbloqueados[0] ? 0 : 1]);
         this.zona1.setDepth(10);
         this.zona2 = this.add.circle(450, 340, 10, this.coloresDesbloqueado[this.desbloqueados[1] ? 0 : 1]);
@@ -29,77 +72,53 @@ export default class MenuNiveles extends Phaser.Scene{
 
         const zonas = [this.zona1, this.zona2, this.zona3];
 
+        this.zonaActiva = -1;
+
         zonas.forEach((zona, indice) => {
             if (this.desbloqueados[indice]) {
                 zona.setInteractive({ useHandCursor: true });
             }
 
             zona.on('pointerover', () => {
-                zona.setScale(1.1);
-                zona.setFillStyle(0xffffff);
+                if (this.zonaActiva !== indice) {
+                    zona.setScale(1.2);
+                    zona.setFillStyle(0xffffff);
+                }
             });
 
             zona.on('pointerout', () => {
-                zona.setScale(1);
-                zona.setFillStyle(this.coloresDesbloqueado[0]);
+                if (this.zonaActiva !== indice) {
+                    zona.setScale(1);
+                    zona.setFillStyle(this.coloresDesbloqueado[0]);
+                }
+            });
+
+            zona.on('pointerdown', () => {
+                const pulsada = (this.zonaActiva === indice);
+
+                this.botones.forEach(grupo => {
+                    grupo.boton.setVisible(false);
+                    grupo.texto.setVisible(false);
+                });
+
+                zonas.forEach((z, i) => {
+                    if (this.desbloqueados[i]) {
+                        z.setScale(1);
+                        z.setFillStyle(this.coloresDesbloqueado[0]);
+                    }
+                });
+
+                if (pulsada) {
+                    this.zonaActiva = -1;
+                } else {
+                    this.zonaActiva = indice;
+                    zona.setScale(1.3);             
+                    zona.setFillStyle(0xffffff);    
+                    this.botones[indice].boton.setVisible(true);
+                    this.botones[indice].texto.setVisible(true);
+                }
             });
         });
-
-        this.boton1 = this.add.rectangle(125, 440, 90, 50, this.coloresDesbloqueado[this.desbloqueados[0] ? 0 : 1]);
-
-        this.boton1.setInteractive();
-        this.boton1.setScrollFactor(0);
-
-        this.boton1.on("pointerdown", () => this.scene.start("nivel1"));
-        
-        this.add.text(125, 440, "Nivel 1",{
-            fontSize: "18px",
-            fill: "#ffffff",
-            fontStyle: "bold",
-            fontFamily: "Arial"
-        }).setOrigin(0.5)
-
-        this.boton2 = this.add.rectangle(325, 325, 90, 50, this.coloresDesbloqueado[this.desbloqueados[1] ? 0 : 1]);
-
-        this.boton2.setInteractive();
-        this.boton2.setScrollFactor(0);
-
-        this.boton2.on("pointerdown", () => {
-            if (this.desbloqueados[1]) {
-                this.scene.start("nivel2");
-            }
-            else{
-                console.log("Nivel 2 bloqueado. Completa el nivel 1 para desbloquearlo. (f1 para desbloquar todo)");
-            }
-        });
-
-        this.add.text(325, 325, "Nivel 2",{
-            fontSize: "18px",
-            fill: "#ffffff",
-            fontStyle: "bold",
-            fontFamily: "Arial"
-        }).setOrigin(0.5)
-
-        this.boton3 = this.add.rectangle(450, 85, 90, 50, this.coloresDesbloqueado[this.desbloqueados[2] ? 0 : 1]);
-
-        this.boton3.setInteractive();
-        this.boton3.setScrollFactor(0);
-
-        this.boton3.on("pointerdown", () => {
-            if (this.desbloqueados[2]) {
-                this.scene.start("nivel3");
-            }
-            else{
-                console.log("Nivel 3 bloqueado. Completa el nivel 2 para desbloquearlo. (f1 para desbloquar todo)");
-            }
-        });
-
-        this.add.text(450, 85, "Nivel 3",{
-            fontSize: "18px",
-            fill: "#ffffff",
-            fontStyle: "bold",
-            fontFamily: "Arial"
-        }).setOrigin(0.5)
 
         this.botonVolver = this.add.rectangle(100, 100, 150, 50, 0x3287d1);
         
