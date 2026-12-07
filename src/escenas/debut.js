@@ -23,6 +23,7 @@ export default class Debut extends Phaser.Scene {
                 fill: '#ffffff'
             }
         });
+
         percentText.setOrigin(0.5, 0.5);
 
         var assetText = this.make.text({
@@ -72,6 +73,8 @@ export default class Debut extends Phaser.Scene {
         this.load.image("fondoPrueba3", "./assets/sprites/Nivel_3.png")
         this.load.font("Reloj Digital", "./assets/fonts/CursedTimerUlil-Aznm.ttf", "truetype");
         this.load.font("Velocidad", "./assets/fonts/AmericanCaptainPatrius02Fre-PvPd.ttf", "truetype");
+        this.load.font("WRC_Bold", "./assets/fonts/WRCCleanBold.ttf", "truetype");
+        this.load.font("WRC_Roman", "./assets/fonts/WRCCleanRoman.ttf", "truetype");
         this.load.image('Circuit', './assets/sprites/Circuit.png');
         this.load.json('Circuit_t', './assets/json/circuit.json');
         this.load.tilemapTiledJSON('Mapa1', './assets/json/Mapa1.tmj');

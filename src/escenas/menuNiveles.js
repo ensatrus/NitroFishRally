@@ -20,18 +20,20 @@ export default class MenuNiveles extends Phaser.Scene{
             f5: this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.F5)
         }
 
-        this.boton1 = this.add.rectangle(125, 440, 90, 50, this.coloresDesbloqueado[this.desbloqueados[0] ? 0 : 1])
+        this.boton1 = this.add.rectangle(325, 500, 90, 50, this.coloresDesbloqueado[this.desbloqueados[0] ? 0 : 1])
             .setInteractive({ useHandCursor: true })
             .setScrollFactor(0)
             .setVisible(false);
 
         this.boton1.on("pointerdown", () => this.scene.start("nivel1"));
 
-        this.texto1 = this.add.text(125, 440, "Nivel 1", {
-            fontSize: "18px", fill: "#ffffff", fontStyle: "bold", fontFamily: "Arial"
+        this.texto1 = this.add.text(325, 500, "Nivel 1", {
+            fontSize: "22px", 
+            fill: "#ffffff", 
+            fontFamily: "WRC_Roman"
         }).setOrigin(0.5).setVisible(false);
 
-        this.boton2 = this.add.rectangle(325, 325, 90, 50, this.coloresDesbloqueado[this.desbloqueados[1] ? 0 : 1])
+        this.boton2 = this.add.rectangle(300, 275, 90, 50, this.coloresDesbloqueado[this.desbloqueados[1] ? 0 : 1])
             .setInteractive({ useHandCursor: true })
             .setScrollFactor(0)
             .setVisible(false);
@@ -40,11 +42,13 @@ export default class MenuNiveles extends Phaser.Scene{
             if (this.desbloqueados[1]) this.scene.start("nivel2");
         });
 
-        this.texto2 = this.add.text(325, 325, "Nivel 2", {
-            fontSize: "18px", fill: "#ffffff", fontStyle: "bold", fontFamily: "Arial"
+        this.texto2 = this.add.text(300, 275, "Nivel 2", {
+            fontSize: "22px", 
+            fill: "#ffffff", 
+            fontFamily: "WRC_Roman"
         }).setOrigin(0.5).setVisible(false);
 
-        this.boton3 = this.add.rectangle(450, 85, 90, 50, this.coloresDesbloqueado[this.desbloqueados[2] ? 0 : 1])
+        this.boton3 = this.add.rectangle(650, 160, 90, 50, this.coloresDesbloqueado[this.desbloqueados[2] ? 0 : 1])
             .setInteractive({ useHandCursor: true })
             .setScrollFactor(0)
             .setVisible(false);
@@ -53,8 +57,10 @@ export default class MenuNiveles extends Phaser.Scene{
             if (this.desbloqueados[2]) this.scene.start("nivel3");
         });
 
-        this.texto3 = this.add.text(450, 85, "Nivel 3", {
-            fontSize: "18px", fill: "#ffffff", fontStyle: "bold", fontFamily: "Arial"
+        this.texto3 = this.add.text(650, 160, "Nivel 3", {
+            fontSize: "22px", 
+            fill: "#ffffff", 
+            fontFamily: "WRC_Roman"
         }).setOrigin(0.5).setVisible(false);
 
         this.botones = [
@@ -120,18 +126,17 @@ export default class MenuNiveles extends Phaser.Scene{
             });
         });
 
-        this.botonVolver = this.add.rectangle(100, 100, 150, 50, 0x3287d1);
+        this.botonVolver = this.add.rectangle(100, 70, 100, 50, 0x3287d1);
         
         this.botonVolver.setInteractive();
         this.botonVolver.setScrollFactor(0);
 
         this.botonVolver.on("pointerdown", () => this.scene.start("menuPrincipal"));
 
-        this.add.text(100, 100, "Volver",{
-            fontSize: "18px",
+        this.add.text(100, 70, "Volver",{
+            fontSize: "25px",
             fill: "#ffffff",
-            fontStyle: "bold",
-            fontFamily: "Arial"
+            fontFamily: "WRC_Roman"
             
         }).setOrigin(0.5).setAbove(this.botonVolver).setScrollFactor(0, 0);
         

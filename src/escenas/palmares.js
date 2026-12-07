@@ -45,17 +45,16 @@ export default class Palmares extends Phaser.Scene {
                this.ponerMedalla(this.mejoresTiempos[i], i + 1);
           }
 
-          let botonVolver = this.add.rectangle(100, 100, 150, 50, 0x3287d1);
+          let botonVolver = this.add.rectangle(100, 70, 100, 50, 0x3287d1);
 
           botonVolver.setInteractive();
 
           botonVolver.on("pointerdown", () => this.scene.start("menuPrincipal"));
 
-          this.add.text(100, 100, "Volver",{
-               fontSize: "18px",
+          this.add.text(100, 70, "Volver",{
+               fontSize: "25px",
                fill: "#ffffff",
-               fontStyle: "bold",
-               fontFamily: "Arial"
+               fontFamily: "WRC_Roman"
           }).setOrigin(0.5).setAbove(botonVolver).setScrollFactor(0, 0);
 
           this.cameras.main.fadeIn(400, 0, 0, 0);
