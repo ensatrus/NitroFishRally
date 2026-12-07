@@ -65,6 +65,7 @@ export default class Debut extends Phaser.Scene {
         this.load.image("fondoNivel1", "./assets/niveles/level1.png");
         this.load.image("fondoNivel2", "./assets/niveles/level2.png");
         this.load.image("fondoNivel3", "./assets/niveles/level3.png");
+        this.load.image("mapaJapon", "./assets/sprites/mapaJapon.png");
         this.load.image("placeholderBackground", "./assets/sprites/background-placeholder.png")
         this.load.image("fondoPrueba1", "./assets/sprites/Esquema-Circuito1.png");
         this.load.image("fondoPrueba2", "./assets/sprites/Nivel_2.png");

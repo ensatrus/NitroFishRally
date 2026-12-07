@@ -7,33 +7,59 @@ export default class MenuNiveles extends Phaser.Scene{
 
         this.desbloqueados = this.game.gameManager.desbloqueados;
 
-        this.coloresDesbloqueado = [0x3287d1, 0x404040]; 
+        this.coloresDesbloqueado = [0xffd700, 0xa0a0a0]; 
 
-        this.add.rectangle(400, 300, 800, 600, 0x333333);
+        const fondo = this.add.rectangle(400, 300, 800, 600, 0x2E41B3);
+        fondo.setDepth(-1);
+
+        this.add.image(0, 0, "mapaJapon").setOrigin(0, 0);
 
         this.keys = {
             f1: this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.F1),
             f4: this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.F4),
             f5: this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.F5)
         }
-        
-        
 
-        this.boton1 = this.add.rectangle(400, 100, 200, 50, this.coloresDesbloqueado[this.desbloqueados[0] ? 0 : 1]);
+        this.zona1 = this.add.circle(235, 440, 10, this.coloresDesbloqueado[this.desbloqueados[0] ? 0 : 1]);
+        this.zona1.setDepth(10);
+        this.zona2 = this.add.circle(450, 340, 10, this.coloresDesbloqueado[this.desbloqueados[1] ? 0 : 1]);
+        this.zona2.setDepth(10);
+        this.zona3 = this.add.circle(550, 85, 10, this.coloresDesbloqueado[this.desbloqueados[2] ? 0 : 1]);
+        this.zona3.setDepth(10);
+
+        const zonas = [this.zona1, this.zona2, this.zona3];
+
+        zonas.forEach((zona, indice) => {
+            if (this.desbloqueados[indice]) {
+                zona.setInteractive({ useHandCursor: true });
+            }
+
+            zona.on('pointerover', () => {
+                zona.setScale(1.1);
+                zona.setFillStyle(0xffffff);
+            });
+
+            zona.on('pointerout', () => {
+                zona.setScale(1);
+                zona.setFillStyle(this.coloresDesbloqueado[0]);
+            });
+        });
+
+        this.boton1 = this.add.rectangle(125, 440, 90, 50, this.coloresDesbloqueado[this.desbloqueados[0] ? 0 : 1]);
 
         this.boton1.setInteractive();
         this.boton1.setScrollFactor(0);
 
         this.boton1.on("pointerdown", () => this.scene.start("nivel1"));
-
-        this.add.text(400, 100, "Nivel 1",{
+        
+        this.add.text(125, 440, "Nivel 1",{
             fontSize: "18px",
             fill: "#ffffff",
             fontStyle: "bold",
             fontFamily: "Arial"
         }).setOrigin(0.5)
 
-        this.boton2 = this.add.rectangle(400, 200, 200, 50, this.coloresDesbloqueado[this.desbloqueados[1] ? 0 : 1]);
+        this.boton2 = this.add.rectangle(325, 325, 90, 50, this.coloresDesbloqueado[this.desbloqueados[1] ? 0 : 1]);
 
         this.boton2.setInteractive();
         this.boton2.setScrollFactor(0);
@@ -47,14 +73,14 @@ export default class MenuNiveles extends Phaser.Scene{
             }
         });
 
-        this.add.text(400, 200, "Nivel 2",{
+        this.add.text(325, 325, "Nivel 2",{
             fontSize: "18px",
             fill: "#ffffff",
             fontStyle: "bold",
             fontFamily: "Arial"
         }).setOrigin(0.5)
 
-        this.boton3 = this.add.rectangle(400, 300, 200, 50, this.coloresDesbloqueado[this.desbloqueados[2] ? 0 : 1]);
+        this.boton3 = this.add.rectangle(450, 85, 90, 50, this.coloresDesbloqueado[this.desbloqueados[2] ? 0 : 1]);
 
         this.boton3.setInteractive();
         this.boton3.setScrollFactor(0);
@@ -68,7 +94,7 @@ export default class MenuNiveles extends Phaser.Scene{
             }
         });
 
-        this.add.text(400, 300, "Nivel 3",{
+        this.add.text(450, 85, "Nivel 3",{
             fontSize: "18px",
             fill: "#ffffff",
             fontStyle: "bold",
@@ -90,7 +116,7 @@ export default class MenuNiveles extends Phaser.Scene{
             
         }).setOrigin(0.5).setAbove(this.botonVolver).setScrollFactor(0, 0);
         
-        this.cameras.main.fadeIn(200, 0, 0, 0); 
+        this.cameras.main.fadeIn(1000, 0, 0, 0); 
     }
 
     update(){
