@@ -15,11 +15,11 @@ export default class GameManager {
     #multCon;
     #multFr;
 
-    constructor() {
+    constructor(debugPhysics = false) {
         this.#multAc = 1.8;
         this.#multCon = 0.8;
         this.#multFr = 0.4;
-        this.debug = true;
+        this.debug = debugPhysics;
 
         this.almacenamiento = window.localStorage;
         
@@ -58,7 +58,12 @@ export default class GameManager {
 
     applyDebugToScene(scene) {
         if (scene.matter && scene.matter.world) {
-            scene.matter.world.drawDebug = this.debug;
+            const world = scene.matter.world;
+            if (this.debug && !world.debugGraphic) {
+                world.createDebugGraphic();
+            } else {
+                world.drawDebug = this.debug;
+            }
         }
     }
 
@@ -66,8 +71,8 @@ export default class GameManager {
         this.statsPez = { aceleracion, control, freno, masa: this.calcMasa() };
 
         localStorage.setItem("ConfigAc", aceleracion);
-        localStorage.setItem("ConfigFr", control);
-        localStorage.setItem("ConfigCon", freno);
+        localStorage.setItem("ConfigCon", control);
+        localStorage.setItem("ConfigFr", freno);
         localStorage.setItem("ConfigMasa", this.calcMasa());
     }
 
@@ -335,6 +340,7 @@ export default class GameManager {
                         const sin = Math.sin(rotation);
                         const vertices = [];
                         let force;
+                        let timer = 0.6;
 
                         for (const point of object.polygon) {
                             vertices.push({
@@ -348,12 +354,15 @@ export default class GameManager {
                                 if (property.name === "force"){
                                     force = property.value;
                                 }
+                                if (property.name === "timer") {
+                                    timer = property.value;
+                                }
                             }
                         }
 
                         const center = scene.matter.vertices.centre(vertices);
 
-                        new Heron(scene, object.x * escala, object.y * escala, "heron", scene.pez, force, center, vertices);
+                        new Heron(scene, object.x * escala, object.y * escala, "heron", scene.pez, force, center, vertices, timer);
                         break;
                     }
                     case "meta":{

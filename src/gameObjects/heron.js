@@ -3,16 +3,19 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
     #avisando;
     #fuerzaEmpuje;
     #imagen;
-    #delay;
+    #timer;
 
-    constructor(scene, x, y, textura, pez, fuerzaEmpuje = 0, center, vertices,) {
+    constructor(scene, x, y, textura, pez, fuerzaEmpuje = 0, center, vertices, timerSegundos = 0.6) {
         super(scene.matter.world, x, y, textura, null)
 
         this.pez = pez;
         this.#pezDentro = false;
         this.#avisando = false;
         this.#fuerzaEmpuje = fuerzaEmpuje;
-        this.#delay = 600;
+        if (!Number.isFinite(timerSegundos) || timerSegundos < 0) {
+            throw new RangeError(`Timer no válido para la garza: ${timerSegundos}`);
+        }
+        this.#timer = timerSegundos * 1000;
 
         const body = scene.matter.add.fromVertices(center.x, center.y, vertices, {
             isSensor: true
@@ -58,7 +61,7 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
 
         this.#establecerOpacidadImagen(0.5);
 
-        this.scene.time.delayedCall(this.#delay, () => {
+        this.scene.time.delayedCall(this.#timer, () => {
             this.#establecerOpacidadImagen(1);
             this.#avisando = false;
 

@@ -7,7 +7,7 @@ static config = {
         mapa: "Mapa3",
         escalaMapa: 4.2,
         fondo: "fondoNivel3",
-        auraMaxima: 490000,
+        auraMaxima: 430000,
         escenaSalida: "menuNiveles",
         requisitos: {oro: 120, plata: 140, bronce: 160},
         multOverdrive: 1.5

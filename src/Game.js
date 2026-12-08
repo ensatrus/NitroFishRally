@@ -19,7 +19,8 @@ import Opciones from './escenas/opciones.js';
 import EscenaFin from './escenas/escenaFin.js';
 
 
-const gameManager = new GameManager();
+const debugPhysics = false;
+const gameManager = new GameManager(debugPhysics);
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -34,7 +35,7 @@ scene: [Debut, TituloInicio, MenuPrincipal, MenuNiveles, MenuPruebas, Palmares, 
 physics: {
     default: 'matter',
     matter:{
-      debug: true,
+      debug: debugPhysics,
       gravity: { y: 0, x:0}
     }
   },
