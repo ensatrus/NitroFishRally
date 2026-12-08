@@ -264,6 +264,25 @@ export default class GameManager {
                         scene.matter.body.setStatic(circuitBody, true);
                         break;
                     }
+                    case "shadow":{
+                        const rotation = Phaser.Math.DegToRad(object.rotation);
+                        const cos = Math.cos(rotation);
+                        const sin = Math.sin(rotation);
+                        const vertices = [];
+
+                        for (const point of object.polygon) {
+                            vertices.push({
+                                x: (object.x + point.x * cos - point.y * sin) * escala,
+                                y: (object.y + point.x * sin + point.y * cos) * escala
+                            });
+                        }
+
+                        const shadow = scene.add.graphics();
+                        shadow.fillStyle(0x000000, 0.4);
+                        shadow.fillPoints(vertices, true);
+                        shadow.setDepth(1000);
+                        break;
+                    }
                     case"warning":{
 
                         const rotation = Phaser.Math.DegToRad(object.rotation);
@@ -303,7 +322,7 @@ export default class GameManager {
                                     direction = property.value-90;
                                 }
                                 if (property.name === "force"){
-                                    force = property.value/12000;
+                                    force = property.value/7000;
                                 }
                             }
                         }
@@ -372,7 +391,8 @@ export default class GameManager {
             else if (object.point) {
                 switch(name){
                     case "rock":{
-                        new Rock(scene, object.x * escala, object.y * escala, "roca2", scene.pez);
+                        const textura = Math.abs(Math.floor(object.x)) % 2 === 0 ? "roca1" : "roca2";
+                        new Rock(scene, object.x * escala, object.y * escala, textura, scene.pez);
                         break;
                     }
                     case "log": {

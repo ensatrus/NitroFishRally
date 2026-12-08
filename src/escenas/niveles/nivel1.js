@@ -9,7 +9,7 @@ export default class Nivel1 extends Level {
         fondo: "fondoNivel1",
         auraMaxima: 400000,
         escenaSalida: "menuNiveles",
-        requisitos: {oro: 80, plata: 95, bronce: 110},
+        requisitos: {oro: 85, plata: 100, bronce: 115},
         multOverdrive: 1.5
     }
 
