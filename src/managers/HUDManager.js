@@ -22,6 +22,8 @@ export default class HUDManager {
         const señalY = altoPantalla - 20;
         const señalDim = 64;
         const señalEscala = 1.5;
+        const señalOffset = 50;
+
         this.auraAncho = 210;
         this.auraAlto = 20;
 
@@ -61,13 +63,13 @@ export default class HUDManager {
             strokeThickness: 5
         });
 
-        this.señalDerecha = escena.add.image(señalX + señalDim, señalY, "señalDch");
+        this.señalDerecha = escena.add.image(señalX + señalDim + señalOffset, señalY, "señalDch");
         this.señalDerecha.setVisible(false);
         this.señalDerecha.setOrigin(0.5, 1);
         this.señalDerecha.setScrollFactor(0);
         this.señalDerecha.setDepth(10);
 
-        this.señalIzquierda = escena.add.image(señalX - señalDim, señalY, "señalIzq");
+        this.señalIzquierda = escena.add.image(señalX - señalDim - señalOffset, señalY, "señalIzq");
         this.señalIzquierda.setVisible(false);
         this.señalIzquierda.setOrigin(0.5, 1);
         this.señalIzquierda.setScrollFactor(0);
