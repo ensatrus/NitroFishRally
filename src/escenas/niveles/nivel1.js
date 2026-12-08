@@ -10,7 +10,7 @@ export default class Nivel1 extends Level {
         auraMaxima: 400000,
         escenaSalida: "menuNiveles",
         requisitos: {oro: 85, plata: 100, bronce: 115},
-        multOverdrive: 1.5
+        multOverdrive: 1.6
     }
 
     constructor() {

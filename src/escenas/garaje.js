@@ -309,6 +309,6 @@ export default class Garaje extends Phaser.Scene{
         const masaActual = this.game.gameManager.calcMasa();
 
         this.masaHUD.setText(`Masa: ${masaActual.toFixed(1)}`);
-        this.maxSpeedHUD.setText(`Velocidad Máxima: ${((325*6)/(masaActual)).toFixed(0)} km/h`);
+        this.maxSpeedHUD.setText(`Velocidad Máxima: ${((Pez.maxSpeedFactor * 6) / masaActual).toFixed(0)} km/h`);
     }
 }

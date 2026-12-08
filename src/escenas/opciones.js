@@ -28,19 +28,23 @@ export default class Opciones extends Phaser.Scene{
             fontFamily: "Arial"
         }).setOrigin(0.5)
 
-        let boton2 = this.add.rectangle(400, 200, 200, 50, 0x3287d1);
+        this.botonDebug = this.add.rectangle(400, 200, 200, 50, 0x3287d1);
 
-        boton2.setInteractive();
-        boton2.setScrollFactor(0);
+        this.botonDebug.setInteractive();
+        this.botonDebug.setScrollFactor(0);
 
-        boton2.on("pointerdown", () =>{});
+        this.botonDebug.on("pointerdown", () =>{
+            this.game.gameManager.toggleDebug(this.game);
+            this.actualizarBotonDebug();
+        });
 
-        this.add.text(400, 200, "",{
+        this.textoDebug = this.add.text(400, 200, "",{
             fontSize: "18px",
             fill: "#ffffff",
             fontStyle: "bold",
             fontFamily: "Arial"
         }).setOrigin(0.5)
+        this.actualizarBotonDebug();
 
         let boton3 = this.add.rectangle(400, 300, 200, 50, 0x3287d1);
 
@@ -71,6 +75,11 @@ export default class Opciones extends Phaser.Scene{
         }).setOrigin(0.5).setAbove(botonVolver).setScrollFactor(0, 0);
         
         this.cameras.main.fadeIn(200, 0, 0, 0); 
+    }
+    actualizarBotonDebug(){
+        const debugActivo = this.game.gameManager.getDebug();
+        this.botonDebug.setFillStyle(debugActivo ? 0x00d0d0 : 0xd13232);
+        this.textoDebug.setText(`Debug: ${debugActivo ? "Activado" : "Desactivado"}`);
     }
 };
 

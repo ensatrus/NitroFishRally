@@ -19,10 +19,10 @@ export default class GameManager {
         this.#multAc = 1.8;
         this.#multCon = 0.8;
         this.#multFr = 0.4;
+        this.debug = true;
 
         this.almacenamiento = window.localStorage;
         
-        this.tNivel = [undefined, undefined, undefined];
         this.rNivel = [Nivel1.config.requisitos, Nivel2.config.requisitos, Nivel3.config.requisitos];
         this.multOverdrives = [Nivel1.config.multOverdrive, Nivel2.config.multOverdrive, Nivel3.config.multOverdrive];
         this.desbloqueados = [true, false, false];
@@ -36,12 +36,30 @@ export default class GameManager {
             }
         }
 
+
         this.statsPez = {
-            aceleracion: 5,
-            control: 5,
-            freno: 5,
-            masa: 15
+            aceleracion: (this.almacenamiento.getItem("ConfigAc") == null) ? 5 : parseInt(this.almacenamiento.getItem("ConfigAc")),
+            control: (this.almacenamiento.getItem("ConfigCon") == null) ? 5 : parseInt(this.almacenamiento.getItem("ConfigCon")),
+            freno: (this.almacenamiento.getItem("ConfigFr") == null) ? 5 : parseInt(this.almacenamiento.getItem("ConfigFr")),
+            masa: (this.almacenamiento.getItem("ConfigMasa") == null) ? 15 : parseInt(this.almacenamiento.getItem("ConfigMasa"))
         };
+    }
+
+    toggleDebug(game) {
+        this.debug = !this.debug;
+        for (const scene of game.scene.scenes) {
+            this.applyDebugToScene(scene);
+        }
+    }
+
+    getDebug() {
+        return this.debug;
+    }
+
+    applyDebugToScene(scene) {
+        if (scene.matter && scene.matter.world) {
+            scene.matter.world.drawDebug = this.debug;
+        }
     }
 
     setStatsPez(aceleracion, control, freno) {
@@ -50,6 +68,7 @@ export default class GameManager {
         localStorage.setItem("ConfigAc", aceleracion);
         localStorage.setItem("ConfigFr", control);
         localStorage.setItem("ConfigCon", freno);
+        localStorage.setItem("ConfigMasa", this.calcMasa());
     }
 
     getStatsPez() {
@@ -57,43 +76,23 @@ export default class GameManager {
     }
 
     setTiempoNivel(nivel, tiempo) {
-        this.tNivel[nivel - 1] = tiempo;
+        const key = `Record${nivel}`;
+        const mejorTiempo = this.getTiempoNivel(nivel);
 
-        switch (nivel){
-            case 1:
-                if(localStorage.getItem("Record1") != null){
-                    if(localStorage.getItem("Record1") < tiempo){
-                        localStorage.removeItem("Record1");
-                        localStorage.setItem("Record1", tiempo);
-                    }
-                }
-                else localStorage.setItem("Record1", tiempo);
-                break;
-
-            case 2:
-                if(localStorage.getItem("Record2") != null){
-                    if(localStorage.getItem("Record2") < tiempo){
-                        localStorage.removeItem("Record2");
-                        localStorage.setItem("Record2", tiempo);
-                    }
-                }
-                else localStorage.setItem("Record2", tiempo);
-                break;
-
-            case 3:
-                if(localStorage.getItem("Record3") != null){
-                    if(localStorage.getItem("Record3") < tiempo){
-                        localStorage.removeItem("Record3");
-                        localStorage.setItem("Record3", tiempo);
-                    }
-                }
-                else localStorage.setItem("Record3", tiempo);
-                break;
+        if (mejorTiempo === undefined || tiempo < mejorTiempo) {
+            this.almacenamiento.setItem(key, String(tiempo));
         }
     }
 
     getTiempoNivel(nivel) {
-        return this.tNivel[nivel - 1];
+        const key = `Record${nivel}`;
+        const tiempoGuardado = this.almacenamiento.getItem(key);
+
+        if (tiempoGuardado === null) {
+            return undefined;
+        }
+        
+        return parseInt(tiempoGuardado);
     }
     getRequisitosNivel(nivel) {
         return this.rNivel[nivel - 1];
@@ -117,9 +116,7 @@ export default class GameManager {
                 medalla = "MEDALLA DE BRONCE";
             }
 
-            if ((this.tNivel[nivel - 1] === undefined || tiempo < this.tNivel[nivel - 1])) {
-                this.setTiempoNivel(nivel , tiempo, aura, auraMin);
-            }
+            this.setTiempoNivel(nivel, tiempo);
 
             this.desbloqueados[nivel] = true;
             this.almacenamiento.setItem("desbloqueados", nivel+1);
@@ -139,9 +136,9 @@ export default class GameManager {
     resetProgress() {
         this.desbloqueados = [true, false, false];
         this.almacenamiento.setItem("desbloqueados", 1);
-        this.almacenamiento.setItem("Record1", null);
-        this.almacenamiento.setItem("Record2", null);
-        this.almacenamiento.setItem("Record3", null);
+        this.almacenamiento.removeItem("Record1");
+        this.almacenamiento.removeItem("Record2");
+        this.almacenamiento.removeItem("Record3");
         this.almacenamiento.setItem("ConfigAc", 5);
         this.almacenamiento.setItem("ConfigFr", 5);
         this.almacenamiento.setItem("ConfigCon", 5);
