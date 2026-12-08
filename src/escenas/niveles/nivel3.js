@@ -5,7 +5,7 @@ static config = {
         nivel: 3,
         key: "nivel3",
         mapa: "Mapa3",
-        escalaMapa: 3,
+        escalaMapa: 4.2,
         fondo: "fondoNivel3",
         auraMaxima: 460000,
         escenaSalida: "menuNiveles",

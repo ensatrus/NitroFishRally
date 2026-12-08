@@ -39,7 +39,7 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
         this.#marchaAtras = -0.25; // Factor de aceleración al ir marcha atrás
         this.#stoppingFrictionDivider = 350; // Se divide el freno entre este numero para obtener la fricción del pez al frenar
         this.#frenoDivider = 2000; // Se divide la velocidad del pez entre este numero para obtener la fuerza de frenado
-        this.#minSpeedForAuraFactor = 0.7; // Se multiplica este numero por la aceleración para obtener la velocidad mínima a partir de la cual el pez empieza a generar aura
+        this.#minSpeedForAuraFactor = 3; // Se multiplica este numero por la masa para obtener la velocidad mínima a partir de la cual el pez empieza a generar aura
         this.#aceleracionDivider = 11000; // Se divide la aceleración entre este numero para obtener la fuerza de aceleración del pez
         this.#derrapeMargen = 0.1; // Margen del derrape, el factor minimo por el que se multiplica la fricción del pez
         this.#ultimoChoque = 0; // Tiempo del último choque
@@ -183,16 +183,16 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
 
     actualizarAura(auraMax, dt) {
         const velocidad = this.getSpeed();
-        const minVelocidad = 4 + this.#minSpeedForAuraFactor * (this.aceleracion + this.control - this.freno);
+        const minVelocidad = 4 + this.#minSpeedForAuraFactor * (this.masa/15);
 
-        const incrementoAura = Phaser.Math.Clamp(velocidad - minVelocidad, -minVelocidad, (this.masa)*(2/3)) * dt;
+        const incrementoAura = Phaser.Math.Clamp(velocidad - minVelocidad, -minVelocidad, 13) * dt;
 
         this.aura = Math.max(0, Math.min(auraMax * this.multOverdrive + this.margenOverdrive, this.aura + incrementoAura));
     }
 
     acelerar(sentido){
         const fuerza = new Phaser.Math.Vector2()
-                        .setToPolar(this.rotation, (21 +(this.aceleracion * this.masa)*0.72) * sentido / this.#aceleracionDivider);
+                        .setToPolar(this.rotation, (15 +(this.aceleracion * this.masa)) * sentido / this.#aceleracionDivider);
 
         this.applyForce(fuerza);
     }

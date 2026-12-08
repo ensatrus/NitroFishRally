@@ -3,6 +3,7 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
     #avisando;
     #fuerzaEmpuje;
     #imagen;
+    #delay;
 
     constructor(scene, x, y, textura, pez, fuerzaEmpuje = 0, center, vertices,) {
         super(scene.matter.world, x, y, textura, null)
@@ -11,6 +12,7 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
         this.#pezDentro = false;
         this.#avisando = false;
         this.#fuerzaEmpuje = fuerzaEmpuje;
+        this.#delay = 600;
 
         const body = scene.matter.add.fromVertices(center.x, center.y, vertices, {
             isSensor: true
@@ -56,7 +58,7 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
 
         this.#establecerOpacidadImagen(0.5);
 
-        this.scene.time.delayedCall(1000, () => {
+        this.scene.time.delayedCall(this.#delay, () => {
             this.#establecerOpacidadImagen(1);
             this.#avisando = false;
 
