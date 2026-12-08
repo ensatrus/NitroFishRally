@@ -56,18 +56,17 @@ export default class Opciones extends Phaser.Scene{
             fontFamily: "Arial"
         }).setOrigin(0.5)
 
-        let botonVolver = this.add.rectangle(100, 100, 150, 50, 0x3287d1);
+        let botonVolver = this.add.rectangle(50, 70, 200, 50, 0xffd700);
         
         botonVolver.setInteractive();
         botonVolver.setScrollFactor(0);
 
         botonVolver.on("pointerdown", () => this.scene.start("menuPrincipal"));
 
-        this.add.text(100, 100, "Volver",{
-            fontSize: "18px",
-            fill: "#ffffff",
-            fontStyle: "bold",
-            fontFamily: "Arial"
+        this.add.text(100, 70, "Volver",{
+            fontSize: "25px",
+            fill: "#000000",
+            fontFamily: "WRC_Roman"
             
         }).setOrigin(0.5).setAbove(botonVolver).setScrollFactor(0, 0);
         

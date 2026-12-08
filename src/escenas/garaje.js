@@ -27,7 +27,7 @@ export default class Garaje extends Phaser.Scene{
         const anchoBotones = 100;
         const altoBotones = 50;
 
-        let boton = this.add.rectangle(100, 70, 100, 50, 0x3287d1);
+        let boton = this.add.rectangle(50, 70, 200, 50, 0xffd700);
         
         boton.setInteractive();
         boton.setScrollFactor(0);
@@ -38,7 +38,7 @@ export default class Garaje extends Phaser.Scene{
 
         this.add.text(100, 70, "Volver",{
             fontSize: "25px",
-            fill: "#ffffff",
+            fill: "#000000",
             fontFamily: "WRC_Roman"
         }).setOrigin(0.5).setAbove(boton).setScrollFactor(0);
 
