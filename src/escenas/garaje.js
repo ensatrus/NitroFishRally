@@ -1,3 +1,4 @@
+import Pez from "../gameObjects/pez.js";
 
 export default class Garaje extends Phaser.Scene{
     constructor(){

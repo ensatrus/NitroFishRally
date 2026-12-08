@@ -25,7 +25,11 @@ export default class Palmares extends Phaser.Scene {
                const tiempo = this.mejoresTiempos[i];
                let textoTiempo;
 
-               if (this.mejoresTiempos[i] !== undefined) {
+               if (Number.isFinite(tiempo)) {
+                    const minutos = Math.floor(tiempo / 60000);
+                    const segundos = Math.floor(tiempo / 1000) % 60;
+                    const milisegundos = Math.floor(tiempo % 1000);
+
                     textoTiempo = this.add.text(150 + i * 250, 400, `${String(minutos).padStart(2, "0")}:${String(segundos).padStart(2, "0")}:${String(milisegundos).padStart(3, "0")}`, {
                          fontSize: "18px",
                          fill: "#ffffff",
@@ -47,7 +51,7 @@ export default class Palmares extends Phaser.Scene {
                this.botones[i] = this.add.rectangle(150 + i * 250, 300, 150, 150, 0xffffff, 0);
                this.botones[i].setInteractive();
                
-               if (tiempo !== undefined) {
+               if (Number.isFinite(tiempo)) {
                     this.ponerMedalla(tiempo, i + 1);
                }
           }

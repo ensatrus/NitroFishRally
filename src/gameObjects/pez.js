@@ -1,7 +1,7 @@
 export default class Pez extends Phaser.Physics.Matter.Sprite{
     
     #controlFactor;
-    static maxSpeedFactor;
+    static maxSpeedFactor = 325;
     #drivingFrictionDivider;
     #frictionFactor;
     #marchaAtrasFrictionFactor;
@@ -32,7 +32,6 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
         this.margenOverdrive = 20000;
 
         this.#controlFactor = 4/6; // Sensibilidad de control, ajusta la velocidad de rotación del pez
-        Pez.maxSpeedFactor = 325; // Se divide este numero entre la masa para obtener la velocidad máxima del pez
         this.#drivingFrictionDivider = 900; // Se divide la masa entre este numero para obtener la fricción del pez al acelerar
         this.#frictionFactor = 0.035; // El valor máximo de fricción que puede tener el pez al no acelerar
         this.#marchaAtrasFrictionFactor = 0.04; // El valor máximo de fricción que puede tener el pez al ir marcha atrás
