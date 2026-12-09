@@ -19,6 +19,7 @@ export default class Garaje extends Phaser.Scene{
         this.aceleracion = stats.aceleracion;
         this.control = stats.control;
         this.freno = stats.freno;
+        const masaInicial = this.game.gameManager.calcMasa();
 
         const colorLibre = 0x000000;
         const colorMin = 0x59FF00;   
@@ -277,7 +278,7 @@ export default class Garaje extends Phaser.Scene{
             this.game.gameManager.setStatsPez(this.aceleracion, this.control, this.freno);
         });
 
-        this.masaHUD = this.add.text(600, 450, `Masa: ${this.aceleracion + this.control + this.freno}`, {
+        this.masaHUD = this.add.text(600, 450, `Masa: ${masaInicial.toFixed(1)}`, {
             fontSize: "18px",
             fill: "#ffffff",
             fontFamily: "WRC_Roman",
@@ -290,7 +291,7 @@ export default class Garaje extends Phaser.Scene{
             }
         }).setOrigin(0.5).setScrollFactor(0);
 
-        this.maxSpeedHUD = this.add.text(600, 500, `Velocidad Máxima: ${((325*6)/(this.aceleracion + this.control + this.freno)).toFixed(0)} km/h`, {
+        this.maxSpeedHUD = this.add.text(600, 500, `Velocidad Máxima: ${((Pez.maxSpeedFactor * 6) / masaInicial).toFixed(0)} km/h`, {
             fontSize: "18px",
             fill: "#ffffff",
             fontFamily: "WRC_Roman",

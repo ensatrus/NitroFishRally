@@ -41,8 +41,9 @@ export default class GameManager {
             aceleracion: (this.almacenamiento.getItem("ConfigAc") == null) ? 5 : parseInt(this.almacenamiento.getItem("ConfigAc")),
             control: (this.almacenamiento.getItem("ConfigCon") == null) ? 5 : parseInt(this.almacenamiento.getItem("ConfigCon")),
             freno: (this.almacenamiento.getItem("ConfigFr") == null) ? 5 : parseInt(this.almacenamiento.getItem("ConfigFr")),
-            masa: (this.almacenamiento.getItem("ConfigMasa") == null) ? 15 : parseInt(this.almacenamiento.getItem("ConfigMasa"))
+            masa: 0
         };
+        this.statsPez.masa = this.calcMasa();
     }
 
     toggleDebug(game) {
@@ -75,12 +76,13 @@ export default class GameManager {
     }
 
     setStatsPez(aceleracion, control, freno) {
-        this.statsPez = { aceleracion, control, freno, masa: this.calcMasa() };
+        const masa = this.calcMasa(aceleracion, control, freno);
+        this.statsPez = { aceleracion, control, freno, masa };
 
         localStorage.setItem("ConfigAc", aceleracion);
         localStorage.setItem("ConfigCon", control);
         localStorage.setItem("ConfigFr", freno);
-        localStorage.setItem("ConfigMasa", this.calcMasa());
+        localStorage.setItem("ConfigMasa", masa);
     }
 
     getStatsPez() {
@@ -167,10 +169,10 @@ export default class GameManager {
         return parseInt(medallaGuardada);
     }
 
-    calcMasa() {
-        return this.statsPez.aceleracion * this.#multAc +
-               this.statsPez.control * this.#multCon +
-               this.statsPez.freno * this.#multFr;
+    calcMasa(aceleracion = this.statsPez.aceleracion, control = this.statsPez.control, freno = this.statsPez.freno) {
+        return aceleracion * this.#multAc +
+               control * this.#multCon +
+               freno * this.#multFr;
     }
 
     resetProgress() {
@@ -179,6 +181,7 @@ export default class GameManager {
         this.almacenamiento.removeItem("Record1");
         this.almacenamiento.removeItem("Record2");
         this.almacenamiento.removeItem("Record3");
+        this.almacenamiento.removeItem("ConfigMasa");
         this.almacenamiento.setItem("ConfigAc", 5);
         this.almacenamiento.setItem("ConfigFr", 5);
         this.almacenamiento.setItem("ConfigCon", 5);

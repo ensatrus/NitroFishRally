@@ -15,6 +15,7 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
     #cooldownChoque;
     #maxPerdidaChoque;
     #velocidadPreChoque;
+    #agarreFactor;
 
 
 
@@ -32,12 +33,13 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
         this.margenOverdrive = 20000;
 
         this.#controlFactor = 4/6; // Sensibilidad de control, ajusta la velocidad de rotación del pez
+        this.#agarreFactor = 0.54; // Grados en los que se ajusta la velocidad hacia la dirección del pez en cada actualización física
         this.#drivingFrictionDivider = 900; // Se divide la masa entre este numero para obtener la fricción del pez al acelerar
         this.#frictionFactor = 0.035; // El valor máximo de fricción que puede tener el pez al no acelerar
         this.#marchaAtrasFrictionFactor = 0.04; // El valor máximo de fricción que puede tener el pez al ir marcha atrás
         this.#marchaAtras = -0.25; // Factor de aceleración al ir marcha atrás
         this.#stoppingFrictionDivider = 350; // Se divide el freno entre este numero para obtener la fricción del pez al frenar
-        this.#frenoDivider = 150; // Se divide la velocidad del pez entre este numero para obtener la fuerza de frenado
+        this.#frenoDivider = 30000; // Se divide la velocidad del pez entre este numero para obtener la fuerza de frenado
         this.#minSpeedForAuraFactor = 3; // Se multiplica este numero por la masa para obtener la velocidad mínima a partir de la cual el pez empieza a generar aura
         this.#aceleracionDivider = 11000; // Se divide la aceleración entre este numero para obtener la fuerza de aceleración del pez
         this.#derrapeMargen = 0.1; // Margen del derrape, el factor minimo por el que se multiplica la fricción del pez
@@ -49,13 +51,13 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
         const { Bodies, Body } = Phaser.Physics.Matter.Matter;
         this.setScale(0.2);
 
-        const cabeza = Bodies.circle(0, 0, 4, { isSensor: false, label: "cabeza" });
-        const centro = Bodies.circle(-28, 0, 4, { isSensor: false, label: "centro" });
-        const cola = Bodies.circle(28, 0, 4, { isSensor: false, label: "cola" });
+        const cabeza = Bodies.circle(38, 0, 4, { isSensor: false, label: "cabeza" });
+        const centro = Bodies.circle(19, 0, 6, { isSensor: false, label: "centro" });
+        const cola = Bodies.circle(0, 0, 4, { isSensor: false, label: "cola" });
         
         this.setExistingBody(Body.create({ parts: [cabeza, centro, cola] }));
         this.setPosition(x, y);
-        this.setOrigin(0.5, 0.5);
+        this.setOrigin(0.6, 0.5);
 
         
         this.setFriction(0.01, 0.01, 30);
@@ -130,7 +132,7 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
                 this.rotation - rumboVelocidad
             );
 
-            const giroMaximo = Phaser.Math.DegToRad(this.#controlFactor);
+            const giroMaximo = Phaser.Math.DegToRad(this.#agarreFactor);
             const giro = Phaser.Math.Clamp(diferencia, -giroMaximo, giroMaximo);
 
             const cos = Math.cos(giro);
@@ -199,8 +201,8 @@ export default class Pez extends Phaser.Physics.Matter.Sprite{
     frenar(){
         const antiderrape = (1 + this.#derrapeMargen*3) - this.getDerrape()
 
-        const fuerza = new Phaser.Math.Vector2(this.getVelocity().x, this.getVelocity().y)
-                                              .setLength(-this.freno* antiderrape * this.getSpeed()/(this.#frenoDivider * this.masa));
+        const fuerza = new Phaser.Math.Vector2(-this.getVelocity().x, -this.getVelocity().y)
+                                              .setLength(this.freno * antiderrape * Math.pow(this.getSpeed(), 1.5)/(this.#frenoDivider));
 
         this.applyForce(fuerza);
     }
