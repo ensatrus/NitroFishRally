@@ -57,10 +57,11 @@ export default class escenaPausa extends Phaser.Scene{
         }).setOrigin(0.5).setAbove(botonMenu).setScrollFactor(0);
         
         this.enter = this.input.keyboard.addKey("Enter");
+        this.escape = this.input.keyboard.addKey("Esc");
     }
 
     update() {
-        if (Phaser.Input.Keyboard.JustDown(this.enter)) {
+        if (Phaser.Input.Keyboard.JustDown(this.enter) || Phaser.Input.Keyboard.JustDown(this.escape)) {
             this.escenaActual.scene.resume();
             this.scene.stop();
         }

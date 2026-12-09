@@ -71,7 +71,8 @@ export default class Level extends Phaser.Scene {
         });
 
         this.restart = this.input.keyboard.addKey("R");
-        this.pause = this.input.keyboard.addKey("Enter");
+        this.enter = this.input.keyboard.addKey("Enter");
+        this.escape = this.input.keyboard.addKey("Esc");
     }
 
     update(t, dt) {
@@ -91,7 +92,7 @@ export default class Level extends Phaser.Scene {
             this.scene.restart();
         }
 
-        if (Phaser.Input.Keyboard.JustDown(this.pause)) {
+        if (Phaser.Input.Keyboard.JustDown(this.enter) || Phaser.Input.Keyboard.JustDown(this.escape)) {
             this.pausar();
         }
 
