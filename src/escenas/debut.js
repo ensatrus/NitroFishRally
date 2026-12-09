@@ -65,6 +65,10 @@ export default class Debut extends Phaser.Scene {
             frameWidth: 540,  
             frameHeight: 830
         });
+        this.load.spritesheet("sparkOverdrive", "./assets/sprites/sparkOverdrive_spritesheet.png", {
+            frameWidth: 220,
+            frameHeight: 40
+        });
 
         this.load.video("videoEjemplo", "./assets/videos/bad apple.mp4", true); //true para que esté muteado
         this.load.image("fih", "./assets/sprites/fih.png");
@@ -208,5 +212,12 @@ export default class Debut extends Phaser.Scene {
             frameRate: 15, 
             repeat: 0 // -1 para bucle, 0 para no bucle
         })
+
+        this.anims.create({
+            key: "sparkOverdrive_animacion",
+            frames: this.anims.generateFrameNumbers("sparkOverdrive", { start: 0, end: 5 }), 
+            frameRate: 15,
+            repeat: -1
+        });
     }
 }

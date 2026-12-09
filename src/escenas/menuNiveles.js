@@ -23,6 +23,8 @@ export default class MenuNiveles extends Phaser.Scene{
         const ciudad = this.add.image(0, 0, "ciudadPreview");
         const montana = this.add.image(0, 0, "montanaPreview");
 
+        
+
         campo.setDisplaySize(1920, 1080);
         campo.setOrigin(0, 0);
         campo.setDepth(-4);
@@ -163,9 +165,7 @@ export default class MenuNiveles extends Phaser.Scene{
 
                 this.botones.forEach(grupo => {
                     grupo.boton.setVisible(false);
-                    grupo.texto.setVisible(false);
-                    grupo.zona.setVisible(true);
-                    grupo.imagen.setVisible(false);
+                    grupo.texto.setVisible(false);                  
                     this.textoJugar.setVisible(false);
                 });
 
@@ -178,15 +178,75 @@ export default class MenuNiveles extends Phaser.Scene{
 
                 if (pulsada) {
                     this.zonaActiva = -1;
-                } else {
+                    [fondo, fondoIzq].forEach(rect => {
+                        this.tweens.killTweensOf(rect);
+                        rect.setVisible(true);
+                        this.tweens.add({
+                            targets: rect,
+                            alpha: 1,
+                            duration: 300,
+                            ease: 'Power2'
+                        });
+                    });
+                } 
+                else {
                     this.zonaActiva = indice;
                     zona.setScale(1.3);             
                     zona.setFillStyle(0xffffff);    
                     this.botones[indice].boton.setVisible(true);
                     this.botones[indice].texto.setVisible(true);
-                    this.botones[indice].zona.setVisible(false);
-                    this.botones[indice].imagen.setVisible(true);
                     this.textoJugar.setVisible(true);
+
+                    const oRect = (this.botones[indice].zona == fondoIzq) ? fondo : fondoIzq;
+                    const aRect = this.botones[indice].zona;
+
+                    const mostrarNuevo = () => {
+                        this.botones.forEach((grupo, i) => {
+                            grupo.imagen.setVisible(i === indice);
+                        });
+
+                        this.tweens.killTweensOf(aRect);
+                        this.tweens.add({
+                            targets: aRect,
+                            alpha: 0,
+                            duration: 350,
+                            ease: 'Power2',
+                            onComplete: () => {
+                                aRect.setVisible(false);
+                            }
+                        });
+                    };
+
+                    
+                    if (oRect.alpha < 1 || !oRect.visible) {
+                        this.tweens.killTweensOf(oRect);
+                        oRect.setVisible(true);
+                        this.tweens.add({
+                            targets: oRect,
+                            alpha: 1,
+                            duration: 250,
+                            ease: 'Power2',
+                            onComplete: () => {
+                                mostrarNuevo();
+                            }
+                        });
+                    } 
+                    else if (aRect.alpha < 1 || !aRect.visible) {
+                        this.tweens.killTweensOf(aRect);
+                        aRect.setVisible(true);
+                        this.tweens.add({
+                            targets: aRect,
+                            alpha: 1,
+                            duration: 200,
+                            ease: 'Power2',
+                            onComplete: () => {
+                                mostrarNuevo();
+                            }
+                        });
+                    }                     
+                    else {                        
+                        mostrarNuevo();
+                    }
                 }
             });
         });

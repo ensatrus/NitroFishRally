@@ -102,6 +102,12 @@ export default class HUDManager {
         this.overdrive.setScrollFactor(0, 0);
         this.overdrive.setDepth(10);
         this.multOverdrive = multOverdrive;
+                
+        this.sparkOverdrive = escena.add.sprite(this.auraX + 106 , this.auraY + 10, "sparkOverdrive");
+        this.sparkOverdrive.setScale(1.5, 1);
+        this.sparkOverdrive.setScrollFactor(0, 0);
+        this.sparkOverdrive.setDepth(11);
+        this.sparkOverdrive.setVisible(false);
 
         this.textoAura.setOrigin(0, 0);
         this.textoAura.setScrollFactor(0, 0); 
@@ -194,7 +200,21 @@ export default class HUDManager {
     // Mientras tanto he hecho un texto para el overdrive.
     actualizarAuraHUD(auraPez, auraMaxima) {
         this.barraAura.clear();
-        this.overdrive.setVisible(auraPez >= auraMaxima * this.multOverdrive ? true : false);
+        const enOverdrive = auraPez >= auraMaxima * this.multOverdrive;
+        this.overdrive.setVisible(enOverdrive);
+
+        if (enOverdrive) {
+            if (!this.sparkOverdrive.visible) {
+                this.sparkOverdrive.setVisible(true);
+                this.sparkOverdrive.play("sparkOverdrive_animacion");
+            }
+        } else {
+            if (this.sparkOverdrive.visible) {
+                this.sparkOverdrive.stop();
+                this.sparkOverdrive.setVisible(false);
+            }
+        }
+
 
         // Relleno de la barra
         const porcentaje = auraPez / auraMaxima;
