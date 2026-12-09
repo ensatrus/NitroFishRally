@@ -89,6 +89,7 @@ export default class Palmares extends Phaser.Scene {
 
           if (medalla == 3) {
                this.medallas[nivel - 1].setScale(0.30);
+               this.medallas[nivel - 1].y -= 40;
                this.medallas[nivel - 1].play("trofeoPlatino_idle", true);
           }
           else if (medalla == 2) this.medallas[nivel - 1].play("medallaOro_idle", true);
