@@ -201,15 +201,39 @@ export default class HUDManager {
     actualizarAuraHUD(auraPez, auraMaxima) {
         this.barraAura.clear();
         const enOverdrive = auraPez >= auraMaxima * this.multOverdrive;
-        this.overdrive.setVisible(enOverdrive);
 
         if (enOverdrive) {
             if (!this.sparkOverdrive.visible) {
+                this.overdrive.setVisible(true);
+                this.overdrive.setAlpha(0);
+                this.overdrive.setScale(0.55, 0.55);
+
+                this.escena.tweens.killTweensOf(this.overdrive);
+                    this.escena.tweens.add({
+                    targets: this.overdrive,
+                    alpha: 1,
+                    scaleX: 0.43,
+                    scaleY: 0.4,
+                    duration: 250,
+                    ease: 'Back.easeOut'
+                });
+
                 this.sparkOverdrive.setVisible(true);
+                this.sparkOverdrive.setAlpha(0);
                 this.sparkOverdrive.play("sparkOverdrive_animacion");
+
+                this.escena.tweens.killTweensOf(this.sparkOverdrive);
+                this.escena.tweens.add({
+                    targets: this.sparkOverdrive,
+                    alpha: 1,
+                    duration: 200,
+                    ease: 'Power2'
+                });
             }
         } else {
-            if (this.sparkOverdrive.visible) {
+            if (this.sparkOverdrive.visible || this.overdrive.visible) {
+                this.escena.tweens.killTweensOf([this.overdrive, this.sparkOverdrive]);
+                this.overdrive.setVisible(false);
                 this.sparkOverdrive.stop();
                 this.sparkOverdrive.setVisible(false);
             }
