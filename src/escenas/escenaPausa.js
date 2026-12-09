@@ -39,25 +39,32 @@ export default class escenaPausa extends Phaser.Scene{
         });
 
         this.add.text(400, 200, "REANUDAR",{
-            fontSize: "18px",
+            fontSize: "20px",
             fill: "#000000",
-            fontStyle: "bold",
-            fontFamily: "Arial"
+            fontFamily: "WRC_Bold"
         }).setOrigin(0.5).setAbove(botonReanudar).setScrollFactor(0);
 
         this.add.text(400, 300, "REINTENTAR",{
-            fontSize: "18px",
+            fontSize: "20px",
             fill: "#000000",
-            fontStyle: "bold",
-            fontFamily: "Arial"
+            fontFamily: "WRC_Bold"
         }).setOrigin(0.5).setAbove(botonReintentar).setScrollFactor(0);
 
         this.add.text(400, 400, "MENU PRINCIPAL",{
-            fontSize: "18px",
+            fontSize: "20px",
             fill: "#000000",
-            fontStyle: "bold",
-            fontFamily: "Arial"
+            fontFamily: "WRC_Bold"
         }).setOrigin(0.5).setAbove(botonMenu).setScrollFactor(0);
+        
+        this.enter = this.input.keyboard.addKey("Enter");
+        this.escape = this.input.keyboard.addKey("Esc");
+    }
+
+    update() {
+        if (Phaser.Input.Keyboard.JustDown(this.enter) || Phaser.Input.Keyboard.JustDown(this.escape)) {
+            this.escenaActual.scene.resume();
+            this.scene.stop();
+        }
     }
 
     setEscena(escena){

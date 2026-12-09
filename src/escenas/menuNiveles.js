@@ -11,11 +11,11 @@ export default class MenuNiveles extends Phaser.Scene{
 
         const colorfondo = 0x2E41B3;
 
-        const fondo = this.add.rectangle(this.scale.width + 35, this.scale.height / 2, 700, this.scale.height * 2.5, colorfondo);
+        const fondo = this.add.rectangle(this.scale.width + 85, this.scale.height / 2, 700, this.scale.height * 2.5, colorfondo);
         fondo.setDepth(-3);
         fondo.setAngle(40);
 
-        const fondoIzq = this.add.rectangle(-35, this.scale.height / 2, 700, this.scale.height * 2.5, colorfondo);
+        const fondoIzq = this.add.rectangle(-25, this.scale.height / 2, 700, this.scale.height * 2.5, colorfondo);
         fondoIzq.setDepth(-2);
         fondoIzq.setAngle(40);
 

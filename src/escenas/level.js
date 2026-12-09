@@ -46,6 +46,8 @@ export default class Level extends Phaser.Scene {
         this.inicioTimer;
         this.timerIniciado = false;
 
+        this.teclaGanar = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.F10);
+
         this.HUDManager = new HUDManager(hudescena, this.pez.getMultOverdrive(), escenaSalida);
         this.CameraManager = new CameraManager(this);
         this.matter.world.debugConfig.showStaticBody = true;
@@ -71,7 +73,8 @@ export default class Level extends Phaser.Scene {
         });
 
         this.restart = this.input.keyboard.addKey("R");
-        this.pause = this.input.keyboard.addKey("Enter");
+        this.enter = this.input.keyboard.addKey("Enter");
+        this.escape = this.input.keyboard.addKey("Esc");
     }
 
     update(t, dt) {
@@ -91,10 +94,28 @@ export default class Level extends Phaser.Scene {
             this.scene.restart();
         }
 
-        if (Phaser.Input.Keyboard.JustDown(this.pause)) {
+        if (Phaser.Input.Keyboard.JustDown(this.enter) || Phaser.Input.Keyboard.JustDown(this.escape)) {
             this.pausar();
         }
 
+        if (Phaser.Input.Keyboard.JustDown(this.teclaGanar) && !this.#nivelFinalizado) {
+            this.#nivelFinalizado = true;
+            // Si no te habías movido aún, simula un tiempo rápido de oro (ej. 10 segundos = 10000 ms)
+            const tiempoFinal = this.timerIniciado ? (this.sys.game.loop.time - this.inicioTimer) : 10000;
+    
+            // Si quieres forzar también el aura al máximo para probar el Platino al instante, usa this.auraOverdrive en el 4º parámetro:
+            this.game.gameManager.terminarNivel(
+                this, 
+                tiempoFinal, 
+                this.configNivel.nivel, 
+                this.auraMaxima*this.auraOverdrive + this.pez.getAura(), // <-- Cambia esto por this.auraOverdrive si quieres probar Platino sin llenar la barra
+                this.auraMaxima, 
+                this.auraOverdrive
+            );
+    
+            this.scene.stop("escenaHUD");
+            this.events.emit("finNivel");
+        }
     }
 
     warningTrigger = ({ pairs }) => {

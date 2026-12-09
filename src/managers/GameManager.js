@@ -59,11 +59,18 @@ export default class GameManager {
     applyDebugToScene(scene) {
         if (scene.matter && scene.matter.world) {
             const world = scene.matter.world;
-            if (this.debug && !world.debugGraphic) {
-                world.createDebugGraphic();
-            } else {
-                world.drawDebug = this.debug;
+            if (!this.debug) {
+                world.drawDebug = false;
+                return;
             }
+
+            if (!world.debugGraphic) {
+                world.createDebugGraphic();
+            }
+
+            world.getAllBodies().forEach((body) => world.setBodyRenderStyle(body));
+            world.getAllConstraints().forEach((constraint) => world.setConstraintRenderStyle(constraint));
+            world.drawDebug = true;
         }
     }
 
