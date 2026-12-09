@@ -28,19 +28,23 @@ export default class Opciones extends Phaser.Scene{
             fontFamily: "Arial"
         }).setOrigin(0.5)
 
-        let boton2 = this.add.rectangle(400, 200, 200, 50, 0x3287d1);
+        this.botonDebug = this.add.rectangle(400, 200, 200, 50, 0x3287d1);
 
-        boton2.setInteractive();
-        boton2.setScrollFactor(0);
+        this.botonDebug.setInteractive();
+        this.botonDebug.setScrollFactor(0);
 
-        boton2.on("pointerdown", () =>{});
+        this.botonDebug.on("pointerdown", () =>{
+            this.game.gameManager.toggleDebug(this.game);
+            this.actualizarBotonDebug();
+        });
 
-        this.add.text(400, 200, "",{
+        this.textoDebug = this.add.text(400, 200, "",{
             fontSize: "18px",
             fill: "#ffffff",
             fontStyle: "bold",
             fontFamily: "Arial"
         }).setOrigin(0.5)
+        this.actualizarBotonDebug();
 
         let boton3 = this.add.rectangle(400, 300, 200, 50, 0x3287d1);
 
@@ -56,22 +60,26 @@ export default class Opciones extends Phaser.Scene{
             fontFamily: "Arial"
         }).setOrigin(0.5)
 
-        let botonVolver = this.add.rectangle(100, 100, 150, 50, 0x3287d1);
+        let botonVolver = this.add.rectangle(50, 70, 200, 50, 0xffd700);
         
         botonVolver.setInteractive();
         botonVolver.setScrollFactor(0);
 
         botonVolver.on("pointerdown", () => this.scene.start("menuPrincipal"));
 
-        this.add.text(100, 100, "Volver",{
-            fontSize: "18px",
-            fill: "#ffffff",
-            fontStyle: "bold",
-            fontFamily: "Arial"
+        this.add.text(100, 70, "Volver",{
+            fontSize: "25px",
+            fill: "#000000",
+            fontFamily: "WRC_Roman"
             
         }).setOrigin(0.5).setAbove(botonVolver).setScrollFactor(0, 0);
         
         this.cameras.main.fadeIn(200, 0, 0, 0); 
+    }
+    actualizarBotonDebug(){
+        const debugActivo = this.game.gameManager.getDebug();
+        this.botonDebug.setFillStyle(debugActivo ? 0x00d0d0 : 0xd13232);
+        this.textoDebug.setText(`Debug: ${debugActivo ? "Activado" : "Desactivado"}`);
     }
 };
 

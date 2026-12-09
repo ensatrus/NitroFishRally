@@ -13,7 +13,7 @@ export default class Palmares extends Phaser.Scene {
 
           const gameManager = this.game.gameManager;
 
-          this.mejoresTiempos = [-1, -1, -1];
+          this.mejoresTiempos = [undefined, undefined, undefined];
 
           this.botones = [];
           this.textosTiempos = [];
@@ -22,17 +22,26 @@ export default class Palmares extends Phaser.Scene {
 
           for (let i = 0; i < this.mejoresTiempos.length; i++) {
                this.mejoresTiempos[i] = gameManager.getTiempoNivel(i + 1);
-               const minutos = Math.floor(this.mejoresTiempos[i] / 60000) ;
-               const segundos = Math.floor(this.mejoresTiempos[i] / 1000) % 60;
-               const milisegundos = Math.floor(this.mejoresTiempos[i] % 1000);
+               const tiempo = this.mejoresTiempos[i];
                let textoTiempo;
 
-               if (this.mejoresTiempos[i] !== undefined) {
-                    textoTiempo = this.add.text(150 + i * 250, 200, `${String(minutos).padStart(2, "0")}:${String(segundos).padStart(2, "0")}:${String(milisegundos).padStart(3, "0")}`, {
+               if (Number.isFinite(tiempo)) {
+                    const minutos = Math.floor(tiempo / 60000);
+                    const segundos = Math.floor(tiempo / 1000) % 60;
+                    const milisegundos = Math.floor(tiempo % 1000);
+
+                    textoTiempo = this.add.text(150 + i * 250, 400, `${String(minutos).padStart(2, "0")}:${String(segundos).padStart(2, "0")}:${String(milisegundos).padStart(3, "0")}`, {
                          fontSize: "18px",
                          fill: "#ffffff",
                          fontStyle: "bold",
-                         fontFamily: "Arial"
+                         fontFamily: "Arial",
+                         backgroundColor: "#000000", 
+                         padding: {                
+                              left: 10,
+                              right: 10,
+                              top: 5,
+                              bottom: 5
+                         }
                     }).setOrigin(0.5).setAlpha(0);
                }
                this.textosTiempos.push(textoTiempo);
@@ -42,10 +51,12 @@ export default class Palmares extends Phaser.Scene {
                this.botones[i] = this.add.rectangle(150 + i * 250, 300, 150, 150, 0xffffff, 0);
                this.botones[i].setInteractive();
                
-               this.ponerMedalla(this.mejoresTiempos[i], i + 1);
+               if (Number.isFinite(tiempo)) {
+                    this.ponerMedalla(tiempo, i + 1);
+               }
           }
 
-          let botonVolver = this.add.rectangle(100, 70, 100, 50, 0x3287d1);
+          let botonVolver = this.add.rectangle(50, 70, 200, 50, 0xffd700);
 
           botonVolver.setInteractive();
 
@@ -53,7 +64,7 @@ export default class Palmares extends Phaser.Scene {
 
           this.add.text(100, 70, "Volver",{
                fontSize: "25px",
-               fill: "#ffffff",
+               fill: "#000000",
                fontFamily: "WRC_Roman"
           }).setOrigin(0.5).setAbove(botonVolver).setScrollFactor(0, 0);
 

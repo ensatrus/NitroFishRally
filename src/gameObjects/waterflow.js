@@ -21,6 +21,21 @@ export default class Waterflow extends Phaser.Physics.Matter.Sprite {
         this.setSensor(true);
         scene.add.existing(this);
         this.setVisible(false);
+
+        const puntosHalo = vertices.map((vertice) => ({
+            x: vertice.x - center.x,
+            y: vertice.y - center.y
+        }));
+        const halo = scene.add.graphics()
+            .setPosition(center.x, center.y)
+            .setDepth(this.depth - 1);
+        halo.lineStyle(36, 0x8bc9ff, 0.045);
+        halo.strokePoints(puntosHalo, true);
+        halo.lineStyle(20, 0xa8dcff, 0.07);
+        halo.strokePoints(puntosHalo, true);
+        halo.lineStyle(8, 0xc3ebff, 0.11);
+        halo.strokePoints(puntosHalo, true);
+
         this.#imagen = scene.game.gameManager.crearTexturaConMascara(scene, textura, vertices, this.depth, true);
 
         this.#fuerza = fuerza;

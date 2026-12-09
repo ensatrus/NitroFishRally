@@ -10,6 +10,7 @@ export default class PruebaPiezas extends Phaser.Scene{
     }
 
     create(){
+        this.game.gameManager.applyDebugToScene(this);
         this.add.image(2600, 1800,"fondoPrueba").setScale(7);
         
         const stats = this.game.gameManager.getStatsPez();

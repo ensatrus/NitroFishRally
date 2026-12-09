@@ -12,6 +12,7 @@ export default class PruebaConstructorNiveles extends Phaser.Scene{
     }
 
     create(){
+        this.game.gameManager.applyDebugToScene(this);
         this.game.gameManager.construirNivel(this, "Mapa1", 6);
 
         this.cameras.main.setZoom(0.5);

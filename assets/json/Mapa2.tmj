@@ -4314,7 +4314,7 @@
                         {
                          "name":"force",
                          "type":"int",
-                         "value":8
+                         "value":7
                         }],
                  "rotation":0,
                  "type":"",
@@ -4463,7 +4463,7 @@
                         {
                          "name":"force",
                          "type":"int",
-                         "value":5
+                         "value":4
                         }],
                  "rotation":0,
                  "type":"",

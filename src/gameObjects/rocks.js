@@ -9,7 +9,7 @@ export default class Rock extends Phaser.Physics.Matter.Sprite {
 
         super(scene.matter.world, x, y, textura, null);
 
-        this.#scale = 0.15 + (Math.abs(Math.floor(x)) % 5) / 40;
+        this.#scale = 0.1 + (Math.abs(Math.floor(x)) % 4) / 80;
         const body = scene.matter.add.fromVertices(
             x,
             y,

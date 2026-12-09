@@ -15,15 +15,14 @@ export default class GameManager {
     #multCon;
     #multFr;
 
-    constructor() {
+    constructor(debugPhysics = false) {
         this.#multAc = 1.8;
         this.#multCon = 0.8;
         this.#multFr = 0.4;
+        this.debug = debugPhysics;
 
         this.almacenamiento = window.localStorage;
         
-        this.tNivel = [undefined, undefined, undefined];
-        this.medallasNivel = [undefined, undefined, undefined];
         this.rNivel = [Nivel1.config.requisitos, Nivel2.config.requisitos, Nivel3.config.requisitos];
         this.multOverdrives = [Nivel1.config.multOverdrive, Nivel2.config.multOverdrive, Nivel3.config.multOverdrive];
         this.desbloqueados = [true, false, false];
@@ -37,20 +36,44 @@ export default class GameManager {
             }
         }
 
+
         this.statsPez = {
-            aceleracion: 5,
-            control: 5,
-            freno: 5,
-            masa: 15
+            aceleracion: (this.almacenamiento.getItem("ConfigAc") == null) ? 5 : parseInt(this.almacenamiento.getItem("ConfigAc")),
+            control: (this.almacenamiento.getItem("ConfigCon") == null) ? 5 : parseInt(this.almacenamiento.getItem("ConfigCon")),
+            freno: (this.almacenamiento.getItem("ConfigFr") == null) ? 5 : parseInt(this.almacenamiento.getItem("ConfigFr")),
+            masa: (this.almacenamiento.getItem("ConfigMasa") == null) ? 15 : parseInt(this.almacenamiento.getItem("ConfigMasa"))
         };
+    }
+
+    toggleDebug(game) {
+        this.debug = !this.debug;
+        for (const scene of game.scene.scenes) {
+            this.applyDebugToScene(scene);
+        }
+    }
+
+    getDebug() {
+        return this.debug;
+    }
+
+    applyDebugToScene(scene) {
+        if (scene.matter && scene.matter.world) {
+            const world = scene.matter.world;
+            if (this.debug && !world.debugGraphic) {
+                world.createDebugGraphic();
+            } else {
+                world.drawDebug = this.debug;
+            }
+        }
     }
 
     setStatsPez(aceleracion, control, freno) {
         this.statsPez = { aceleracion, control, freno, masa: this.calcMasa() };
 
         localStorage.setItem("ConfigAc", aceleracion);
-        localStorage.setItem("ConfigFr", control);
-        localStorage.setItem("ConfigCon", freno);
+        localStorage.setItem("ConfigCon", control);
+        localStorage.setItem("ConfigFr", freno);
+        localStorage.setItem("ConfigMasa", this.calcMasa());
     }
 
     getStatsPez() {
@@ -58,43 +81,23 @@ export default class GameManager {
     }
 
     setTiempoNivel(nivel, tiempo) {
-        this.tNivel[nivel - 1] = tiempo;
+        const key = `Record${nivel}`;
+        const mejorTiempo = this.getTiempoNivel(nivel);
 
-        switch (nivel){
-            case 1:
-                if(localStorage.getItem("Record1") != null){
-                    if(localStorage.getItem("Record1") < tiempo){
-                        localStorage.removeItem("Record1");
-                        localStorage.setItem("Record1", tiempo);
-                    }
-                }
-                else localStorage.setItem("Record1", tiempo);
-                break;
-
-            case 2:
-                if(localStorage.getItem("Record2") != null){
-                    if(localStorage.getItem("Record2") < tiempo){
-                        localStorage.removeItem("Record2");
-                        localStorage.setItem("Record2", tiempo);
-                    }
-                }
-                else localStorage.setItem("Record2", tiempo);
-                break;
-
-            case 3:
-                if(localStorage.getItem("Record3") != null){
-                    if(localStorage.getItem("Record3") < tiempo){
-                        localStorage.removeItem("Record3");
-                        localStorage.setItem("Record3", tiempo);
-                    }
-                }
-                else localStorage.setItem("Record3", tiempo);
-                break;
+        if (mejorTiempo === undefined || tiempo < mejorTiempo) {
+            this.almacenamiento.setItem(key, String(tiempo));
         }
     }
 
     getTiempoNivel(nivel) {
-        return this.tNivel[nivel - 1];
+        const key = `Record${nivel}`;
+        const tiempoGuardado = this.almacenamiento.getItem(key);
+
+        if (tiempoGuardado === null) {
+            return undefined;
+        }
+        
+        return parseInt(tiempoGuardado);
     }
     getRequisitosNivel(nivel) {
         return this.rNivel[nivel - 1];
@@ -128,14 +131,12 @@ export default class GameManager {
                 numMedalla = 0;
             }
 
-            console.log("Tiempo:", tSec, "Req Oro:", req.oro, "Aura pez:", aura, "Meta Overdrive:", auraOverdrive);
+            this.setTiempoNivel(nivel, tiempo);
 
-            if ((this.tNivel[nivel - 1] === undefined || tiempo < this.tNivel[nivel - 1])) {
-                this.setTiempoNivel(nivel , tiempo, aura, auraMin, auraOverdrive);
-            }
-
-            if (this.medallasNivel[nivel - 1] === undefined || numMedalla > this.medallasNivel[nivel - 1]) {
-                this.medallasNivel[nivel - 1] = numMedalla;
+            const keyMedalla = `Medalla${nivel}`;
+            const medallaGuardada = this.almacenamiento.getItem(keyMedalla);
+            if (medallaGuardada === null || numMedalla > parseInt(medallaGuardada)) {
+                this.almacenamiento.setItem(keyMedalla, String(numMedalla));
             }
 
             this.desbloqueados[nivel] = true;
@@ -148,7 +149,16 @@ export default class GameManager {
 
     }
 
-    getMedallaNivel(nivel) { return this.medallasNivel[nivel - 1]; }
+    getMedallaNivel(nivel) {
+        const key = `Medalla${nivel}`;
+        const medallaGuardada = this.almacenamiento.getItem(key);
+
+        if (medallaGuardada === null) {
+            return undefined;
+        }
+
+        return parseInt(medallaGuardada);
+    }
 
     calcMasa() {
         return this.statsPez.aceleracion * this.#multAc +
@@ -159,9 +169,9 @@ export default class GameManager {
     resetProgress() {
         this.desbloqueados = [true, false, false];
         this.almacenamiento.setItem("desbloqueados", 1);
-        this.almacenamiento.setItem("Record1", null);
-        this.almacenamiento.setItem("Record2", null);
-        this.almacenamiento.setItem("Record3", null);
+        this.almacenamiento.removeItem("Record1");
+        this.almacenamiento.removeItem("Record2");
+        this.almacenamiento.removeItem("Record3");
         this.almacenamiento.setItem("ConfigAc", 5);
         this.almacenamiento.setItem("ConfigFr", 5);
         this.almacenamiento.setItem("ConfigCon", 5);
@@ -358,6 +368,7 @@ export default class GameManager {
                         const sin = Math.sin(rotation);
                         const vertices = [];
                         let force;
+                        let timer = 0.6;
 
                         for (const point of object.polygon) {
                             vertices.push({
@@ -371,12 +382,15 @@ export default class GameManager {
                                 if (property.name === "force"){
                                     force = property.value;
                                 }
+                                if (property.name === "timer") {
+                                    timer = property.value;
+                                }
                             }
                         }
 
                         const center = scene.matter.vertices.centre(vertices);
 
-                        new Heron(scene, object.x * escala, object.y * escala, "heron", scene.pez, force, center, vertices);
+                        new Heron(scene, object.x * escala, object.y * escala, "heron", scene.pez, force, center, vertices, timer);
                         break;
                     }
                     case "meta":{

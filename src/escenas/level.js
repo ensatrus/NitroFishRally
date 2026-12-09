@@ -51,6 +51,7 @@ export default class Level extends Phaser.Scene {
         this.HUDManager = new HUDManager(hudescena, this.pez.getMultOverdrive(), escenaSalida);
         this.CameraManager = new CameraManager(this);
         this.matter.world.debugConfig.showStaticBody = true;
+        this.game.gameManager.applyDebugToScene(this);
         this.HUDManager.actualizarAuraHUD(0, this.auraMaxima);
 
         this.escenaPausa = this.scene.get("escenaPausa");
