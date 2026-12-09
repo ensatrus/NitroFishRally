@@ -46,7 +46,7 @@ export default class Level extends Phaser.Scene {
         this.inicioTimer;
         this.timerIniciado = false;
 
-        this.teclaGanar = this.input.keyboard.addKey("G");
+        this.teclaGanar = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.F10);
 
         this.HUDManager = new HUDManager(hudescena, this.pez.getMultOverdrive(), escenaSalida);
         this.CameraManager = new CameraManager(this);
@@ -107,7 +107,7 @@ export default class Level extends Phaser.Scene {
                 this, 
                 tiempoFinal, 
                 this.configNivel.nivel, 
-                this.pez.getAura(), // <-- Cambia esto por this.auraOverdrive si quieres probar Platino sin llenar la barra
+                this.auraMaxima*this.auraOverdrive + this.pez.getAura(), // <-- Cambia esto por this.auraOverdrive si quieres probar Platino sin llenar la barra
                 this.auraMaxima, 
                 this.auraOverdrive
             );
