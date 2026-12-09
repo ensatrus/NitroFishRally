@@ -61,6 +61,11 @@ export default class Debut extends Phaser.Scene {
             frameWidth: 512,  
             frameHeight: 512  
         });
+        this.load.spritesheet("trofeoPlatino", "./assets/sprites/trofeoPlatino_spritesheet.png", {
+            frameWidth: 540,  
+            frameHeight: 830
+        });
+
         this.load.video("videoEjemplo", "./assets/videos/bad apple.mp4", true); //true para que esté muteado
         this.load.image("fih", "./assets/sprites/fih.png");
         this.load.image("fondoNivel1", "./assets/niveles/level1.png");
@@ -184,6 +189,19 @@ export default class Debut extends Phaser.Scene {
         this.anims.create({
             key: "medallaOro_animacion",
             frames: this.anims.generateFrameNumbers("medallaOro", {start: 0, end:29}),
+            frameRate: 15, 
+            repeat: 0 // -1 para bucle, 0 para no bucle
+        })
+
+        this.anims.create({
+            key: "trofeoPlatino_idle",
+            frames: this.anims.generateFrameNumbers("trofeoPlatino", {start: 0, end:0}),
+            frameRate: 9
+        })
+
+        this.anims.create({
+            key: "trofeoPlatino_animacion",
+            frames: this.anims.generateFrameNumbers("trofeoPlatino", {start: 0, end:62}),
             frameRate: 15, 
             repeat: 0 // -1 para bucle, 0 para no bucle
         })

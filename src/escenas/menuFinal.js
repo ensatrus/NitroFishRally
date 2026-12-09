@@ -27,9 +27,9 @@ export default class menuFinal extends Phaser.Scene {
         }).setOrigin(0.5);
 
         // Tiempo
-        const minutos = Math.floor(this.tiempo / 60000);
-        const segundos = Math.floor(this.tiempo / 1000) % 60;
-        const milisegundos = Math.floor(this.tiempo % 1000);
+        const minutos = String(Math.floor(this.tiempo / 60000)).padStart(2, "0");
+        const segundos = String(Math.floor(this.tiempo / 1000) % 60).padStart(2, "0");
+        const milisegundos = String(Math.floor(this.tiempo % 1000)).padStart(3, "0");
 
         this.add.text(400, 250, "Tiempo: " + minutos + ":" + segundos + ":" + milisegundos, {
             fontSize: "20px",
@@ -43,6 +43,7 @@ export default class menuFinal extends Phaser.Scene {
             let colorMedalla = "#cd7f32"; // Bronce
             if (this.medalla === "MEDALLA DE PLATA") colorMedalla = "#e2e8f0"; // Plata
             else if (this.medalla === "MEDALLA DE ORO") colorMedalla = "#ffd700"; // Oro
+            else if (this.medalla === "TROFEO DE PLATINO") colorMedalla = "#E5E4E2"; // Platino
 
             this.add.text(400, 300, this.medalla, {
                 fontSize: "20px",

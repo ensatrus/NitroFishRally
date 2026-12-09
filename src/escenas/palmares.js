@@ -22,7 +22,7 @@ export default class Palmares extends Phaser.Scene {
 
           for (let i = 0; i < this.mejoresTiempos.length; i++) {
                this.mejoresTiempos[i] = gameManager.getTiempoNivel(i + 1);
-               const minutos = Math.floor(this.mejoresTiempos[i] / 60000);
+               const minutos = Math.floor(this.mejoresTiempos[i] / 60000) ;
                const segundos = Math.floor(this.mejoresTiempos[i] / 1000) % 60;
                const milisegundos = Math.floor(this.mejoresTiempos[i] % 1000);
                let textoTiempo;
@@ -74,17 +74,13 @@ export default class Palmares extends Phaser.Scene {
      }
 
      ponerMedalla (tiempo, nivel) {
-          const t = Math.floor(tiempo / 1000);
-          const rNiveles = Object.values(this.game.gameManager.getRequisitosNivel(nivel)).sort((tiempo1, tiempo2) => tiempo2 - tiempo1);
-          let medalla;
+          const medalla = this.game.gameManager.getMedallaNivel(nivel);
 
-          for (let i = 0; i < rNiveles.length; i++) {
-               if (t <= rNiveles[i]) {
-                    medalla = i;
-               }
+          if (medalla == 3) {
+               this.medallas[nivel - 1].setScale(0.30);
+               this.medallas[nivel - 1].play("trofeoPlatino_idle", true);
           }
-
-          if      (medalla == 2) this.medallas[nivel - 1].play("medallaOro_idle", true);
+          else if (medalla == 2) this.medallas[nivel - 1].play("medallaOro_idle", true);
           else if (medalla == 1) this.medallas[nivel - 1].play("medallaPlata_idle", true);
           else if (medalla == 0) this.medallas[nivel - 1].play("medallaBronce_idle", true);
 
@@ -92,7 +88,11 @@ export default class Palmares extends Phaser.Scene {
                this.cambiarOpacidad(nivel - 1, 1);
                this.medallas[nivel-1].setScale(0.7);
 
-               if      (medalla == 2) this.medallas[nivel-1].play("medallaOro_animacion", true);
+               if (medalla == 3) {
+                    this.medallas[nivel - 1].setScale(0.30);
+                    this.medallas[nivel - 1].play("trofeoPlatino_animacion", true);
+               }
+               else if (medalla == 2) this.medallas[nivel - 1].play("medallaOro_animacion", true);
                else if (medalla == 1) this.medallas[nivel - 1].play("medallaPlata_animacion", true);
                else if (medalla == 0) this.medallas[nivel-1].play("medallaBronce_animacion", true);
           });
@@ -101,7 +101,11 @@ export default class Palmares extends Phaser.Scene {
                this.cambiarOpacidad(nivel - 1, 0);
                this.medallas[nivel-1].setScale(0.5);
 
-               if      (medalla == 2) this.medallas[nivel-1].play("medallaOro_idle", true);
+               if (medalla == 3) {
+                    this.medallas[nivel - 1].setScale(0.30);
+                    this.medallas[nivel - 1].play("trofeoPlatino_idle", true);
+               }
+               else if (medalla == 2) this.medallas[nivel - 1].play("medallaOro_idle", true);
                else if (medalla == 1) this.medallas[nivel - 1].play("medallaPlata_idle", true);
                else if (medalla == 0) this.medallas[nivel-1].play("medallaBronce_idle", true);
           });

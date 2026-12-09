@@ -23,6 +23,7 @@ export default class GameManager {
         this.almacenamiento = window.localStorage;
         
         this.tNivel = [undefined, undefined, undefined];
+        this.medallasNivel = [undefined, undefined, undefined];
         this.rNivel = [Nivel1.config.requisitos, Nivel2.config.requisitos, Nivel3.config.requisitos];
         this.multOverdrives = [Nivel1.config.multOverdrive, Nivel2.config.multOverdrive, Nivel3.config.multOverdrive];
         this.desbloqueados = [true, false, false];
@@ -99,26 +100,42 @@ export default class GameManager {
         return this.rNivel[nivel - 1];
     }
 
-    terminarNivel(scene, tiempo, nivel, aura, auraMin){
+    terminarNivel(scene, tiempo, nivel, aura, auraMin, auraOverdrive){
+        
+
         let resultado = false;
         let medalla;
+        let numMedalla = -1;
+        
 
         if (aura > auraMin) {
             resultado = true;
         
             const tSec = Math.floor(tiempo / 1000);
             const req = this.getRequisitosNivel(nivel);
-
-            if (tSec <= req.oro) {
+            
+            if (tSec <= req.oro && aura >= auraOverdrive) {              
+                medalla = "TROFEO DE PLATINO";
+                numMedalla = 3;
+            } else if (tSec <= req.oro) {
                 medalla = "MEDALLA DE ORO";
+                numMedalla = 2;
             } else if (tSec <= req.plata) {
                 medalla = "MEDALLA DE PLATA";
+                numMedalla = 1;
             } else if (tSec <= req.bronce) {
                 medalla = "MEDALLA DE BRONCE";
+                numMedalla = 0;
             }
 
+            console.log("Tiempo:", tSec, "Req Oro:", req.oro, "Aura pez:", aura, "Meta Overdrive:", auraOverdrive);
+
             if ((this.tNivel[nivel - 1] === undefined || tiempo < this.tNivel[nivel - 1])) {
-                this.setTiempoNivel(nivel , tiempo, aura, auraMin);
+                this.setTiempoNivel(nivel , tiempo, aura, auraMin, auraOverdrive);
+            }
+
+            if (this.medallasNivel[nivel - 1] === undefined || numMedalla > this.medallasNivel[nivel - 1]) {
+                this.medallasNivel[nivel - 1] = numMedalla;
             }
 
             this.desbloqueados[nivel] = true;
@@ -128,7 +145,10 @@ export default class GameManager {
         scene.scene.pause();
         scene.scene.launch("menuFinal");
         scene.scene.get("menuFinal").setDatos(scene, resultado, medalla, tiempo);
+
     }
+
+    getMedallaNivel(nivel) { return this.medallasNivel[nivel - 1]; }
 
     calcMasa() {
         return this.statsPez.aceleracion * this.#multAc +

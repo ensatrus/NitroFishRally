@@ -41,9 +41,12 @@ export default class Level extends Phaser.Scene {
 
         this.auraMaxima = auraMaxima;
         this.game.gameManager.construirNivel(this, mapa, escalaMapa);
+        this.auraOverdrive = this.auraMaxima * this.pez.getMultOverdrive();
         this.pez.setDepth(1);
         this.inicioTimer;
         this.timerIniciado = false;
+
+        this.teclaGanar = this.input.keyboard.addKey("G");
 
         this.HUDManager = new HUDManager(hudescena, this.pez.getMultOverdrive(), escenaSalida);
         this.CameraManager = new CameraManager(this);
@@ -92,6 +95,25 @@ export default class Level extends Phaser.Scene {
         if (Phaser.Input.Keyboard.JustDown(this.pause)) {
             this.pausar();
         }
+
+        if (Phaser.Input.Keyboard.JustDown(this.teclaGanar) && !this.#nivelFinalizado) {
+            this.#nivelFinalizado = true;
+            // Si no te habías movido aún, simula un tiempo rápido de oro (ej. 10 segundos = 10000 ms)
+            const tiempoFinal = this.timerIniciado ? (this.sys.game.loop.time - this.inicioTimer) : 10000;
+    
+            // Si quieres forzar también el aura al máximo para probar el Platino al instante, usa this.auraOverdrive en el 4º parámetro:
+            this.game.gameManager.terminarNivel(
+                this, 
+                tiempoFinal, 
+                this.configNivel.nivel, 
+                this.pez.getAura(), // <-- Cambia esto por this.auraOverdrive si quieres probar Platino sin llenar la barra
+                this.auraMaxima, 
+                this.auraOverdrive
+            );
+    
+            this.scene.stop("escenaHUD");
+            this.events.emit("finNivel");
+        }
     }
 
     warningTrigger = ({ pairs }) => {
@@ -125,7 +147,7 @@ export default class Level extends Phaser.Scene {
 
                 if (meta && otroObjeto === this.pez) {
                     this.#nivelFinalizado = true;
-                    this.game.gameManager.terminarNivel(this, this.sys.game.loop.time - this.inicioTimer, meta.nivel, this.pez.getAura(), this.auraMaxima);
+                    this.game.gameManager.terminarNivel(this, this.sys.game.loop.time - this.inicioTimer, meta.nivel, this.pez.getAura(), this.auraMaxima, this.auraOverdrive);
                     this.scene.stop("escenaHUD");
                     // this.scene.start(this.configNivel.escenaSalida);
                     this.events.emit("finNivel");
