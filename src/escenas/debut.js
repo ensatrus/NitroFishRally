@@ -62,8 +62,8 @@ export default class Debut extends Phaser.Scene {
             frameHeight: 512  
         });
         this.load.spritesheet("trofeoPlatino", "./assets/sprites/trofeoPlatino_spritesheet.png", {
-            frameWidth: 540,  
-            frameHeight: 830
+            frameWidth: 512,  
+            frameHeight: 512
         });
         this.load.spritesheet("sparkOverdrive", "./assets/sprites/sparkOverdrive_spritesheet.png", {
             frameWidth: 220,
@@ -212,8 +212,8 @@ export default class Debut extends Phaser.Scene {
 
         this.anims.create({
             key: "trofeoPlatino_animacion",
-            frames: this.anims.generateFrameNumbers("trofeoPlatino", {start: 0, end:62}),
-            frameRate: 15, 
+            frames: this.anims.generateFrameNumbers("trofeoPlatino", {start: 0, end:72}),
+            frameRate: 30, 
             repeat: 0 // -1 para bucle, 0 para no bucle
         })
 

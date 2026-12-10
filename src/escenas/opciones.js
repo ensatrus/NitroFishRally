@@ -4,14 +4,11 @@ export default class Opciones extends Phaser.Scene{
     }
 
     create(){
-
-    
-
-        this.add.rectangle(400, 300, 800, 600, 0x333333);
+        const colorbotones = 0xffd700;
         
-        
+        this.add.rectangle(400, 300, 800, 600, 0x000000);
 
-        let boton1 = this.add.rectangle(400, 100, 200, 50, 0x3287d1);
+        let boton1 = this.add.rectangle(400, 100, 200, 50, colorbotones);
 
         boton1.setInteractive();
         boton1.setScrollFactor(0);
@@ -23,9 +20,8 @@ export default class Opciones extends Phaser.Scene{
 
         this.add.text(400, 100, "Reiniciar Progreso",{
             fontSize: "18px",
-            fill: "#ffffff",
-            fontStyle: "bold",
-            fontFamily: "Arial"
+            fill: "#000000",
+            fontFamily: "WRC_Roman"
         }).setOrigin(0.5)
 
         this.botonDebug = this.add.rectangle(400, 200, 200, 50, 0x3287d1);
@@ -40,13 +36,12 @@ export default class Opciones extends Phaser.Scene{
 
         this.textoDebug = this.add.text(400, 200, "",{
             fontSize: "18px",
-            fill: "#ffffff",
-            fontStyle: "bold",
-            fontFamily: "Arial"
+            fill: "#000000",
+            fontFamily: "WRC_Roman"
         }).setOrigin(0.5)
         this.actualizarBotonDebug();
 
-        let boton3 = this.add.rectangle(400, 300, 200, 50, 0x3287d1);
+        let boton3 = this.add.rectangle(400, 300, 200, 50, 0xffd700);
 
         boton3.setInteractive();
         boton3.setScrollFactor(0);
@@ -55,9 +50,8 @@ export default class Opciones extends Phaser.Scene{
 
         this.add.text(400, 300, "",{
             fontSize: "18px",
-            fill: "#ffffff",
-            fontStyle: "bold",
-            fontFamily: "Arial"
+            fill: "#000000",
+            fontFamily: "WRC_Roman"
         }).setOrigin(0.5)
 
         let botonVolver = this.add.rectangle(50, 70, 200, 50, 0xffd700);

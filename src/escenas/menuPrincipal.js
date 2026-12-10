@@ -15,21 +15,6 @@ export default class MenuPrincipal extends Phaser.Scene{
     create(){
         this.add.image(50, 50, "titulo640x480").setOrigin(0, 0).setScale(0.7);
 
-        let botonPruebas = this.add.rectangle(700, 550, 150, 25, 0x3287d1);
-
-        botonPruebas.setInteractive();
-
-        botonPruebas.on("pointerdown", () => {
-            this.scene.start("menuPruebas"); 
-        });
-
-        this.add.text(700, 550, "Menu pruebas",{
-            fontSize: "18px",
-            fill: "#ffffff",
-            fontStyle: "bold",
-            fontFamily: "Arial"
-        }).setOrigin(0.5)
-
         let botonJugar = this.add.rectangle(300, 250, 250, 50, 0x000000, 0);
         let botonGaraje = this.add.rectangle(260, 325, 250, 50, 0x000000, 0);
         let botonPalmares = this.add.rectangle(220, 400, 250, 50, 0x000000, 0);

@@ -17,8 +17,8 @@ export default class GameManager {
 
     constructor(debugPhysics = false) {
         this.#multAc = 1.8;
-        this.#multCon = 0.8;
-        this.#multFr = 0.4;
+        this.#multCon = 0.6;
+        this.#multFr = 0.6;
         this.debug = debugPhysics;
 
         this.almacenamiento = window.localStorage;

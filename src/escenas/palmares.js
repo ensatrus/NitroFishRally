@@ -88,8 +88,7 @@ export default class Palmares extends Phaser.Scene {
           const medalla = this.game.gameManager.getMedallaNivel(nivel);
 
           if (medalla == 3) {
-               this.medallas[nivel - 1].setScale(0.30);
-               this.medallas[nivel - 1].y -= 40;
+               this.medallas[nivel - 1].setScale(0.6);
                this.medallas[nivel - 1].play("trofeoPlatino_idle", true);
           }
           else if (medalla == 2) this.medallas[nivel - 1].play("medallaOro_idle", true);
@@ -101,7 +100,7 @@ export default class Palmares extends Phaser.Scene {
                this.medallas[nivel-1].setScale(0.7);
 
                if (medalla == 3) {
-                    this.medallas[nivel - 1].setScale(0.30);
+                    this.medallas[nivel - 1].setScale(0.6);
                     this.medallas[nivel - 1].play("trofeoPlatino_animacion", true);
                }
                else if (medalla == 2) this.medallas[nivel - 1].play("medallaOro_animacion", true);
@@ -114,7 +113,7 @@ export default class Palmares extends Phaser.Scene {
                this.medallas[nivel-1].setScale(0.5);
 
                if (medalla == 3) {
-                    this.medallas[nivel - 1].setScale(0.30);
+                    this.medallas[nivel - 1].setScale(0.6);
                     this.medallas[nivel - 1].play("trofeoPlatino_idle", true);
                }
                else if (medalla == 2) this.medallas[nivel - 1].play("medallaOro_idle", true);
