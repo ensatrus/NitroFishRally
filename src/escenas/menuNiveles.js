@@ -59,7 +59,7 @@ export default class MenuNiveles extends Phaser.Scene{
 
         this.boton1.on("pointerdown", () => this.scene.start("nivel1"));
 
-        this.texto1 = this.add.text(325, 500, "Campo", {
+        this.texto1 = this.add.text(350, 500, "Campo", {
             fontSize: "22px", 
             fill: "#ffffff", 
             fontFamily: "WRC_Roman",
