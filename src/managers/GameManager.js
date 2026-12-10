@@ -178,10 +178,10 @@ export default class GameManager {
     resetProgress() {
         this.desbloqueados = [true, false, false];
         this.almacenamiento.setItem("desbloqueados", 1);
-        this.almacenamiento.setItem("Record1", 10000);
-        this.almacenamiento.setItem("Record2", 10000);
-        this.almacenamiento.setItem("Record3", 10000);
-        this.almacenamiento.setItem("ConfigMasa", 15);
+        this.almacenamiento.removeItem("Record1");
+        this.almacenamiento.removeItem("Record2");
+        this.almacenamiento.removeItem("Record3");
+        this.almacenamiento.removeItem("ConfigMasa");
         this.almacenamiento.setItem("ConfigAc", 5);
         this.almacenamiento.setItem("ConfigFr", 5);
         this.almacenamiento.setItem("ConfigCon", 5);
