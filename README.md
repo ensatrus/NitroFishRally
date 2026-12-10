@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/images/titulo.gif" width="1080" alt="Gif titulo">
+<img src="assets/images/titulo.gif" width="540" alt="Gif titulo">
 
 ### *Derrapa por Japón. Acumula Aura. Conviértete en un dragón.*
 
