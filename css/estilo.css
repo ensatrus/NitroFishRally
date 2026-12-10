@@ -1,3 +1,17 @@
+@font-face {
+  font-family: 'Wrc_bold';
+  src: url('../assets/fonts/WRCCleanBold.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Wrc_roman';
+  src: url('../assets/fonts/WRCCleanRoman.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
 html,
 body{
   width: 100%;
@@ -11,19 +25,21 @@ body{
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-family: 'Wrc_roman', sans-serif;
 }
 
 h1 {
   color: rgb(126, 178, 187);
   text-align: center;
   margin: 0 0 12px;
+    font-family: 'Wrc_bold', sans-serif;
   font-size: 2em;
 }
 
 h2{
   color: rgb(126, 178, 187);
   text-align: left;
+    font-family: 'Wrc_bold', sans-serif;
   margin: 0 0 16px;
 }
 
