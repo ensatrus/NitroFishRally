@@ -27,28 +27,13 @@ Se han elegido las siguientes cartas:
 
 
 
-<p id="gdcalert1" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image1.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert2">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+![Carta de Mario Kart](assets/images/Captura%20de%20pantalla%202026-12-10%20123213.png)
 
+![Carta de la Rata Comecables](assets/images/Captura%20de%20pantalla%202026-12-10%20123224.png)
 
-![alt_text](images/image1.png "image_tooltip")
+![Carta de ambientación de Japón](assets/images/Captura%20de%20pantalla%202026-12-10%20123230.png)
 
-
-<p id="gdcalert2" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image2.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert3">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image2.png "image_tooltip")
-
-
-<p id="gdcalert3" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image3.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert4">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image3.png "image_tooltip")
-
-
-<p id="gdcalert4" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image4.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert5">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image4.png "image_tooltip")
+![Carta de Peggy](assets/images/Captura%20de%20pantalla%202026-12-10%20123241.png)
 
 
 
@@ -304,10 +289,7 @@ El peso será la suma de las 3 estadísticas que se hayan elegido (por ejemplo s
 
 
 
-<p id="gdcalert9" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image5.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert10">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image5.png "image_tooltip")
+![Garaje y configuración de las estadísticas del pez](assets/images/Captura%20de%20pantalla%202026-12-10%20123358.png)
 
 
 
@@ -317,10 +299,7 @@ Al entrar al juego aparece un menú con el título del juego:
 
 
 
-<p id="gdcalert10" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image6.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert11">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image6.png "image_tooltip")
+![Pantalla de título](assets/images/mainMenu.png)
 
 
 *Pantalla de Título*
@@ -329,10 +308,7 @@ Tras pulsar cualquier botón del teclado, automáticamente aparece la siguiente 
 
 
 
-<p id="gdcalert11" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image7.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert12">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image7.png "image_tooltip")
+![Menú principal](assets/images/Captura%20de%20pantalla%202026-12-10%20123522.png)
 
 
 *Menú principal*
@@ -341,10 +317,7 @@ Al pulsar el botón jugar,
 
 
 
-<p id="gdcalert12" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image8.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert13">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image8.png "image_tooltip")
+![Selección de nivel en el mapa de Japón](assets/images/Captura%20de%20pantalla%202026-12-10%20123617.png)
 
 
 *Menú de selección de nivel*
@@ -354,10 +327,7 @@ La cámara durante el juego muestra una vista cenital, y sigue siempre al jugado
 
 ## 
 
-<p id="gdcalert13" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image9.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert14">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image9.png "image_tooltip")
+![Ejemplo de una partida con el HUD](assets/images/Captura%20de%20pantalla%202026-12-10%20122929.png)
 
 
 *Ejemplo de imagen de una partida*
@@ -391,10 +361,7 @@ El jugador se encuentra con distintos obstáculos en cada circuito, tales como r
    </td>
    <td>
 
-<p id="gdcalert14" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image10.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert15">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-<img src="images/image10.png" width="" alt="alt_text" title="image_tooltip">
+<img src="assets/sprites/roca1.png" width="160" alt="Roca estática">
 
    </td>
   </tr>
@@ -405,10 +372,7 @@ El jugador se encuentra con distintos obstáculos en cada circuito, tales como r
    </td>
    <td>
 
-<p id="gdcalert15" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image11.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert16">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-<img src="images/image11.png" width="" alt="alt_text" title="image_tooltip">
+<img src="assets/sprites/tronco.png" width="160" alt="Tronco">
 
    </td>
   </tr>
@@ -419,10 +383,7 @@ El jugador se encuentra con distintos obstáculos en cada circuito, tales como r
    </td>
    <td>
 
-<p id="gdcalert16" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image12.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert17">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-<img src="images/image12.png" width="" alt="alt_text" title="image_tooltip">
+<img src="assets/sprites/Espuma.jpg" width="160" alt="Representación de la corriente">
 
    </td>
   </tr>
@@ -433,10 +394,7 @@ El jugador se encuentra con distintos obstáculos en cada circuito, tales como r
    </td>
    <td>
 
-<p id="gdcalert17" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image13.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert18">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-<img src="images/image13.png" width="" alt="alt_text" title="image_tooltip">
+<img src="assets/sprites/heron.png" width="160" alt="Zona de ataque de la garza">
 
    </td>
   </tr>
@@ -452,20 +410,14 @@ La rata comecables aparece en la selección de piezas, como el mecánico que te 
 
 
 
-<p id="gdcalert18" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image14.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert19">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image14.png "image_tooltip")
+![Boceto de la Rata Comecables](assets/images/Captura%20de%20pantalla%202026-12-10%20123921.png)
 
 
 Peggy aparece en la escena de medallas y te dará instrucciones y consejos sobre como conseguir las medallas
 
 
 
-<p id="gdcalert19" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image15.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert20">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image15.png "image_tooltip")
+![Boceto de Peggy y las medallas](assets/images/Captura%20de%20pantalla%202026-12-10%20123927.png)
 
 
 
@@ -512,13 +464,10 @@ Cada nivel está constituido por un circuito y una cierta cantidad de obstáculo
 
 
 
-<p id="gdcalert20" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image16.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert21">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+![Esquemas de los niveles 1, 2 y 3](assets/sprites/NIvel_3.png)
 
 
-![alt_text](images/image16.png "image_tooltip")
-
-
-Esquema nivel 1 (sin obstáculos)
+Esquemas de los niveles 1, 2 y 3
 
 
 ## Estética
@@ -527,18 +476,12 @@ El juego se ambienta en los ríos de Japón, para los sprites del juego se utili
 
 
 
-<p id="gdcalert21" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image17.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert22">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image17.png "image_tooltip")
+![Entorno de río japonés con estética low poly](assets/sprites/campo_preview.png)
 
 
 
 
-<p id="gdcalert22" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image18.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert23">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image18.png "image_tooltip")
+![Sprites del pez vistos desde arriba](assets/sprites/pez_spritesheet.png)
 
 
 (ejemplo de vista superior del pez)
