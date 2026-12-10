@@ -10,7 +10,7 @@ Desarrollado por **LUHPEN Games**
 
 </div>
 
-> **Nitro Fish Rally Deluxe** es un juego de carreras arcade protagonizado por el pez **alfredo-chan** a través de Japón en su viaje para ascender a dragón.
+> **Nitro Fish Rally Deluxe** es un juego de carreras arcade en el que el jugador controla al salmón **alfredo-chan** en su viaje a través de Japón.
 
 ## ● Características principales
 * **Acelera a fondo:** Derrapa en cada curva para rascar el mejor tiempo en tres desafiantes circuitos a lo largo de todo Japón.
