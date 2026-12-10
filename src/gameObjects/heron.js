@@ -27,8 +27,10 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
         scene.add.existing(this);
         this.setVisible(false);
         this.#imagen = scene.game.gameManager.crearTexturaConMascara(scene, textura, vertices, this.depth);
-
         this.#spriteAnim = scene.add.sprite(center.x, center.y, "heron_anim", 0);
+
+        this.#spriteAnim.setScale(3);
+
         this.#spriteAnim.setDepth(this.#imagen.depth + 10);
         this.#spriteAnim.setVisible(false);
 
