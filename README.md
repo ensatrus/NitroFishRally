@@ -1,6 +1,7 @@
 <div align="center">
 
-# 🐟 NITRO FISH RALLY <sup>`DX`</sup> 🐉
+<img src="assets/images/titulo.gif" width="1080" alt="Gif titulo">
+
 ### *Derrapa por Japón. Acumula Aura. Conviértete en un dragón.*
 
 Desarrollado por **LUHPEN Games**
