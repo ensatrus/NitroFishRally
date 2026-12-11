@@ -14,6 +14,11 @@ export default class Garaje extends Phaser.Scene{
         bg.setDisplaySize(800, 600);
         bg.setOrigin(0, 0);
         bg.setDepth(-1);
+
+        const rat = this.add.image(0, 380, 'rat');
+        rat.setOrigin(0, 0);
+        rat.setDepth(1);
+        rat.setScale(0.15);
         
         const stats = this.game.gameManager.getStatsPez();
         this.aceleracion = stats.aceleracion;

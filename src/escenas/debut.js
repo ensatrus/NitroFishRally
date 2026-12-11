@@ -117,6 +117,8 @@ export default class Debut extends Phaser.Scene {
         this.load.image('algae', './assets/sprites/algas.jpg');
         this.load.json("heron_t", "./assets/json/heron.json");
         this.load.image('pezgaraje', './assets/sprites/pezgaraje(buena).png');
+        this.load.image('peggy', './assets/sprites/Peggy.png');
+        this.load.image('rat', './assets/sprites/Rat.png');
 
         this.load.on("loaderror", (archivo) => {
             console.error(`No se pudo cargar el asset: ${archivo.key}`, archivo.src);
