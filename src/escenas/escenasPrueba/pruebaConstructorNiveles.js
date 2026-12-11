@@ -1,8 +1,6 @@
-import Pez from "../../gameObjects/pez.js";
-
-export default class mapaPrueba extends Phaser.Scene{
+export default class PruebaConstructorNiveles extends Phaser.Scene{
     constructor(){
-        super({key: "mapaPrueba"});
+        super({key: "pruebaConstructorNiveles"});
     }
 
     init(){
@@ -14,22 +12,15 @@ export default class mapaPrueba extends Phaser.Scene{
     }
 
     create(){
-        const datos = this.cache.json.get('Circuit_t');
-        const miObjeto = this.matter.add.sprite(600, 420, 'Circuit', null, { 
-            shape: datos.Circuit,
-            isStatic: true,
-        });
+        this.game.gameManager.applyDebugToScene(this);
+        this.game.gameManager.construirNivel(this, "Mapa1", 6);
 
-        
-        miObjeto.setScale(9);        
-        this.cameras.main.setZoom(0.7);
-        this.pez = new Pez(this.matter.world, 2000, 200, 'pezquesemueve', 5, 5, 5);
+        this.cameras.main.setZoom(0.5);
         this.pez.setDepth(1);
 
         this.matter.world.debugConfig.showStaticBody = true;
         this.matter.world.debugConfig.showInternalEdges = true;
         
-        this.cameras.main.centerOn(miObjeto.x, miObjeto.y);
         this.cameras.main.startFollow(this.pez, true, 0.8, 0.9);
 
         this.actualizarPez = () => this.pez.actualizarPasoFisico();

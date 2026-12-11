@@ -1,0 +1,19 @@
+import Level from "../level.js";
+
+export default class Nivel3 extends Level {
+static config = {
+        nivel: 3,
+        key: "nivel3",
+        mapa: "Mapa3",
+        escalaMapa: 4.3,
+        fondo: "fondoNivel3",
+        auraMaxima: 430000,
+        escenaSalida: "finJuego",
+        requisitos: {oro: 130, plata: 160, bronce: 185},
+        multOverdrive: 1.5
+    }
+
+    constructor() {
+        super(Nivel3.config);
+    }
+}

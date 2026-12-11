@@ -15,7 +15,7 @@ export default class tituloInicio extends Phaser.Scene{
         const centroX = this.cameras.main.width / 2;
         const centroY = this.cameras.main.height / 2;
         
-        this.add.image(centroX, centroY - 80, "tituloImagen").setOrigin(0.5).setScale(1.2);
+        this.add.image(centroX, centroY - 80, "titulo640x480").setOrigin(0.5).setScale(1.2);
 
         let textoInicio = this.add.text(centroX, centroY + 150, "PULSA CUALQUIER TECLA", {
             fontFamily: '"Courier New", monospace',
@@ -33,7 +33,7 @@ export default class tituloInicio extends Phaser.Scene{
 
         // Eventos al pulsar cualquier tecla
         this.input.keyboard.once("keydown", (event) => {
-            textoInicio.setColor("#00ff00");
+            textoInicio.setColor("#ffd700");
             parpadeoTexto.destroy();
 
             parpadeoTexto = this.time.addEvent({
@@ -50,7 +50,7 @@ export default class tituloInicio extends Phaser.Scene{
             // Cambio de escena
             this.time.delayedCall(1800, () => {
                 parpadeoTexto.destroy();
-                this.scene.start("menuPruebas");
+                this.scene.start("menuPrincipal");
             }, [], this);
 
         }, this);
@@ -60,22 +60,5 @@ export default class tituloInicio extends Phaser.Scene{
 
     update(){
 
-    }
-
-    createAnims(){
-        // this.anims.create({
-        //     key: "animacion_ejemplo",
-        //     frames: this.anims.generateFrameNumbers("textura", {start: 0, end:6}),
-        //     frameRate: 9, 
-        //     repeat: -1, // -1 para bucle, 0 para no bucle
-        // })
-
-        // this.anims.create({
-        //     key: "animacion_andar_ejemplo",
-        //     frames: this.anims.generateFrameNumbers("textura", {start: 0, end:6}),
-        //     frameRate: 9, 
-        //     repeat: -1, // -1 para bucle, 0 para no bucle
-
-        // })
     }
 }

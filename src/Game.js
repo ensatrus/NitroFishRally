@@ -1,26 +1,45 @@
 import MenuPrincipal from './escenas/menuPrincipal.js';
-import PruebaFisicas from './escenas/escenasPrueba/pruebaFisicas.js';
 import TituloInicio from './escenas/tituloInicio.js';
+import MenuNiveles from './escenas/menuNiveles.js';
 import MenuPruebas from './escenas/menuPruebas.js';
-import PruebaMovimientoPez from './escenas/escenasPrueba/pruebaMovimientoPez.js';
+import Palmares from './escenas/palmares.js';
 import Debut from './escenas/debut.js';
 import PruebaHUD from "./escenas/escenasPrueba/pruebaHUD.js";
-import mapaPrueba from './escenas/escenasPrueba/mapaPrueba.js'; 
 import PruebaPiezas from './escenas/escenasPrueba/pruebaPiezas.js';
+import GameManager from './managers/GameManager.js';
+import PruebaConstructorNiveles from './escenas/escenasPrueba/pruebaConstructorNiveles.js';
+import Garaje from './escenas/garaje.js';
+import EscenaHUD from './escenas/escenaHUD.js';
+import Nivel1 from './escenas/niveles/nivel1.js';
+import Nivel2 from './escenas/niveles/nivel2.js';
+import Nivel3 from './escenas/niveles/nivel3.js';
+import EscenaPausa from './escenas/escenaPausa.js';
+import MenuFinal from './escenas/menuFinal.js';
+import Opciones from './escenas/opciones.js';
+import FinJuego from './escenas/finJuego.js';
 
-new Phaser.Game({
-  type: Phaser.CANVAS,
-  canvas: document.getElementById('juego'),
+
+const debugPhysics = false;
+const gameManager = new GameManager(debugPhysics);
+
+const game = new Phaser.Game({
+  type: Phaser.AUTO,
   width: 800,
   height: 600,
-  mode: Phaser.Scale.FIT,
-  scene: [Debut, TituloInicio, MenuPruebas, mapaPrueba, PruebaFisicas, PruebaMovimientoPez, PruebaHUD, PruebaPiezas,],
-  physics: {
+  scale: {
+    parent: 'juego-seccion',
+    mode: Phaser.Scale.FIT,
+    autoCenter: Phaser.Scale.CENTER_BOTH
+  },
+scene: [Debut, TituloInicio, MenuPrincipal, MenuNiveles, MenuPruebas, Palmares, PruebaHUD, PruebaPiezas, PruebaConstructorNiveles, Garaje, EscenaHUD, Nivel1, Nivel2, Nivel3, EscenaPausa, MenuFinal, Opciones, FinJuego],
+physics: {
     default: 'matter',
     matter:{
-      debug: true,
+      debug: debugPhysics,
       gravity: { y: 0, x:0}
     }
   },
   roundPixels: true
-})
+});
+
+game.gameManager = gameManager;

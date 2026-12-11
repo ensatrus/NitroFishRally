@@ -1,7 +1,21 @@
+@font-face {
+  font-family: 'Wrc_bold';
+  src: url('../assets/fonts/WRCCleanBold.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Wrc_roman';
+  src: url('../assets/fonts/WRCCleanRoman.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
 html,
 body{
   width: 100%;
-  height: 100%;
+  height: 100dvh;
   overflow: hidden;
 }
 
@@ -9,28 +23,29 @@ body{
   background-color:black;
   color: white;
   margin: 0;
-  padding-top: 58px;
+  padding: 0;
   box-sizing: border-box;
-  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-family: 'Wrc_roman', sans-serif;
 }
 
 h1 {
   color: rgb(126, 178, 187);
   text-align: center;
   margin: 0 0 12px;
+  font-family: 'Wrc_bold', sans-serif;
   font-size: 2em;
 }
 
 h2{
-  color: rgb(126, 178, 187);
+  color: rgb(218, 188, 19);
   text-align: left;
+  font-family: 'Wrc_bold', sans-serif;
+  font-size: 2.3em;
   margin: 0 0 16px;
 }
 
 canvas{
-  border: 2px solid white; 
-  width: min(64%, 800px);
-  aspect-ratio: 4/3;
+  /*border: 2px solid white;*/
   display: block;
   margin: auto;
   box-sizing: border-box;
@@ -41,7 +56,8 @@ p{
 }
 
 a {
-  color: rgb(167, 0, 34);             
+  color: rgb(46, 65, 179);  
+  font-family: 'Wrc_bold', sans-serif;           
 }
 
 a:visited {
@@ -66,9 +82,16 @@ a:active {
 }
 
 .descripcion{
-  color: rgb(126, 178, 187);
+  color: white;;
   text-align: left;
   margin: 12px 0;
+}
+
+.seccion--juego {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
 }
 
 .menu{
@@ -78,44 +101,62 @@ a:active {
   width: 100%;
   height: 58px;
   box-sizing: border-box;
-  display: flex;
-  align-items: center;
+  display: flex;        
+  align-items: stretch;
   justify-content: center;
-  gap: 8px;
-  padding: 8px 16px;
-  background-color: #111820;
-  border-bottom: 1px solid rgb(126, 178, 187);
+  gap: 0px;
+  padding: 0px 16px;
+  background-color: #000000;
   z-index: 1000;
+  box-shadow: 0 1px 0 rgb(218, 188, 19); 
+
+  outline: none !important;
+  outline: 0 !important;
 }
 
 .menu__enlace {
   display: inline-block;
-  border: 0;
+  border: none !important; 
+  vertical-align: top; 
   color: white;
   font-family: inherit;
-  background-color: #236d8a;
-  border-radius: 5px;
-  padding: 9px 14px;
-  font-size: 0.95rem;
+  background-color: #000000;
+  height: 100% !important; 
+  width: 500px;
+  display: inline-flex;    
+  align-items: center;     
+  justify-content: center; 
+  box-sizing: border-box !important;  
+  padding: 0px 35px;
+  font-size: 1.5rem;
   cursor: pointer;
-  transition: background-color 150ms ease;
 }
 
 .menu__enlace[aria-selected="true"] {
   color: white;
-  background-color: #3287d1;
+  background-color: #dabc13;
 }
 
-.menu__enlace:hover,
+.menu__enlace:hover{
+  color: #000000;
+  background-color: #ffffff;
+}
+
+.menu__enlace:focus,
 .menu__enlace:focus-visible {
+  outline: 1px solid #dabc13;
+}
+
+/* .menu__enlace:focus-visible {
   color: white;
   background-color: #3287d1;
   outline: 2px solid white;
   outline-offset: 2px;
-}
+} */
 
 main {
-  height: 100%;
+  position: fixed;
+  inset: 58px 0 0;
   box-sizing: border-box;
 }
 
@@ -138,7 +179,10 @@ main {
 
 .seccion--juego {
   max-width: none;
-  padding-top: 28px;
+  height: 100%;
+  padding: 0;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .lista-controles,
@@ -159,11 +203,13 @@ kbd {
 
 .creditos{
   max-width: none;
-  background-color: #202a32;
+  background-color: #202a32; 
 }
 
 .redes {
   display: flex;
   gap: 16px;
   margin-top: 12px;
+  font-size: 1.6em;
 }
+

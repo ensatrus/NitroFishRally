@@ -12,10 +12,10 @@ export default class menuPruebas extends Phaser.Scene{
         boton1.setInteractive();
 
         boton1.on("pointerdown", () => {
-            this.scene.start("mapaPrueba"); 
+            this.scene.start("menuPrincipal"); 
         });
 
-        this.add.text(400, 100, "Prueba Mapa",{
+        this.add.text(400, 100, "Volver",{
             fontSize: "18px",
             fill: "#ffffff",
             fontStyle: "bold",
@@ -27,10 +27,10 @@ export default class menuPruebas extends Phaser.Scene{
         boton2.setInteractive(); 
         
         boton2.on("pointerdown", () => {
-            this.scene.start("pruebaFisicas"); 
+            this.scene.start("pruebaConstructorNiveles"); 
         });
 
-        this.add.text(400, 180, "Prueba Físicas", {
+        this.add.text(400, 180, "Prueba Constructor Niveles", {
             fontSize: "18px",
             fill: "#ffffff",
             fontStyle: "bold",
@@ -42,10 +42,10 @@ export default class menuPruebas extends Phaser.Scene{
         boton3.setInteractive(); 
         
         boton3.on("pointerdown", () => {
-            this.scene.start("pruebaMovimientoPez"); 
+            this.scene.start("palmares"); 
         });
 
-        this.add.text(400, 260, "Prueba Movimiento Pez", {
+        this.add.text(400, 260, "Palmares", {
             fontSize: "18px",
             fill: "#ffffff",
             fontStyle: "bold",
@@ -72,10 +72,10 @@ export default class menuPruebas extends Phaser.Scene{
         boton5.setInteractive();
 
         boton5.on("pointerdown", () => {
-            this.scene.start("pruebaPiezas"); 
+            this.scene.start("garaje"); 
         });
 
-        this.add.text(400, 420, "Prueba Piezas", {
+        this.add.text(400, 420, "Garaje", {
             fontSize: "18px",
             fill: "#ffffff",
             fontStyle: "bold",
