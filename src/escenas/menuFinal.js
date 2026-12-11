@@ -15,11 +15,10 @@ export default class menuFinal extends Phaser.Scene {
         const bg = this.add.rectangle(0, 0, 800, 600, 0x000000, 0.5);
         bg.setOrigin(0, 0);
 
-        // Cuadrado central
-        const cuadro = this.add.rectangle(400, 300, 350, 260, 0x333333, 0.95);
+        const cuadro = this.add.rectangle(400, 320, 420, 420, 0x333333, 0.95);
 
         // Victoria o Derrota
-        this.add.text(400, 200, this.resultado ? "VICTORIA" : "DERROTA", {
+        this.add.text(400, 160, this.resultado ? "VICTORIA" : "DERROTA", {
             fontSize: "30px",
             fill: this.resultado ? "#4ade80" : "#ef4444",
             fontStyle: "bold",
@@ -31,7 +30,7 @@ export default class menuFinal extends Phaser.Scene {
         const segundos = String(Math.floor(this.tiempo / 1000) % 60).padStart(2, "0");
         const milisegundos = String(Math.floor(this.tiempo % 1000)).padStart(3, "0");
 
-        this.add.text(400, 250, "Tiempo: " + minutos + ":" + segundos + ":" + milisegundos, {
+        this.add.text(400, 210, "Tiempo: " + minutos + ":" + segundos + ":" + milisegundos, {
             fontSize: "20px",
             fill: "#ffffff",
             fontStyle: "bold",
@@ -45,7 +44,7 @@ export default class menuFinal extends Phaser.Scene {
             else if (this.medalla === "MEDALLA DE ORO") colorMedalla = "#ffd700"; // Oro
             else if (this.medalla === "TROFEO DE PLATINO") colorMedalla = "#E5E4E2"; // Platino
 
-            this.add.text(400, 300, this.medalla, {
+            this.add.text(400, 260, this.medalla, {
                 fontSize: "20px",
                 fill: colorMedalla,
                 fontStyle: "bold",
@@ -53,22 +52,35 @@ export default class menuFinal extends Phaser.Scene {
             }).setOrigin(0.5);
         }
 
-        // Botón azul para volver a los niveles
-        let botonVolver = this.add.rectangle(400, 365, 220, 50, 0x3287d1);
-        botonVolver.setInteractive();
+        const crearBoton = (y, texto, accion) => {
+            const boton = this.add.rectangle(400, y, 220, 50, 0x3287d1);
+            boton.setInteractive();
+            boton.on("pointerdown", accion);
+            this.add.text(400, y, texto, {
+                fontSize: "18px",
+                fill: "#ffffff",
+                fontStyle: "bold",
+                fontFamily: "Arial"
+            }).setOrigin(0.5);
+        };
 
-        botonVolver.on("pointerdown", () => {
+        crearBoton(340, "SIGUIENTE", () => {
             this.escenaActual.scene.stop();
             this.escenaActual.scene.stop("escenaHUD");
             this.scene.stop();
-            this.scene.start("menuNiveles");
+            this.scene.start(this.escenaActual.configNivel.escenaSalida);
         });
 
-        this.add.text(400, 365, "VOLVER A NIVELES", {
-            fontSize: "18px",
-            fill: "#ffffff",
-            fontStyle: "bold",
-            fontFamily: "Arial"
-        }).setOrigin(0.5);
+        crearBoton(405, "REINTENTAR", () => {
+            this.scene.stop();
+            this.escenaActual.reiniciar();
+        });
+
+        crearBoton(470, "MENÚ PRINCIPAL", () => {
+            this.escenaActual.scene.stop();
+            this.escenaActual.scene.stop("escenaHUD");
+            this.scene.stop();
+            this.scene.start("menuPrincipal");
+        });
     }
 }

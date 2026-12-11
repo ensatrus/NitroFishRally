@@ -70,132 +70,93 @@ export default class MenuPrincipal extends Phaser.Scene{
         }).setOrigin(0.5)
 
         const textos = [textoJugar, textoGaraje, textoPalmares, textoOpciones];
+        let textoSeleccionado = null;
 
         const seleccionarTexto = (textoActivo) => {
+            if (textoSeleccionado === textoActivo) return false;
+
+            textoSeleccionado = textoActivo;
             textos.forEach(texto => {
                 texto.setColor('#7a7a7a');
                 texto.setScale(1);
             });
             textoActivo.setColor('#ffd700');
             textoActivo.setScale(1.15);
+            return true;
         };
-
-        botonJugar.on("pointerover", () => {
-            seleccionarTexto(textoJugar);
-            if (!secuenciaActiva) {
-                secuenciaActiva = true;
-                indiceNivel = 0;
-                reproducirSiguienteNivel();
-            }
-        });
-
-        botonJugar.on("pointerout", () => {
-            secuenciaActiva = false;
-            videosNiveles.forEach(vid => {
-                vid.off("complete");
-                this.tweens.killTweensOf(vid);
-                this.tweens.add({
-                    targets: vid,
-                    alpha: 0,
-                    duration: 300,
-                    onComplete: () => vid.stop()
-                });
-            });
-        });
-
-        botonGaraje.on("pointerover", () => {
-            seleccionarTexto(textoGaraje);
-            this.tweens.killTweensOf(garajeVideo);
-            garajeVideo.play(true);
-
-            this.tweens.add({
-                targets: garajeVideo,
-                alpha: 1,
-                duration: 300,
-                ease: 'Power2'
-            });
-        });
-
-        botonGaraje.on("pointerout", () => {
-            this.tweens.killTweensOf(garajeVideo);
-
-            this.tweens.add({
-                targets: garajeVideo,
-                alpha: 0,
-                duration: 300,
-                ease: 'Power2',
-                onComplete: () => {
-                    garajeVideo.stop();
-                }
-            });
-        });
-
-        botonPalmares.on("pointerover", () => {
-            seleccionarTexto(textoPalmares);
-            this.tweens.killTweensOf(palmaresVideo);
-            palmaresVideo.play(true);
-
-            this.tweens.add({
-                targets: palmaresVideo,
-                alpha: 1,
-                duration: 300,
-                ease: 'Power2'
-            });
-        });
-
-        botonPalmares.on("pointerout", () => {
-            this.tweens.killTweensOf(palmaresVideo);
-
-            this.tweens.add({
-                targets: palmaresVideo,
-                alpha: 0,
-                duration: 300,
-                ease: 'Power2',
-                onComplete: () => {
-                    palmaresVideo.stop();
-                }
-            });
-        });
-
-        botonOpciones.on("pointerover", () => {
-            seleccionarTexto(textoOpciones);
-            this.tweens.killTweensOf(settingsVideo);
-            settingsVideo.play(true);
-
-            this.tweens.add({
-                targets: settingsVideo,
-                alpha: 1,
-                duration: 300,
-                ease: 'Power2'
-            });
-        });
-
-        botonOpciones.on("pointerout", () => {
-            this.tweens.killTweensOf(settingsVideo);
-    
-            this.tweens.add({
-                targets: settingsVideo,
-                alpha: 0,
-                duration: 300,
-                ease: 'Power2',
-                onComplete: () => {
-                    settingsVideo.stop(); 
-                }
-            });
-        });
-
-        seleccionarTexto(textoJugar);
 
         //fondo
         const fondoRect = this.add.rectangle(-110, this.scale.height / 2, 700, this.scale.height * 2, 0x000000);
         fondoRect.setDepth(-10);
         fondoRect.setAngle(30);
 
-         const videoEjemplo = this.add.video(this.scale.width / 2, this.scale.height / 2, "videoEjemplo");
+        const videoEjemplo = this.add.video(this.scale.width / 2, this.scale.height / 2, "videoEjemplo");
         videoEjemplo.setDisplaySize(this.scale.width, this.scale.height);
         videoEjemplo.setDepth(-11);
 
-        videoEjemplo.play(true);
+        const anguloMascara = Phaser.Math.DegToRad(fondoRect.angle);
+        const coseno = Math.cos(anguloMascara);
+        const seno = Math.sin(anguloMascara);
+        const puntosMascara = [
+            { x: -fondoRect.width / 2, y: -fondoRect.height / 2 },
+            { x: fondoRect.width / 2, y: -fondoRect.height / 2 },
+            { x: fondoRect.width / 2, y: fondoRect.height / 2 },
+            { x: -fondoRect.width / 2, y: fondoRect.height / 2 }
+        ].map(punto => ({
+            x: fondoRect.x + punto.x * coseno - punto.y * seno,
+            y: fondoRect.y + punto.x * seno + punto.y * coseno
+        }));
+        const graficoMascaraVideo = this.make.graphics({ x: 0, y: 0, add: false });
+        graficoMascaraVideo.fillStyle(0xffffff, 1);
+        graficoMascaraVideo.fillPoints(puntosMascara, true);
+        const esWebGL = this.sys.game.renderer.type === Phaser.WEBGL;
+        let mascaraVideo = null;
+        let videoEnPanelNegro = false;
+        const aplicarMascaraVideo = () => {
+            if (esWebGL) {
+                videoEjemplo.enableFilters();
+                mascaraVideo = videoEjemplo.filters.external.addMask(
+                    graficoMascaraVideo,
+                    false,
+                    this.cameras.main
+                );
+            } else {
+                mascaraVideo = graficoMascaraVideo.createGeometryMask();
+                videoEjemplo.setMask(mascaraVideo);
+            }
+        };
+        const quitarMascaraVideo = () => {
+            if (!mascaraVideo) return;
+
+            if (esWebGL) {
+                videoEjemplo.filters.external.remove(mascaraVideo);
+            } else {
+                videoEjemplo.clearMask(false);
+                mascaraVideo.destroy();
+            }
+            mascaraVideo = null;
+        };
+
+        const teclaB = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.B);
+        teclaB.on("down", () => {
+            videoEnPanelNegro = !videoEnPanelNegro;
+            if (videoEnPanelNegro) {
+                aplicarMascaraVideo();
+                videoEjemplo.setDepth(-9.5);
+                fondoRect.setVisible(false);
+                videoEjemplo.play(true);
+            } else {
+                videoEjemplo.stop();
+                quitarMascaraVideo();
+                videoEjemplo.setDepth(-11);
+                fondoRect.setVisible(true);
+            }
+        });
+
+        this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+            quitarMascaraVideo();
+            graficoMascaraVideo.destroy();
+        });
 
         const clavesNiveles = ["Nivel1Video", "Nivel2Video", "Nivel3Video"];
         const videosNiveles = clavesNiveles.map(clave => {
@@ -260,6 +221,52 @@ export default class MenuPrincipal extends Phaser.Scene{
         });
         settingsVideo.setDepth(-11);
         settingsVideo.setAlpha(0);
+
+        const videosMenu = [garajeVideo, palmaresVideo, settingsVideo];
+        const detenerVideos = () => {
+            secuenciaActiva = false;
+            videosNiveles.forEach(video => {
+                video.off("complete");
+                this.tweens.killTweensOf(video);
+                video.setAlpha(0);
+                video.stop();
+            });
+            videosMenu.forEach(video => {
+                this.tweens.killTweensOf(video);
+                video.setAlpha(0);
+                video.stop();
+            });
+        };
+
+        const activarVideoMenu = (video) => {
+            video.play(true);
+            this.tweens.add({
+                targets: video,
+                alpha: 1,
+                duration: 300,
+                ease: 'Power2'
+            });
+        };
+
+        const seleccionarOpcion = (texto, opcion) => {
+            if (!seleccionarTexto(texto)) return;
+
+            detenerVideos();
+            if (opcion === "jugar") {
+                indiceNivel = 0;
+                secuenciaActiva = true;
+                reproducirSiguienteNivel();
+            } else {
+                activarVideoMenu(opcion);
+            }
+        };
+
+        botonJugar.on("pointerover", () => seleccionarOpcion(textoJugar, "jugar"));
+        botonGaraje.on("pointerover", () => seleccionarOpcion(textoGaraje, garajeVideo));
+        botonPalmares.on("pointerover", () => seleccionarOpcion(textoPalmares, palmaresVideo));
+        botonOpciones.on("pointerover", () => seleccionarOpcion(textoOpciones, settingsVideo));
+
+        seleccionarOpcion(textoJugar, "jugar");
 
         this.cameras.main.fadeIn(500, 0, 0, 0); 
     }
