@@ -4,6 +4,7 @@ export default class finJuego extends Phaser.Scene{
     }
 
     create(){
+        this.game.musicManager.reproducir("musicaMenu");
         const colorbotones = 0xffd700;
         
         this.add.rectangle(400, 300, 800, 600, 0x000000);

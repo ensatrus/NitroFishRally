@@ -4,7 +4,7 @@ export default class MenuNiveles extends Phaser.Scene{
     }
 
     create(){
-
+        this.game.musicManager.reproducir("musicaMenu");
         this.desbloqueados = this.game.gameManager.desbloqueados;
 
         this.coloresDesbloqueado = [0xffd700, 0xa0a0a0]; 

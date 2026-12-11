@@ -13,6 +13,7 @@ export default class MenuPrincipal extends Phaser.Scene{
 	}
 
     create(){
+        this.game.musicManager.reproducir("musicaMenu");
         this.add.image(50, 50, "titulo640x480").setOrigin(0, 0).setScale(0.7);
 
         let botonJugar = this.add.rectangle(300, 250, 250, 50, 0x000000, 0);

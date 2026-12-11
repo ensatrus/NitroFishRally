@@ -4,7 +4,7 @@ export default class menuPruebas extends Phaser.Scene{
     }
 
     create(){
-
+        this.game.musicManager.reproducir("musicaMenu");
         this.add.rectangle(400, 300, 800, 600, 0x333333);
         
         let boton1 = this.add.rectangle(400, 100, 300, 50, 0x3287d1)

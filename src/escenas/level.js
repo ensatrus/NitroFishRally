@@ -24,6 +24,7 @@ export default class Level extends Phaser.Scene {
     }
 
     create() {
+        this.game.musicManager.reproducir("musicaCarrera");
         this.#nivelFinalizado = false;
 
         const {fondo, escalaMapa, mapa, auraMaxima, escenaSalida} = this.configNivel;
