@@ -188,7 +188,7 @@ export default class MenuNiveles extends Phaser.Scene{
                         this.tweens.add({
                             targets: rect,
                             alpha: 1,
-                            duration: 300,
+                            duration: 250,
                             ease: 'Power2'
                         });
                     });
@@ -213,7 +213,7 @@ export default class MenuNiveles extends Phaser.Scene{
                         this.tweens.add({
                             targets: aRect,
                             alpha: 0,
-                            duration: 350,
+                            duration: 250,
                             ease: 'Power2',
                             onComplete: () => {
                                 aRect.setVisible(false);
@@ -241,7 +241,7 @@ export default class MenuNiveles extends Phaser.Scene{
                         this.tweens.add({
                             targets: aRect,
                             alpha: 1,
-                            duration: 200,
+                            duration: 250,
                             ease: 'Power2',
                             onComplete: () => {
                                 mostrarNuevo();

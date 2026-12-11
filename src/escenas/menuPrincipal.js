@@ -82,18 +82,106 @@ export default class MenuPrincipal extends Phaser.Scene{
 
         botonJugar.on("pointerover", () => {
             seleccionarTexto(textoJugar);
+            if (!secuenciaActiva) {
+                secuenciaActiva = true;
+                indiceNivel = 0;
+                reproducirSiguienteNivel();
+            }
+        });
+
+        botonJugar.on("pointerout", () => {
+            secuenciaActiva = false;
+            videosNiveles.forEach(vid => {
+                vid.off("complete");
+                this.tweens.killTweensOf(vid);
+                this.tweens.add({
+                    targets: vid,
+                    alpha: 0,
+                    duration: 300,
+                    onComplete: () => vid.stop()
+                });
+            });
         });
 
         botonGaraje.on("pointerover", () => {
             seleccionarTexto(textoGaraje);
+            this.tweens.killTweensOf(garajeVideo);
+            garajeVideo.play(true);
+
+            this.tweens.add({
+                targets: garajeVideo,
+                alpha: 1,
+                duration: 300,
+                ease: 'Power2'
+            });
+        });
+
+        botonGaraje.on("pointerout", () => {
+            this.tweens.killTweensOf(garajeVideo);
+
+            this.tweens.add({
+                targets: garajeVideo,
+                alpha: 0,
+                duration: 300,
+                ease: 'Power2',
+                onComplete: () => {
+                    garajeVideo.stop();
+                }
+            });
         });
 
         botonPalmares.on("pointerover", () => {
             seleccionarTexto(textoPalmares);
+            this.tweens.killTweensOf(palmaresVideo);
+            palmaresVideo.play(true);
+
+            this.tweens.add({
+                targets: palmaresVideo,
+                alpha: 1,
+                duration: 300,
+                ease: 'Power2'
+            });
+        });
+
+        botonPalmares.on("pointerout", () => {
+            this.tweens.killTweensOf(palmaresVideo);
+
+            this.tweens.add({
+                targets: palmaresVideo,
+                alpha: 0,
+                duration: 300,
+                ease: 'Power2',
+                onComplete: () => {
+                    palmaresVideo.stop();
+                }
+            });
         });
 
         botonOpciones.on("pointerover", () => {
             seleccionarTexto(textoOpciones);
+            this.tweens.killTweensOf(settingsVideo);
+            settingsVideo.play(true);
+
+            this.tweens.add({
+                targets: settingsVideo,
+                alpha: 1,
+                duration: 300,
+                ease: 'Power2'
+            });
+        });
+
+        botonOpciones.on("pointerout", () => {
+            this.tweens.killTweensOf(settingsVideo);
+    
+            this.tweens.add({
+                targets: settingsVideo,
+                alpha: 0,
+                duration: 300,
+                ease: 'Power2',
+                onComplete: () => {
+                    settingsVideo.stop(); 
+                }
+            });
         });
 
         seleccionarTexto(textoJugar);
@@ -103,10 +191,75 @@ export default class MenuPrincipal extends Phaser.Scene{
         fondoRect.setDepth(-10);
         fondoRect.setAngle(30);
 
-        const videoEjemplo = this.add.video(this.scale.width / 2, this.scale.height / 2, "videoEjemplo");
+         const videoEjemplo = this.add.video(this.scale.width / 2, this.scale.height / 2, "videoEjemplo");
         videoEjemplo.setDisplaySize(this.scale.width, this.scale.height);
         videoEjemplo.setDepth(-11);
+
         videoEjemplo.play(true);
+
+        const clavesNiveles = ["Nivel1Video", "Nivel2Video", "Nivel3Video"];
+        const videosNiveles = clavesNiveles.map(clave => {
+            const vid = this.add.video(this.scale.width / 2, this.scale.height / 2, clave);
+            vid.setMute(true);
+            vid.setDepth(-10.5);
+            vid.setAlpha(0);
+            vid.on("play", () => vid.setScale(0.72));
+            return vid;
+        });
+
+        let indiceNivel = 0;
+        let secuenciaActiva = false;
+
+        const reproducirSiguienteNivel = () => {
+            if (!secuenciaActiva) return;
+
+            const actual = videosNiveles[indiceNivel];
+            actual.play(false);
+
+            this.tweens.killTweensOf(actual);
+            this.tweens.add({ targets: actual, alpha: 1, duration: 300 });
+
+            actual.once("complete", () => {
+                if (!secuenciaActiva) return;
+
+                this.tweens.add({
+                    targets: actual,
+                    alpha: 0,
+                    duration: 300,
+                    onComplete: () => actual.stop()
+                });
+
+                indiceNivel = (indiceNivel + 1) % videosNiveles.length;
+                reproducirSiguienteNivel();
+            });
+        };
+
+        const garajeVideo = this.add.video(this.scale.width / 2, this.scale.height / 2, "garajeVideo");
+        garajeVideo.setMute(true);
+        garajeVideo.on("play", () => {
+            garajeVideo.setDisplaySize(this.scale.width, this.scale.height);
+            garajeVideo.setScale(0.6);
+        });
+        garajeVideo.setDepth(-11);
+        garajeVideo.setAlpha(0);
+
+        const palmaresVideo = this.add.video(this.scale.width / 2, this.scale.height / 2, "palmaresVideo");
+        palmaresVideo.setMute(true);
+        palmaresVideo.on("play", () => {
+            palmaresVideo.setDisplaySize(this.scale.width, this.scale.height);
+            palmaresVideo.setScale(0.6);
+        });
+        palmaresVideo.setDepth(-11);
+        palmaresVideo.setAlpha(0);
+       
+
+        const settingsVideo = this.add.video(this.scale.width / 2, this.scale.height / 2, "settingsVideo");
+        settingsVideo.setDisplaySize(this.scale.width, this.scale.height);
+        settingsVideo.on("play", () => {
+            settingsVideo.setScale(0.6);
+        });
+        settingsVideo.setDepth(-11);
+        settingsVideo.setAlpha(0);
 
         this.cameras.main.fadeIn(500, 0, 0, 0); 
     }
