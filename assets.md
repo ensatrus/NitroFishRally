@@ -1,8 +1,8 @@
-### Assets Nitro Fish Rally
+# Assets Nitro Fish Rally
 
 
 
-##### Fuentes
+### Fuentes
 
 
 
@@ -27,7 +27,7 @@
 
 
 
-##### Sprites
+### Sprites
 
 
 
@@ -75,7 +75,7 @@
 
 * **Winter Bushes 3D Low Poly Pack** : https://free-game-assets.itch.io/free-winter-bushes-3d-low-poly-pack
 
-  * Autor: Free Game Assets (GUI, Sprite, Tilesets)
+  * Autor: Free Game Assets 
   * Utilizado en nivel 3
 
 
@@ -90,5 +90,10 @@
 * **Miss Piggy** : https://sketchfab.com/3d-models/miss-piggy-308eed95632b4c60b0e5501cba040bdd
 
   * Autor: ThisIsntAPerson
-  * 
+
+
+
+### Música
+
+
 
