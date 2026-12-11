@@ -75,6 +75,9 @@ export default class Debut extends Phaser.Scene {
         });
 
         this.load.video("videoEjemplo", "./assets/videos/bad apple.mp4", true); //true para que esté muteado
+        this.load.video("settingsVideo", "./assets/videos/blueSettings.mp4", true);
+        this.load.video("garajeVideo", "./assets/videos/garaje.mp4", true);
+        this.load.video("palmaresVideo", "./assets/videos/palmares.mp4", true);
         this.load.image("fih", "./assets/sprites/fih.png");
         this.load.image("fondoNivel1", "./assets/niveles/level1.png");
         this.load.image("fondoNivel2", "./assets/niveles/level2.png");
