@@ -6,7 +6,7 @@
 
 Desarrollado por **LUHPEN Games**
 
-[**Diseño (GDD)**](GDD.md) &nbsp;•&nbsp; [**Assets**](assets/)
+[**Diseño (GDD)**](GDD.md) &nbsp;•&nbsp; [**Assets**](assets.md)
 
 </div>
 
