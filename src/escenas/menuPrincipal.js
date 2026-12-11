@@ -82,6 +82,25 @@ export default class MenuPrincipal extends Phaser.Scene{
 
         botonJugar.on("pointerover", () => {
             seleccionarTexto(textoJugar);
+            if (!secuenciaActiva) {
+                secuenciaActiva = true;
+                indiceNivel = 0;
+                reproducirSiguienteNivel();
+            }
+        });
+
+        botonJugar.on("pointerout", () => {
+            secuenciaActiva = false;
+            videosNiveles.forEach(vid => {
+                vid.off("complete");
+                this.tweens.killTweensOf(vid);
+                this.tweens.add({
+                    targets: vid,
+                    alpha: 0,
+                    duration: 300,
+                    onComplete: () => vid.stop()
+                });
+            });
         });
 
         botonGaraje.on("pointerover", () => {
@@ -178,6 +197,43 @@ export default class MenuPrincipal extends Phaser.Scene{
 
         videoEjemplo.play(true);
 
+        const clavesNiveles = ["Nivel1Video", "Nivel2Video", "Nivel3Video"];
+        const videosNiveles = clavesNiveles.map(clave => {
+            const vid = this.add.video(this.scale.width / 2, this.scale.height / 2, clave);
+            vid.setMute(true);
+            vid.setDepth(-10.5);
+            vid.setAlpha(0);
+            vid.on("play", () => vid.setScale(0.72));
+            return vid;
+        });
+
+        let indiceNivel = 0;
+        let secuenciaActiva = false;
+
+        const reproducirSiguienteNivel = () => {
+            if (!secuenciaActiva) return;
+
+            const actual = videosNiveles[indiceNivel];
+            actual.play(false);
+
+            this.tweens.killTweensOf(actual);
+            this.tweens.add({ targets: actual, alpha: 1, duration: 300 });
+
+            actual.once("complete", () => {
+                if (!secuenciaActiva) return;
+
+                this.tweens.add({
+                    targets: actual,
+                    alpha: 0,
+                    duration: 300,
+                    onComplete: () => actual.stop()
+                });
+
+                indiceNivel = (indiceNivel + 1) % videosNiveles.length;
+                reproducirSiguienteNivel();
+            });
+        };
+
         const garajeVideo = this.add.video(this.scale.width / 2, this.scale.height / 2, "garajeVideo");
         garajeVideo.setMute(true);
         garajeVideo.on("play", () => {
@@ -191,7 +247,7 @@ export default class MenuPrincipal extends Phaser.Scene{
         palmaresVideo.setMute(true);
         palmaresVideo.on("play", () => {
             palmaresVideo.setDisplaySize(this.scale.width, this.scale.height);
-            palmares.setScale(0.6);
+            palmaresVideo.setScale(0.6);
         });
         palmaresVideo.setDepth(-11);
         palmaresVideo.setAlpha(0);
