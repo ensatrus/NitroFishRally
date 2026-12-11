@@ -20,6 +20,7 @@ export default class GameManager {
         this.#multCon = 0.6;
         this.#multFr = 0.6;
         this.debug = debugPhysics;
+        this.modoInversion = false;
 
         this.almacenamiento = window.localStorage;
         
@@ -55,6 +56,15 @@ export default class GameManager {
 
     getDebug() {
         return this.debug;
+    }
+
+    toggleModoInversion() {
+        this.modoInversion = !this.modoInversion;
+        return this.modoInversion;
+    }
+
+    getModoInversion() {
+        return this.modoInversion;
     }
 
     applyDebugToScene(scene) {
@@ -400,7 +410,7 @@ export default class GameManager {
 
                         const center = scene.matter.vertices.centre(vertices);
 
-                        new Heron(scene, object.x * escala, object.y * escala, "heron", scene.pez, force, center, vertices, timer);
+                        new Heron(scene, object.x * escala, object.y * escala, "algae", scene.pez, force, center, vertices, timer);
                         break;
                     }
                     case "meta":{
@@ -427,7 +437,7 @@ export default class GameManager {
 
                         const center = scene.matter.vertices.centre(vertices);
 
-                        new Meta(scene, object.x * escala, object.y * escala, null, center, vertices, nivel);
+                        new Meta(scene, object.x * escala, object.y * escala, "blancoNegro", center, vertices, nivel);
                         break;
                     }
                 }

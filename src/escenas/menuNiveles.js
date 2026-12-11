@@ -138,6 +138,8 @@ export default class MenuNiveles extends Phaser.Scene{
         this.zona3.setDepth(10);
 
         const zonas = [this.zona1, this.zona2, this.zona3];
+        this.zonas = zonas;
+        this.estadoDesbloqueos = [...this.desbloqueados];
 
         this.zonaActiva = -1;
 
@@ -161,6 +163,8 @@ export default class MenuNiveles extends Phaser.Scene{
             });
 
             zona.on('pointerdown', () => {
+                if (!this.desbloqueados[indice]) return;
+
                 const pulsada = (this.zonaActiva === indice);
 
                 this.botones.forEach(grupo => {
@@ -270,13 +274,31 @@ export default class MenuNiveles extends Phaser.Scene{
 
     update(){
         if (Phaser.Input.Keyboard.JustDown(this.keys.f1)) {
-            this.desbloqueados = [true, true, true];
-            this.game.gameManager.desbloqueados = this.desbloqueados;
+            this.game.gameManager.desbloqueados = [true, true, true];
             console.log("Todos los niveles desbloqueados.");
         }
 
-        this.boton2.fillColor = this.coloresDesbloqueado[this.desbloqueados[1] ? 0 : 1];
-        this.boton3.fillColor = this.coloresDesbloqueado[this.desbloqueados[2] ? 0 : 1];
+        this.desbloqueados = this.game.gameManager.desbloqueados;
+
+        this.botones.forEach(({ boton }, indice) => {
+            const desbloqueado = this.desbloqueados[indice];
+            boton.setFillStyle(this.coloresDesbloqueado[desbloqueado ? 0 : 1]);
+
+            if (desbloqueado !== this.estadoDesbloqueos[indice]) {
+                if (this.zonaActiva !== indice) {
+                    this.zonas[indice].setFillStyle(this.coloresDesbloqueado[desbloqueado ? 0 : 1]);
+                }
+                this.estadoDesbloqueos[indice] = desbloqueado;
+            }
+
+            const zona = this.zonas[indice];
+            const interactiva = zona.input && zona.input.enabled;
+            if (desbloqueado && !interactiva) {
+                zona.setInteractive({ useHandCursor: true });
+            } else if (!desbloqueado && interactiva) {
+                zona.disableInteractive();
+            }
+        });
     }
 };
 

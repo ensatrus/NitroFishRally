@@ -12,5 +12,8 @@ export default class Meta extends Phaser.Physics.Matter.Sprite{
         this.setVisible(false);
         this.nivel = nivel;
         scene.add.existing(this);
+        if (nivel !== 3) {
+            scene.game.gameManager.crearTexturaConMascara(scene, textura, vertices, this.depth, true);
+        }
     }
 }

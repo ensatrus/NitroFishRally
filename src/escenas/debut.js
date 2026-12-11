@@ -76,6 +76,7 @@ export default class Debut extends Phaser.Scene {
 
         this.load.video("videoEjemplo", "./assets/videos/bad apple.mp4", true); //true para que esté muteado
         this.load.image("fih", "./assets/sprites/fih.png");
+        this.load.image("blancoNegro", "./assets/sprites/blancoNegro.jpg");
         this.load.image("fondoNivel1", "./assets/niveles/level1.png");
         this.load.image("fondoNivel2", "./assets/niveles/level2.png");
         this.load.image("fondoNivel3", "./assets/niveles/level3.png");
@@ -107,6 +108,7 @@ export default class Debut extends Phaser.Scene {
         this.load.image('waterflow', './assets/sprites/waterflow.png');
         this.load.json("waterflow_t", "./assets/json/waterflow.json");
         this.load.image('heron', './assets/sprites/heron.png');
+        this.load.image('algae', './assets/sprites/algas.jpg');
         this.load.json("heron_t", "./assets/json/heron.json");
         this.load.image('pezgaraje', './assets/sprites/pezgaraje(buena).png');
 

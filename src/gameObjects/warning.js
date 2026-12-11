@@ -18,6 +18,8 @@ export default class Warning extends Phaser.Physics.Matter.Sprite{
     }
 
     actualizarWarning() {
-        this.scene.HUDManager.actualizarSenalHUD(this.warningType);
+        if (this.scene.HUDManager) {
+            this.scene.HUDManager.actualizarSenalHUD(this.warningType);
+        }
     }   
 }

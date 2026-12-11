@@ -41,18 +41,22 @@ export default class Opciones extends Phaser.Scene{
         }).setOrigin(0.5)
         this.actualizarBotonDebug();
 
-        let boton3 = this.add.rectangle(400, 300, 200, 50, 0xffd700);
+        this.botonModoInversion = this.add.rectangle(400, 300, 300, 50, 0xd13232);
 
-        boton3.setInteractive();
-        boton3.setScrollFactor(0);
+        this.botonModoInversion.setInteractive();
+        this.botonModoInversion.setScrollFactor(0);
 
-        boton3.on("pointerdown", () => {});
+        this.botonModoInversion.on("pointerdown", () => {
+            this.game.gameManager.toggleModoInversion();
+            this.actualizarBotonModoInversion();
+        });
 
-        this.add.text(400, 300, "",{
-            fontSize: "18px",
+        this.textoModoInversion = this.add.text(400, 300, "",{
+            fontSize: "16px",
             fill: "#000000",
             fontFamily: "WRC_Roman"
         }).setOrigin(0.5)
+        this.actualizarBotonModoInversion();
 
         let botonVolver = this.add.rectangle(50, 70, 200, 50, 0xffd700);
         
@@ -74,6 +78,12 @@ export default class Opciones extends Phaser.Scene{
         const debugActivo = this.game.gameManager.getDebug();
         this.botonDebug.setFillStyle(debugActivo ? 0x00d0d0 : 0xd13232);
         this.textoDebug.setText(`Debug: ${debugActivo ? "Activado" : "Desactivado"}`);
+    }
+
+    actualizarBotonModoInversion() {
+        const modoInversionActivo = this.game.gameManager.getModoInversion();
+        this.botonModoInversion.setFillStyle(modoInversionActivo ? 0x00d0d0 : 0xd13232);
+        this.textoModoInversion.setText(`Modo inversivo: ${modoInversionActivo ? "Activado" : "Desactivado"}`);
     }
 };
 

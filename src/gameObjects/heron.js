@@ -34,6 +34,8 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
         this.#spriteAnim.setDepth(this.#imagen.depth + 10);
         this.#spriteAnim.setVisible(false);
 
+        this.#establecerOpacidadImagen(0.6);
+
         this.#configurarDeteccion();
     }
 
@@ -65,13 +67,8 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
     #alEntrar() {
         if (this.#avisando) return;
         this.#avisando = true;
-
-        this.#establecerOpacidadImagen(0.5);
-
         this.scene.time.delayedCall(this.#timer, () => {
-            this.#establecerOpacidadImagen(1);
-
-            this.#imagen.setVisible(false);
+            this.#establecerOpacidadImagen(0.7);
             this.#spriteAnim.setVisible(true);
             this.#spriteAnim.play("heron_animacion");
 
@@ -91,6 +88,7 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
             this.#spriteAnim.once("animationcomplete-heron_animacion", () => {
                 this.#spriteAnim.setVisible(false);
                 this.#imagen.setVisible(true);
+                this.#establecerOpacidadImagen(0.6);
                 this.#avisando = false;
             });    
         });
