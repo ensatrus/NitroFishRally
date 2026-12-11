@@ -7,6 +7,7 @@ import Debut from './escenas/debut.js';
 import PruebaHUD from "./escenas/escenasPrueba/pruebaHUD.js";
 import PruebaPiezas from './escenas/escenasPrueba/pruebaPiezas.js';
 import GameManager from './managers/GameManager.js';
+import MusicManager from './managers/MusicManager.js';
 import PruebaConstructorNiveles from './escenas/escenasPrueba/pruebaConstructorNiveles.js';
 import Garaje from './escenas/garaje.js';
 import EscenaHUD from './escenas/escenaHUD.js';
@@ -43,3 +44,4 @@ physics: {
 });
 
 game.gameManager = gameManager;
+game.musicManager = new MusicManager(game.sound);

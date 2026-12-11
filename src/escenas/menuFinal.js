@@ -11,6 +11,7 @@ export default class menuFinal extends Phaser.Scene {
     }
 
     create() {
+        this.game.musicManager.reproducir("musicaMenu");
         // Fondo semitransparente detrás 
         const bg = this.add.rectangle(0, 0, 800, 600, 0x000000, 0.5);
         bg.setOrigin(0, 0);

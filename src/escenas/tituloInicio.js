@@ -33,6 +33,7 @@ export default class tituloInicio extends Phaser.Scene{
 
         // Eventos al pulsar cualquier tecla
         this.input.keyboard.once("keydown", (event) => {
+            this.game.musicManager.reproducir("musicaMenu");
             textoInicio.setColor("#ffd700");
             parpadeoTexto.destroy();
 

@@ -75,6 +75,8 @@ export default class Debut extends Phaser.Scene {
         });
 
         this.load.video("videoEjemplo", "./assets/videos/bad apple.mp4", true); //true para que esté muteado      
+        this.load.audio("musicaMenu", "./assets/musica/astronautflute-racing-music-554675.mp3");
+        this.load.audio("musicaCarrera", "./assets/musica/kulakovka-drum-and-bass-277921.mp3");
         this.load.video("Nivel1Video", "./assets/videos/Nivel1-Preview.mp4", true);
         this.load.video("Nivel2Video", "./assets/videos/Nivel2-Preview.mp4", true);
         this.load.video("Nivel3Video", "./assets/videos/Nivel3-Preview.mp4", true);
@@ -117,9 +119,6 @@ export default class Debut extends Phaser.Scene {
         this.load.image('algae', './assets/sprites/algas.jpg');
         this.load.json("heron_t", "./assets/json/heron.json");
         this.load.image('pezgaraje', './assets/sprites/pezgaraje(buena).png');
-        this.load.audio("musica_menu", "./assets/musica/astronautflute-racing-music-554675.mp3");
-        this.load.audio("musica_carrera", "./assets/musica/kulakovka-drum-and-bass-277921.mp3");
-
         this.load.on("loaderror", (archivo) => {
             console.error(`No se pudo cargar el asset: ${archivo.key}`, archivo.src);
         });

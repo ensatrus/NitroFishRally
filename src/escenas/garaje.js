@@ -10,6 +10,7 @@ export default class Garaje extends Phaser.Scene{
     }
 
     create(){
+        this.game.musicManager.reproducir("musicaMenu");
         const bg = this.add.image(0, 0, 'pezgaraje');
         bg.setDisplaySize(800, 600);
         bg.setOrigin(0, 0);
