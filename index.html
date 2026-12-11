@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <title>Nitro Fish Rally</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="./assets/web/medallaPlataIcon.ico" type="image/x-icon">
   <link rel="stylesheet" href="./css/estilo.css"> <!-- Esto cargaria un archivo de estilo, pero no es necesario en Fiddle porque lo hace automáticamente -->
   <script src="./lib/phaser.js"></script>
   <script src="./src/Game.js" type="module"></script> <!--Aquí podriamos cargar los scripts, también se puede en el <body>, y pasa lo mismo que con el css de antes, en verdad aquí no estamos cargando nada-->
@@ -14,8 +15,8 @@
 <body>
   <nav class="menu" role="tablist" aria-label="Secciones de la web">
     <button class="menu__enlace" id="tab-juego" type="button" role="tab" aria-selected="true" aria-controls="juego-seccion" data-seccion="juego-seccion">Juego</button>
-    <button class="menu__enlace" id="tab-controles" type="button" role="tab" aria-selected="false" aria-controls="controles" data-seccion="controles">Manual</button>
-    <button class="menu__enlace" id="tab-descripcion" type="button" role="tab" aria-selected="false" aria-controls="descripcion" data-seccion="descripcion">Descripción</button>
+    <button class="menu__enlace" id="tab-manual" type="button" role="tab" aria-selected="false" aria-controls="manual" data-seccion="manual">Manual</button>
+    <button class="menu__enlace" id="tab-creditos" type="button" role="tab" aria-selected="false" aria-controls="creditos" data-seccion="creditos">Créditos</button>
   </nav>
 
   <main>
@@ -23,22 +24,28 @@
       <!-- <h1 id="titulo-juego">Nitro Fish Rally</h1> -->
     </section>
 
-    <section id="descripcion" class="seccion" role="tabpanel" aria-labelledby="tab-descripcion" tabindex="0" hidden>
-      <section style="margin-bottom: 40px;">
-      <h2 id="titulo-descripcion">Descripción</h2>
-      <p class="descripcion">Nitro Fish Rally (硝化魚ラリ) DX es un juego de carreras 2D de vista cenital. Está compuesto de tres circuitos que el jugador irá desbloqueando progresivamente al completarlos en el menor tiempo posible.</p>
-      <p class="descripcion">El juego se ambienta en Japón, y los circuitos son ríos que recorre un pez. La historia sigue su viaje desde el mar hasta la montaña. Al final del último circuito, el pez llega a una cascada y se transforma en dragón.</p>
+    <section id="creditos" class="seccion" role="tabpanel" aria-labelledby="tab-creditos" tabindex="0" hidden>
+      <section> 
+      <h2 id="titulo-creditos">Créditos</h2>
+      <p>LUHPENG:</p>
+      <ul class="lista-creditos">
+        <li>Javier Hoyos Giunta</li>
+        <li>Nicolás Jiménez Hernández</li>
+        <li>Jesús Maldonado Becerra</li>
+        <li>Enrique Satrústegui Coca</li>
+      </ul>
+      <p>Assets:</p>
+      <ul class="lista-creditos">
+        <li><a href="https://yumeforge.itch.io/" target="_blank" class="enlace_creditos" rel="noopener noreferrer">YumeForge</a></li>
+        <li><a href="https://reodesuxz.itch.io/" target="_blank" class="enlace_creditos" rel="noopener noreferrer">reodesuxz</a></li>
+        <li><a href="https://free-game-assets.itch.io/" target="_blank" class="enlace_creditos" rel="noopener noreferrer">Free Game Assets</a></li>
+        <li><a href="https://kobo-assets.itch.io/" target="_blank" class="enlace_creditos" rel="noopener noreferrer">Kobo Assets</a></li>
+        <li><a href="https://sketchfab.com/3d-models/miss-piggy-308eed95632b4c60b0e5501cba040bdd" target="_blank" class="enlace_creditos" rel="noopener noreferrer">ThisIsntAPerson</a></li>
+      </ul>
       </section>
 
       <section> 
-      <h2 id="titulo-creditos">Créditos y redes</h2>
-      <p>Miembros fundadores de LUHPENG:</p>
-      <ul class="lista-creditos">
-        <li>Jesús Maldonado Becerra</li>
-        <li>Enrique Satrustegui Coca</li>
-        <li>Javier Hoyos Giunta</li>
-        <li>Nicolás Jimenez</li>
-      </ul>
+      <h2 id="titulo-creditos">Redes</h2>
       <p class="redes">
         <a href="https://github.com/ensatrus/NitroFishRally" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.youtube.com/@Nitro_Fish_R" target="_blank" rel="noopener noreferrer">YouTube</a>
@@ -48,14 +55,22 @@
       
     </section>
 
-    <section id="controles" class="seccion" role="tabpanel" aria-labelledby="tab-controles" tabindex="0" hidden>
-      <h2 id="titulo-controles">Controles</h2>
-      <ul class="lista-controles">
-        <li><kbd>W</kbd> o <kbd>↑</kbd>: acelerar</li>
-        <li><kbd>S</kbd> o <kbd>↓</kbd>: marcha atrás</li>
-        <li><kbd>A</kbd>/<kbd>D</kbd> o <kbd>←</kbd>/<kbd>→</kbd>: girar</li>
-        <li><kbd>Espacio</kbd>: frenar</li>
-      </ul>
+    <section id="manual" class="seccion" role="tabpanel" aria-labelledby="tab-manual" tabindex="0" hidden>
+      <section style="margin-bottom: 40px;">
+      <h2 id="titulo-descripcion">Descripción</h2>
+      <p class="descripcion">Nitro Fish Rally (硝化魚ラリ) DX es un juego de carreras 2D de vista cenital. Está compuesto de tres circuitos que el jugador irá desbloqueando progresivamente al completarlos en el menor tiempo posible.</p>
+      <p class="descripcion">El juego se ambienta en Japón, y los circuitos son ríos que recorre un pez. La historia sigue su viaje desde el mar hasta la montaña. Al final del último circuito, el pez llega a una cascada y se transforma en dragón.</p>
+      </section>
+      
+      <section style="margin-bottom: 40px;">
+        <h2 id="titulo-controles">Controles</h2>
+        <ul class="lista-controles">
+          <li><kbd>W</kbd> o <kbd>↑</kbd>: acelerar</li>
+          <li><kbd>S</kbd> o <kbd>↓</kbd>: marcha atrás</li>
+          <li><kbd>A</kbd>/<kbd>D</kbd> o <kbd>←</kbd>/<kbd>→</kbd>: girar</li>
+          <li><kbd>Espacio</kbd>: frenar</li>
+        </ul>
+      </section>
     </section>
   </main>
 </body>

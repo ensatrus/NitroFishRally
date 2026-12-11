@@ -69,9 +69,20 @@ export default class Debut extends Phaser.Scene {
             frameWidth: 220,
             frameHeight: 40
         });
+        this.load.spritesheet("heron_anim", "./assets/sprites/heron_spritesheet.png", {
+            frameWidth: 1100,
+            frameHeight: 190
+        });
 
-        this.load.video("videoEjemplo", "./assets/videos/bad apple.mp4", true); //true para que esté muteado
+        this.load.video("videoEjemplo", "./assets/videos/bad apple.mp4", true); //true para que esté muteado      
+        this.load.video("Nivel1Video", "./assets/videos/Nivel1-Preview.mp4", true);
+        this.load.video("Nivel2Video", "./assets/videos/Nivel2-Preview.mp4", true);
+        this.load.video("Nivel3Video", "./assets/videos/Nivel3-Preview.mp4", true);
+        this.load.video("garajeVideo", "./assets/videos/garaje.mp4", true);
+        this.load.video("palmaresVideo", "./assets/videos/palmares.mp4", true);
+        this.load.video("settingsVideo", "./assets/videos/blueSettings.mp4", true);
         this.load.image("fih", "./assets/sprites/fih.png");
+        this.load.image("blancoNegro", "./assets/sprites/blancoNegro.jpg");
         this.load.image("fondoNivel1", "./assets/niveles/level1.png");
         this.load.image("fondoNivel2", "./assets/niveles/level2.png");
         this.load.image("fondoNivel3", "./assets/niveles/level3.png");
@@ -103,6 +114,7 @@ export default class Debut extends Phaser.Scene {
         this.load.image('waterflow', './assets/sprites/waterflow.png');
         this.load.json("waterflow_t", "./assets/json/waterflow.json");
         this.load.image('heron', './assets/sprites/heron.png');
+        this.load.image('algae', './assets/sprites/algas.jpg');
         this.load.json("heron_t", "./assets/json/heron.json");
         this.load.image('pezgaraje', './assets/sprites/pezgaraje(buena).png');
         this.load.audio("musica_menu", "./assets/musica/astronautflute-racing-music-554675.mp3");
@@ -217,9 +229,16 @@ export default class Debut extends Phaser.Scene {
 
         this.anims.create({
             key: "sparkOverdrive_animacion",
-            frames: this.anims.generateFrameNumbers("sparkOverdrive", { start: 0, end: 5 }), 
+            frames: this.anims.generateFrameNumbers("sparkOverdrive", { start: 0, end: 4 }), 
             frameRate: 15,
             repeat: -1
+        });
+
+        this.anims.create({
+            key: "heron_animacion",
+            frames: this.anims.generateFrameNumbers("heron_anim", { start: 0, end: 42 }), 
+            frameRate: 15,
+            repeat: 0
         });
     }
 }

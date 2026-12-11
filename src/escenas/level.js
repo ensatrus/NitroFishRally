@@ -35,9 +35,13 @@ export default class Level extends Phaser.Scene {
                 .setDepth(-1);
         }
 
-        this.scene.launch("escenaHUD");
-        this.scene.bringToTop("escenaHUD");
-        const hudescena = this.scene.get("escenaHUD");
+        const modoInversion = this.game.gameManager.getModoInversion();
+        let hudescena;
+        if (!modoInversion) {
+            this.scene.launch("escenaHUD");
+            this.scene.bringToTop("escenaHUD");
+            hudescena = this.scene.get("escenaHUD");
+        }
 
         this.auraMaxima = auraMaxima;
         this.game.gameManager.construirNivel(this, mapa, escalaMapa);
@@ -48,17 +52,18 @@ export default class Level extends Phaser.Scene {
 
         this.teclaGanar = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.F10);
 
-        this.HUDManager = new HUDManager(hudescena, this.pez.getMultOverdrive(), escenaSalida);
+        this.HUDManager = modoInversion
+            ? null
+            : new HUDManager(hudescena, this.pez.getMultOverdrive(), escenaSalida);
         this.CameraManager = new CameraManager(this);
         this.matter.world.debugConfig.showStaticBody = true;
         this.game.gameManager.applyDebugToScene(this);
-        this.HUDManager.actualizarAuraHUD(0, this.auraMaxima);
+        if (this.HUDManager) {
+            this.HUDManager.actualizarAuraHUD(0, this.auraMaxima);
+        }
 
         this.escenaPausa = this.scene.get("escenaPausa");
         this.escenaPausa.setEscena(this);
-
-        this.escenaFin = this.scene.get("escenaFin");
-        this.escenaFin.setEscena(this);
 
         const mundo = this.matter.world;
         this.actualizarPez = () => this.pez.actualizarPasoFisico();
@@ -86,7 +91,9 @@ export default class Level extends Phaser.Scene {
             this.timerIniciado = true;
         }
 
-        this.HUDManager.actualizarHUD(this.pez.getAura(), this.auraMaxima, tiempoTranscurrido, this.pez.getSpeed());
+        if (this.HUDManager) {
+            this.HUDManager.actualizarHUD(this.pez.getAura(), this.auraMaxima, tiempoTranscurrido, this.pez.getSpeed());
+        }
         this.CameraManager.update(t, dt);
 
         if (Phaser.Input.Keyboard.JustDown(this.restart)) {

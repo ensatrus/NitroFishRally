@@ -8,7 +8,7 @@ export default class Nivel2 extends Level {
         escalaMapa: 4.6,
         fondo: "fondoNivel2",
         auraMaxima: 410000,
-        escenaSalida: "menuNiveles",
+        escenaSalida: "nivel3",
         requisitos: {oro: 90, plata: 105, bronce: 120},
         multOverdrive: 1.6
     }
