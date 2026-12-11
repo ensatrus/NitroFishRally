@@ -3,19 +3,20 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
     #avisando;
     #fuerzaEmpuje;
     #imagen;
+    #spriteAnim;
     #timer;
 
-    constructor(scene, x, y, textura, pez, fuerzaEmpuje = 0, center, vertices, timerSegundos = 0.6) {
-        super(scene.matter.world, x, y, textura, null)
+        constructor(scene, x, y, textura, pez, fuerzaEmpuje = 0, center, vertices, timerSegundos = 0.05) {
+        super(scene.matter.world, x, y, textura, null);
 
         this.pez = pez;
-        this.#pezDentro = false;
+        this.#pezDentro = 0;
         this.#avisando = false;
         this.#fuerzaEmpuje = fuerzaEmpuje;
         if (!Number.isFinite(timerSegundos) || timerSegundos < 0) {
             throw new RangeError(`Timer no válido para la garza: ${timerSegundos}`);
         }
-        this.#timer = timerSegundos * 1000;
+        this.#timer = 50;
 
         const body = scene.matter.add.fromVertices(center.x, center.y, vertices, {
             isSensor: true
@@ -26,6 +27,12 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
         scene.add.existing(this);
         this.setVisible(false);
         this.#imagen = scene.game.gameManager.crearTexturaConMascara(scene, textura, vertices, this.depth);
+        this.#spriteAnim = scene.add.sprite(center.x, center.y, "heron_anim", 0);
+
+        this.#spriteAnim.setScale(3);
+
+        this.#spriteAnim.setDepth(this.#imagen.depth + 10);
+        this.#spriteAnim.setVisible(false);
 
         this.#configurarDeteccion();
     }
@@ -37,7 +44,7 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
                 const isPez = p.bodyA.parent === this.pez.body || p.bodyB.parent === this.pez.body;
 
                 if (isHeron && isPez) {
-                    this.#pezDentro = true;
+                    this.#pezDentro++;
                     this.#alEntrar();
                 }
             });
@@ -49,7 +56,7 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
                 const isPez = p.bodyA.parent === this.pez.body || p.bodyB.parent === this.pez.body;
 
                 if (isHeron && isPez) {
-                    this.#pezDentro = false;
+                    this.#pezDentro = Math.max(0, this.#pezDentro - 1);
                 }
             });
         });
@@ -63,13 +70,29 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
 
         this.scene.time.delayedCall(this.#timer, () => {
             this.#establecerOpacidadImagen(1);
-            this.#avisando = false;
 
-            if (this.#pezDentro) {
-                const angulo = Phaser.Math.Angle.Between(this.x, this.y, this.pez.x, this.pez.y);
-                this.pez.setVelocity(Math.cos(angulo) * this.#fuerzaEmpuje, Math.sin(angulo) * this.#fuerzaEmpuje);
-                this.pez.procesarChoque();
-            }
+            this.#imagen.setVisible(false);
+            this.#spriteAnim.setVisible(true);
+            this.#spriteAnim.play("heron_animacion");
+
+            const midAnim = 1400;
+
+            this.scene.time.delayedCall(midAnim, () => {
+                if (this.estaPezDentro()) {
+                    const angulo = Phaser.Math.Angle.Between(this.x, this.y, this.pez.x, this.pez.y);
+
+                    this.pez.setAwake(); 
+
+                    this.pez.setVelocity(Math.cos(angulo) * this.#fuerzaEmpuje, Math.sin(angulo) * this.#fuerzaEmpuje);
+                    this.pez.procesarChoque();
+                }
+            });
+
+            this.#spriteAnim.once("animationcomplete-heron_animacion", () => {
+                this.#spriteAnim.setVisible(false);
+                this.#imagen.setVisible(true);
+                this.#avisando = false;
+            });    
         });
     }
 
@@ -83,6 +106,6 @@ export default class Heron extends Phaser.Physics.Matter.Sprite {
     }
 
     estaPezDentro() {
-        return this.#pezDentro;
+        return this.#pezDentro > 0;
     }
 }

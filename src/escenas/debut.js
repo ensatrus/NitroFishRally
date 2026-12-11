@@ -69,6 +69,10 @@ export default class Debut extends Phaser.Scene {
             frameWidth: 220,
             frameHeight: 40
         });
+        this.load.spritesheet("heron_anim", "./assets/sprites/heron_spritesheet.png", {
+            frameWidth: 1100,
+            frameHeight: 190
+        });
 
         this.load.video("videoEjemplo", "./assets/videos/bad apple.mp4", true); //true para que esté muteado
         this.load.image("fih", "./assets/sprites/fih.png");
@@ -215,9 +219,16 @@ export default class Debut extends Phaser.Scene {
 
         this.anims.create({
             key: "sparkOverdrive_animacion",
-            frames: this.anims.generateFrameNumbers("sparkOverdrive", { start: 0, end: 5 }), 
+            frames: this.anims.generateFrameNumbers("sparkOverdrive", { start: 0, end: 4 }), 
             frameRate: 15,
             repeat: -1
+        });
+
+        this.anims.create({
+            key: "heron_animacion",
+            frames: this.anims.generateFrameNumbers("heron_anim", { start: 0, end: 42 }), 
+            frameRate: 15,
+            repeat: 0
         });
     }
 }

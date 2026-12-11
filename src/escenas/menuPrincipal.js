@@ -44,25 +44,29 @@ export default class MenuPrincipal extends Phaser.Scene{
         const textoJugar = this.add.text(300, 250, "JUGAR",{
             fontSize: "40px",
             fill: "#a0a0a0",
-            fontFamily: "Velocidad"
+            fontFamily: "WRC_Roman"
+            //fontFamily: "Velocidad"
         }).setOrigin(0.5)
 
         const textoGaraje = this.add.text(260, 325, "GARAJE",{
             fontSize: "40px",
             fill: "#a0a0a0",
-            fontFamily: "Velocidad"
+            fontFamily: "WRC_Roman"
+            //fontFamily: "Velocidad"
         }).setOrigin(0.5)
 
         const textoPalmares = this.add.text(220, 400, "PALMARÉS",{
             fontSize: "40px",
             fill: "#a0a0a0",
-            fontFamily: "Velocidad"
+            fontFamily: "WRC_Roman"
+            //fontFamily: "Velocidad"
         }).setOrigin(0.5)
 
         const textoOpciones = this.add.text(180, 475, "OPCIONES",{
             fontSize: "40px",
             fill: "#a0a0a0",
-            fontFamily: "Velocidad"
+            fontFamily: "WRC_Roman"
+            //fontFamily: "Velocidad"
         }).setOrigin(0.5)
 
         const textos = [textoJugar, textoGaraje, textoPalmares, textoOpciones];
