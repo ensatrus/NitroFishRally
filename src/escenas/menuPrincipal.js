@@ -93,6 +93,7 @@ export default class MenuPrincipal extends Phaser.Scene{
         const videoEjemplo = this.add.video(this.scale.width / 2, this.scale.height / 2, "videoEjemplo");
         videoEjemplo.setDisplaySize(this.scale.width, this.scale.height);
         videoEjemplo.setDepth(-11);
+        videoEjemplo.setAlpha(0);
 
         const anguloMascara = Phaser.Math.DegToRad(fondoRect.angle);
         const coseno = Math.cos(anguloMascara);
@@ -129,12 +130,23 @@ export default class MenuPrincipal extends Phaser.Scene{
             if (!mascaraVideo) return;
 
             if (esWebGL) {
-                videoEjemplo.filters.external.remove(mascaraVideo);
+                if (videoEjemplo.filters && videoEjemplo.filters.external) {
+                    videoEjemplo.filters.external.remove(mascaraVideo);
+                }
             } else {
                 videoEjemplo.clearMask(false);
                 mascaraVideo.destroy();
             }
             mascaraVideo = null;
+        };
+
+        const detenerVideoEjemplo = () => {
+            videoEnPanelNegro = false;
+            videoEjemplo.stop();
+            videoEjemplo.setAlpha(0);
+            quitarMascaraVideo();
+            videoEjemplo.setDepth(-11);
+            fondoRect.setVisible(true);
         };
 
         const teclaB = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.B);
@@ -144,17 +156,15 @@ export default class MenuPrincipal extends Phaser.Scene{
                 aplicarMascaraVideo();
                 videoEjemplo.setDepth(-9.5);
                 fondoRect.setVisible(false);
+                videoEjemplo.setAlpha(1);
                 videoEjemplo.play(true);
             } else {
-                videoEjemplo.stop();
-                quitarMascaraVideo();
-                videoEjemplo.setDepth(-11);
-                fondoRect.setVisible(true);
+                detenerVideoEjemplo();
             }
         });
 
         this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-            quitarMascaraVideo();
+            detenerVideoEjemplo();
             graficoMascaraVideo.destroy();
         });
 
